@@ -34,6 +34,37 @@ public class DnsVpnService extends VpnService {
     private final Object writeLock = new Object();
     private String dohUrl = "https://dns.cloudflare.com/dns-query";
     private volatile boolean dohBroken = false;
+    private ProtectingFactory dohFactory;   // shared -> TLS connections get pooled/reused
+    private final java.util.Map<String, CacheEntry> cache = new java.util.LinkedHashMap<>(256, 0.75f, true);
+
+    private static final class CacheEntry {
+        final byte[] response; final long expiry;
+        CacheEntry(byte[] r, long e) { response = r; expiry = e; }
+    }
+
+    private byte[] cacheGet(String key, int id) {
+        synchronized (cache) {
+            CacheEntry e = cache.get(key);
+            if (e == null) return null;
+            if (System.currentTimeMillis() > e.expiry) { cache.remove(key); return null; }
+            byte[] copy = e.response.clone();
+            copy[0] = (byte) (id >> 8); copy[1] = (byte) id;
+            return copy;
+        }
+    }
+
+    private void cachePut(String key, byte[] response) {
+        int ttl = DnsCore.minTtl(response, response.length);
+        if (ttl <= 0) return;
+        if (ttl > 3600) ttl = 3600;
+        synchronized (cache) {
+            if (cache.size() > 1024) {
+                java.util.Iterator<String> it = cache.keySet().iterator();
+                for (int i = 0; i < 256 && it.hasNext(); i++) { it.next(); it.remove(); }
+            }
+            cache.put(key, new CacheEntry(response.clone(), System.currentTimeMillis() + ttl * 1000L));
+        }
+    }
 
     @Override public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
@@ -122,8 +153,16 @@ public class DnsVpnService extends VpnService {
             if (nx != null) writeBack(pkt, nx);
             return;
         }
+        int qtype = dnsLen >= 4 ? DnsCore.u16(query, dnsLen - 4) : 1;
+        String cacheKey = name + "/" + qtype;
+        int qid = DnsCore.u16(query, 0);
+        byte[] cached = cacheGet(cacheKey, qid);
+        if (cached != null) { writeBack(pkt, cached); return; }
         byte[] response = forward(query);
-        if (response != null) writeBack(pkt, response);
+        if (response != null) {
+            cachePut(cacheKey, response);
+            writeBack(pkt, response);
+        }
     }
 
     private void writeBack(byte[] reqPkt, byte[] dnsPayload) {
@@ -137,8 +176,9 @@ public class DnsVpnService extends VpnService {
     private byte[] forward(byte[] query) {
         if (!dohBroken) {
             try {
+                if (dohFactory == null) dohFactory = new ProtectingFactory(this);
                 HttpsURLConnection c = (HttpsURLConnection) new URL(dohUrl).openConnection();
-                c.setSSLSocketFactory(new ProtectingFactory(this));
+                c.setSSLSocketFactory(dohFactory);
                 c.setConnectTimeout(4000);
                 c.setReadTimeout(4000);
                 c.setRequestMethod("POST");

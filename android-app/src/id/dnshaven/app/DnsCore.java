@@ -63,6 +63,51 @@ public final class DnsCore {
         return out.toByteArray();
     }
 
+    /** 64-bit FNV-1a hash of a domain name — the compact blocklist key. */
+    public static long hashDomain(String name) {
+        long h = 0xcbf29ce484222325L;
+        for (int i = 0; i < name.length(); i++) {
+            h ^= name.charAt(i);
+            h *= 0x100000001b3L;
+        }
+        return h;
+    }
+
+    /** Minimum TTL (seconds) across answer RRs of a DNS response, or -1. */
+    public static int minTtl(byte[] dns, int len) {
+        if (len < 12) return -1;
+        int qd = u16(dns, 4), an = u16(dns, 6);
+        int i = 12;
+        for (int q = 0; q < qd; q++) {
+            i = skipName(dns, i, len);
+            if (i < 0 || i + 4 > len) return -1;
+            i += 4;
+        }
+        int min = Integer.MAX_VALUE;
+        for (int a = 0; a < an; a++) {
+            i = skipName(dns, i, len);
+            if (i < 0 || i + 10 > len) return -1;
+            long ttl = ((long) (dns[i + 4] & 0xFF) << 24) | ((dns[i + 5] & 0xFF) << 16)
+                    | ((dns[i + 6] & 0xFF) << 8) | (dns[i + 7] & 0xFF);
+            int rdlen = u16(dns, i + 8);
+            if (ttl < min) min = (int) ttl;
+            i += 10 + rdlen;
+            if (i > len) return -1;
+        }
+        return min == Integer.MAX_VALUE ? -1 : min;
+    }
+
+    private static int skipName(byte[] dns, int i, int len) {
+        while (i < len) {
+            int n = dns[i] & 0xFF;
+            if (n == 0) return i + 1;
+            if ((n & 0xC0) == 0xC0) return i + 2;
+            if (n > 63) return -1;
+            i += 1 + n;
+        }
+        return -1;
+    }
+
     /** Offset of the UDP payload in an IPv4 packet, or -1 if not UDP. */
     public static int udpPayloadOffset(byte[] pkt, int len) {
         if (len < 20) return -1;

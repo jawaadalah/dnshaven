@@ -4,6 +4,8 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.VpnService;
 import android.os.Bundle;
 import android.os.Handler;
@@ -23,10 +25,22 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 public class MainActivity extends Activity {
+    // Palette — modern slate + brand navy/blue
+    private static final int BG = Color.rgb(238, 242, 247);
+    private static final int CARD = Color.WHITE;
     private static final int NAVY = Color.rgb(10, 25, 49);
+    private static final int NAVY2 = Color.rgb(16, 42, 82);
     private static final int BLUE = Color.rgb(37, 99, 235);
-    private static final int CYAN = Color.rgb(14, 116, 233);
-    private TextView status, counters, updateInfo, checkResult;
+    private static final int SKY = Color.rgb(56, 150, 255);
+    private static final int INK = Color.rgb(17, 24, 39);
+    private static final int MUTED = Color.rgb(100, 116, 139);
+    private static final int LINE = Color.rgb(226, 232, 240);
+    private static final int GREEN = Color.rgb(34, 197, 94);
+    private static final int RED = Color.rgb(239, 68, 68);
+    private static final int FIELD = Color.rgb(241, 245, 249);
+
+    private TextView statusLine, counters, updateInfo, checkResult;
+    private Button toggleBtn;
     private ProgressBar progress;
     private SharedPreferences prefs;
     private final Map<String, CheckBox> listChecks = new LinkedHashMap<>();
@@ -36,15 +50,78 @@ public class MainActivity extends Activity {
 
     private static final Map<String, String> LIST_LABELS = new LinkedHashMap<>();
     static {
-        LIST_LABELS.put("standard", "Standar (±200 rb domain)");
-        LIST_LABELS.put("full", "Full Protection (±455 rb)");
-        LIST_LABELS.put("leakshield", "LeakShield ID — judol/pinjol/ancaman lokal (±44 rb)");
-        LIST_LABELS.put("replay", "ReplayShield — perekam perilaku (53)");
-        LIST_LABELS.put("anak", "Profil Anak (±384 rb)");
-        LIST_LABELS.put("panic", "Profil Panic (±1,14 jt)");
-        LIST_LABELS.put("gamer", "Profil Gamer (±88 rb)");
-        LIST_LABELS.put("hemat", "Profil Hemat (±90 rb)");
-        LIST_LABELS.put("kerja", "Profil Kerja (±224 rb)");
+        LIST_LABELS.put("standard", "Standar · ±200 rb domain");
+        LIST_LABELS.put("full", "Full Protection · ±455 rb");
+        LIST_LABELS.put("leakshield", "LeakShield ID · judol, pinjol, ancaman lokal");
+        LIST_LABELS.put("replay", "ReplayShield · perekam perilaku");
+        LIST_LABELS.put("anak", "Profil Anak · ±384 rb");
+        LIST_LABELS.put("panic", "Profil Panic · ±1,14 jt");
+        LIST_LABELS.put("gamer", "Profil Gamer · ±88 rb");
+        LIST_LABELS.put("hemat", "Profil Hemat · ±90 rb");
+        LIST_LABELS.put("kerja", "Profil Kerja · ±224 rb");
+    }
+
+    private int dp(float v) { return (int) (v * getResources().getDisplayMetrics().density + 0.5f); }
+
+    private GradientDrawable rounded(int color, float radiusDp) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(radiusDp));
+        return g;
+    }
+
+    private GradientDrawable roundedStroke(int color, float radiusDp, int strokeColor) {
+        GradientDrawable g = rounded(color, radiusDp);
+        g.setStroke(dp(1), strokeColor);
+        return g;
+    }
+
+    private TextView text(String s, float sp, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(s);
+        t.setTextSize(sp);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setLineSpacing(0, 1.15f);
+        return t;
+    }
+
+    private LinearLayout card() {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setBackground(roundedStroke(CARD, 18, LINE));
+        c.setPadding(dp(18), dp(16), dp(18), dp(16));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(14), 0, 0);
+        c.setLayoutParams(lp);
+        return c;
+    }
+
+    private Button primaryButton(String label, int bg, int fg) {
+        Button b = new Button(this);
+        b.setText(label);
+        b.setTextSize(14);
+        b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setTextColor(fg);
+        b.setBackground(rounded(bg, 14));
+        b.setAllCaps(false);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(50));
+        lp.setMargins(0, dp(12), 0, 0);
+        b.setLayoutParams(lp);
+        return b;
+    }
+
+    private EditText field(String hint) {
+        EditText e = new EditText(this);
+        e.setHint(hint);
+        e.setTextSize(14);
+        e.setSingleLine(true);
+        e.setBackground(roundedStroke(FIELD, 12, LINE));
+        e.setPadding(dp(14), dp(10), dp(14), dp(10));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.setMargins(0, dp(10), 0, 0);
+        e.setLayoutParams(lp);
+        return e;
     }
 
     @Override protected void onCreate(Bundle saved) {
@@ -57,126 +134,145 @@ public class MainActivity extends Activity {
 
     private final Runnable ticker = new Runnable() {
         @Override public void run() {
-            status.setText(Engine.running ? "● AKTIF" : "○ MATI");
-            status.setTextColor(Engine.running ? Color.rgb(22, 163, 74) : Color.GRAY);
-            counters.setText("Query sesi ini: " + Engine.queries.get()
-                    + " • Diblokir: " + Engine.blocked.get()
-                    + " • Domain dimuat: " + Engine.store.totalDomains()
-                    + "\n" + Engine.lastEvent);
+            boolean on = Engine.running;
+            statusLine.setText(on ? "●  Aktif — kamu terlindungi" : "○  Nonaktif");
+            statusLine.setTextColor(on ? GREEN : Color.rgb(148, 163, 184));
+            counters.setText("Query " + Engine.queries.get()
+                    + "   ·   Diblokir " + Engine.blocked.get()
+                    + "   ·   " + Engine.store.totalDomains() + " domain\n" + Engine.lastEvent);
+            toggleBtn.setText(on ? "Matikan Perlindungan" : "Nyalakan Perlindungan");
+            toggleBtn.setBackground(rounded(on ? RED : SKY, 14));
             handler.postDelayed(this, 1000);
         }
     };
 
-    private TextView label(String text, float size, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        return t;
-    }
-
     private void buildUi() {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(40, 36, 40, 36);
+        root.setPadding(dp(16), dp(16), dp(16), dp(24));
 
-        TextView title = label("🛡 DNSHaven", 26, NAVY, true);
-        title.setGravity(Gravity.CENTER);
-        root.addView(title);
-        TextView sub = label("Blocklist DNS milikmu sendiri — dari github.com/jawaadalah/dnshaven.\nTanpa log: statistik hanya hidup di memori sesi ini.", 13, Color.DKGRAY, false);
-        sub.setGravity(Gravity.CENTER);
-        root.addView(sub);
+        // ---- Header card (navy gradient) ----
+        LinearLayout header = new LinearLayout(this);
+        header.setOrientation(LinearLayout.VERTICAL);
+        GradientDrawable grad = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{NAVY, NAVY2});
+        grad.setCornerRadius(dp(22));
+        header.setBackground(grad);
+        header.setPadding(dp(20), dp(20), dp(20), dp(20));
 
-        status = label("○ MATI", 18, Color.GRAY, true);
-        status.setGravity(Gravity.CENTER);
-        status.setPadding(0, 24, 0, 4);
-        root.addView(status);
-        counters = label("", 13, Color.DKGRAY, false);
-        counters.setGravity(Gravity.CENTER);
-        root.addView(counters);
+        TextView title = text("🛡  DNSHaven", 24, Color.WHITE, true);
+        header.addView(title);
+        TextView sub = text("DNS pribadi tanpa log — list dari repo dnshaven milikmu.\nStatistik hanya di memori sesi ini, tidak pernah disimpan.",
+                12.5f, Color.rgb(176, 197, 224), false);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(-1, -2);
+        subLp.setMargins(0, dp(6), 0, 0);
+        header.addView(sub, subLp);
 
-        Button toggle = new Button(this);
-        toggle.setText("NYALAKAN / MATIKAN PERLINDUNGAN");
-        toggle.setBackgroundColor(BLUE);
-        toggle.setTextColor(Color.WHITE);
-        toggle.setOnClickListener(v -> toggleVpn());
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.setMargins(0, 20, 0, 8);
-        root.addView(toggle, lp);
+        statusLine = text("○  Nonaktif", 15, Color.rgb(148, 163, 184), true);
+        LinearLayout.LayoutParams stLp = new LinearLayout.LayoutParams(-1, -2);
+        stLp.setMargins(0, dp(16), 0, 0);
+        header.addView(statusLine, stLp);
+        counters = text("", 12.5f, Color.rgb(203, 216, 235), false);
+        header.addView(counters);
 
-        root.addView(label("Pilih list (centang lalu unduh yang belum ada):", 15, NAVY, true));
+        toggleBtn = primaryButton("Nyalakan Perlindungan", SKY, Color.WHITE);
+        toggleBtn.setOnClickListener(v -> toggleVpn());
+        header.addView(toggleBtn);
+        root.addView(header);
+
+        // ---- Lists card ----
+        LinearLayout lists = card();
+        lists.addView(text("List Perlindungan", 16, INK, true));
+        lists.addView(text("Centang list yang dipakai, lalu unduh yang belum ada.", 12.5f, MUTED, false));
         for (Map.Entry<String, String> e : LIST_LABELS.entrySet()) {
             CheckBox cb = new CheckBox(this);
             File f = ListUpdater.listFile(this, e.getKey());
-            cb.setText(e.getValue() + (f.exists() ? "" : "  — belum diunduh"));
+            cb.setText(e.getValue() + (f.exists() ? "" : "  ·  belum diunduh"));
+            cb.setTextSize(14);
+            cb.setTextColor(INK);
+            cb.setPadding(0, dp(6), 0, dp(6));
             cb.setChecked(prefs.getBoolean("list_" + e.getKey(), "standard".equals(e.getKey())));
             cb.setOnCheckedChangeListener((b, checked) ->
                     prefs.edit().putBoolean("list_" + e.getKey(), checked).apply());
             listChecks.put(e.getKey(), cb);
-            root.addView(cb);
+            lists.addView(cb);
         }
-
-        Button update = new Button(this);
-        update.setText("UNDUH / PERBARUI LIST TERPILIH");
-        update.setBackgroundColor(CYAN);
-        update.setTextColor(Color.WHITE);
+        Button update = primaryButton("Unduh / Perbarui List", BLUE, Color.WHITE);
         update.setOnClickListener(v -> downloadSelected());
-        root.addView(update, lp);
+        lists.addView(update);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setVisibility(View.GONE);
-        root.addView(progress);
-        updateInfo = label("", 12, Color.DKGRAY, false);
-        root.addView(updateInfo);
+        lists.addView(progress);
+        updateInfo = text("", 12, MUTED, false);
+        lists.addView(updateInfo);
+        root.addView(lists);
 
-        root.addView(label("Upstream (penerus query yang lolos):", 15, NAVY, true));
+        // ---- Upstream card ----
+        LinearLayout up = card();
+        up.addView(text("Upstream DoH", 16, INK, true));
+        up.addView(text("Penerus terenkripsi untuk query yang lolos filter.", 12.5f, MUTED, false));
         RadioGroup rg = new RadioGroup(this);
-        addDoh(rg, "Cloudflare DoH (bawaan)", "https://dns.cloudflare.com/dns-query");
-        addDoh(rg, "Quad9 DoH", "https://dns.quad9.net/dns-query");
-        addDoh(rg, "AdGuard DoH", "https://dns.adguard-dns.com/dns-query");
-        addDoh(rg, "NextDNS DoH (isi ID profilmu di bawah)", "https://dns.nextdns.io/");
-        root.addView(rg);
-        nextdnsHost = new EditText(this);
-        nextdnsHost.setHint("ID profil NextDNS (mis. abc123) — hanya untuk opsi NextDNS");
+        LinearLayout.LayoutParams rgLp = new LinearLayout.LayoutParams(-1, -2);
+        rgLp.setMargins(0, dp(6), 0, 0);
+        rg.setLayoutParams(rgLp);
+        addDoh(rg, "Cloudflare (bawaan)", "https://dns.cloudflare.com/dns-query");
+        addDoh(rg, "Quad9", "https://dns.quad9.net/dns-query");
+        addDoh(rg, "AdGuard", "https://dns.adguard-dns.com/dns-query");
+        addDoh(rg, "NextDNS — pakai ID profilmu", "https://dns.nextdns.io/");
+        up.addView(rg);
+        nextdnsHost = field("ID profil NextDNS (mis. abc123)");
         nextdnsHost.setText(prefs.getString("nextdns_id", ""));
-        root.addView(nextdnsHost);
+        up.addView(nextdnsHost);
         rg.setOnCheckedChangeListener((g, id) -> applyDoh(id));
+        root.addView(up);
 
-        root.addView(label("Cek domain (diblokir list mana?):", 15, NAVY, true));
-        EditText domain = new EditText(this);
-        domain.setHint("mis. doubleclick.net");
-        root.addView(domain);
-        Button check = new Button(this);
-        check.setText("CEK DOMAIN");
+        // ---- Domain check card ----
+        LinearLayout checkCard = card();
+        checkCard.addView(text("Cek Domain", 16, INK, true));
+        checkCard.addView(text("Domain ini diblokir list yang mana?", 12.5f, MUTED, false));
+        EditText domain = field("mis. doubleclick.net");
+        checkCard.addView(domain);
+        Button check = primaryButton("Cek Sekarang", NAVY, Color.WHITE);
         check.setOnClickListener(v -> {
             String d = domain.getText().toString().trim().toLowerCase();
             if (d.isEmpty()) return;
             ensureActivityStore();
             String hit = Engine.store.blockingList(d);
             checkResult.setText(hit != null
-                    ? "⛔ " + d + " DIBLOKIR oleh list: " + hit
-                    : "✅ " + d + " tidak diblokir list yang aktif/terunduh.");
+                    ? "⛔  " + d + " diblokir oleh list: " + hit
+                    : "✅  " + d + " tidak diblokir list yang aktif/terunduh.");
+            checkResult.setTextColor(hit != null ? RED : Color.rgb(22, 163, 74));
         });
-        root.addView(check);
-        checkResult = label("", 13, Color.DKGRAY, false);
-        root.addView(checkResult);
+        checkCard.addView(check);
+        checkResult = text("", 13, MUTED, false);
+        LinearLayout.LayoutParams crLp = new LinearLayout.LayoutParams(-1, -2);
+        crLp.setMargins(0, dp(10), 0, 0);
+        checkCard.addView(checkResult, crLp);
+        root.addView(checkCard);
 
-        TextView foot = label("v1.0.0 • List diperbarui otomatis dari repo dnshaven (jadwal harian GitHub Actions).\nMatikan dari tombol di atas atau dari notifikasi VPN sistem.", 11, Color.GRAY, false);
-        foot.setPadding(0, 28, 0, 0);
-        root.addView(foot);
+        TextView foot = text("DNSHaven v1.0.1 · github.com/jawaadalah/dnshaven\nList diperbarui harian oleh GitHub Actions di repo.",
+                11, MUTED, false);
+        foot.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams fLp = new LinearLayout.LayoutParams(-1, -2);
+        fLp.setMargins(0, dp(18), 0, 0);
+        root.addView(foot, fLp);
 
         ScrollView sv = new ScrollView(this);
+        sv.setBackgroundColor(BG);
         sv.addView(root);
         setContentView(sv);
     }
 
-    private void addDoh(RadioGroup rg, String text, String url) {
+    private void addDoh(RadioGroup rg, String label, String url) {
         RadioButton rb = new RadioButton(this);
-        rb.setText(text);
+        rb.setText(label);
+        rb.setTextSize(14);
+        rb.setTextColor(INK);
+        rb.setPadding(0, dp(5), 0, dp(5));
         rb.setId(View.generateViewId());
         dohByRadio.put(rb.getId(), url);
         rb.setChecked(url.equals(prefs.getString("doh_url", "https://dns.cloudflare.com/dns-query"))
-                || (url.endsWith("nextdns.io/") && prefs.getString("doh_url", "").contains("nextdns")));
+                || (url.contains("nextdns") && prefs.getString("doh_url", "").contains("nextdns")));
         rg.addView(rb);
     }
 
@@ -190,7 +286,7 @@ public class MainActivity extends Activity {
             if (!id.isEmpty()) url = "https://dns.nextdns.io/" + id;
         }
         prefs.edit().putString("doh_url", url).apply();
-        Engine.lastEvent = "Upstream diatur: " + url + (Engine.running ? " (berlaku setelah VPN dinyalakan ulang)" : "");
+        Engine.lastEvent = "Upstream: " + url + (Engine.running ? " (berlaku saat VPN dinyalakan ulang)" : "");
     }
 
     private void ensureActivityStore() {
@@ -214,7 +310,6 @@ public class MainActivity extends Activity {
             remaining[0]++;
         }
         if (remaining[0] == 0) {
-            // still refresh the standard list from the repo (it updates daily)
             remaining[0] = 1;
             startOne("standard", remaining, sb);
             return;
@@ -234,7 +329,7 @@ public class MainActivity extends Activity {
                     if (--remaining[0] <= 0) {
                         progress.setVisibility(View.GONE);
                         updateInfo.setText(sb.toString());
-                        Engine.lastEvent = "List diperbarui. Nyalakan ulang VPN agar list baru dipakai.";
+                        Engine.lastEvent = "List diperbarui — nyalakan ulang VPN agar dipakai.";
                         rebuildChecks();
                     }
                 });
@@ -245,8 +340,7 @@ public class MainActivity extends Activity {
     private void rebuildChecks() {
         for (Map.Entry<String, CheckBox> e : listChecks.entrySet()) {
             File f = ListUpdater.listFile(this, e.getKey());
-            String base = LIST_LABELS.get(e.getKey());
-            e.getValue().setText(base + (f.exists() ? "" : "  — belum diunduh"));
+            e.getValue().setText(LIST_LABELS.get(e.getKey()) + (f.exists() ? "" : "  ·  belum diunduh"));
         }
     }
 
@@ -257,19 +351,13 @@ public class MainActivity extends Activity {
             return;
         }
         Intent prep = VpnService.prepare(this);
-        if (prep != null) {
-            startActivityForResult(prep, 42);
-        } else {
-            startService(new Intent(this, DnsVpnService.class));
-        }
+        if (prep != null) startActivityForResult(prep, 42);
+        else startService(new Intent(this, DnsVpnService.class));
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
-        if (req == 42 && res == RESULT_OK) {
-            startService(new Intent(this, DnsVpnService.class));
-        } else if (req == 42) {
-            Engine.lastEvent = "Izin VPN ditolak — perlindungan tidak jalan.";
-        }
+        if (req == 42 && res == RESULT_OK) startService(new Intent(this, DnsVpnService.class));
+        else if (req == 42) Engine.lastEvent = "Izin VPN ditolak — perlindungan tidak jalan.";
         super.onActivityResult(req, res, data);
     }
 
