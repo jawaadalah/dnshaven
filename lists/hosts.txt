@@ -1,6 +1,6 @@
 # DNSHaven blocklist (standard tier)
-# Built: 2026-12-08 08:05 UTC
-# Domains: 201656
+# Built: 2026-12-08 08:14 UTC
+# Domains: 201686
 # Sources: AdGuard DNS filter, AdGuard Mobile Ads filter, AdGuard Tracking Protection filter
 # License: MIT (list compilation); upstream lists keep their own licenses
 0.0.0.0 0.avmarket.rs
@@ -48693,6 +48693,7 @@
 0.0.0.0 effervescentvista.com
 0.0.0.0 efficientbook.biz
 0.0.0.0 efficientdenim.com
+0.0.0.0 efficientkiwi.com
 0.0.0.0 efficientlilac.com
 0.0.0.0 efficientorbit.co
 0.0.0.0 efficientwing.com
@@ -51477,6 +51478,7 @@
 0.0.0.0 euzjz.modlily.com
 0.0.0.0 euzlrelammhfi.online
 0.0.0.0 euznkzunuotfe.online
+0.0.0.0 euzqfnscebzer.site
 0.0.0.0 ev.alpha7prost.com
 0.0.0.0 ev.api.bdg.com
 0.0.0.0 ev.kck.st
@@ -53102,6 +53104,7 @@
 0.0.0.0 fangyhiggled.com
 0.0.0.0 fanless.net
 0.0.0.0 fanmanreeves.com
+0.0.0.0 fannerascared.com
 0.0.0.0 fannierunarysmalm.cfd
 0.0.0.0 fannonsmalter.cfd
 0.0.0.0 fanpapers.com
@@ -55901,6 +55904,7 @@
 0.0.0.0 formula.caravanbd.com
 0.0.0.0 formulaire.lecnfpt.fr
 0.0.0.0 formularespiterouge.com
+0.0.0.0 formyldunst.com
 0.0.0.0 forpci3.siege-corp.com
 0.0.0.0 forsakenburn.com
 0.0.0.0 forsakesonswept.com
@@ -56909,6 +56913,7 @@
 0.0.0.0 ftpqnewfkkgcfv.com
 0.0.0.0 ftpshop.com.vn
 0.0.0.0 ftpshopvn.com
+0.0.0.0 ftqaoghnowac.com
 0.0.0.0 ftqmv.midtownumbrellas.com
 0.0.0.0 ftqn9wedv.com
 0.0.0.0 ftqoceevwykvm.website
@@ -57029,6 +57034,7 @@
 0.0.0.0 fully.bregje.nl
 0.0.0.0 fulmar.net.anwalt.de
 0.0.0.0 fulohsdudxyhc.site
+0.0.0.0 fulthrelatch.click
 0.0.0.0 fulvenebocca.com
 0.0.0.0 fuma8ligq.com
 0.0.0.0 fumariclycian.cfd
@@ -61884,6 +61890,7 @@
 0.0.0.0 gswpucfwjokxw.site
 0.0.0.0 gswtol.com
 0.0.0.0 gswxb.31philliplim.com
+0.0.0.0 gsxlrobuhhabi.space
 0.0.0.0 gsxytzcnwtyht.online
 0.0.0.0 gsyegj.shatura.com
 0.0.0.0 gsyhhpzcaysaz.site
@@ -71330,6 +71337,7 @@
 0.0.0.0 httr.redskins.com
 0.0.0.0 htttkhcaclhsg.space
 0.0.0.0 htufkxrviozxm.space
+0.0.0.0 htujvghkhgkqr.space
 0.0.0.0 htukmobukvkdi.website
 0.0.0.0 htuxcnfthocuo.online
 0.0.0.0 htvrhfnjawzer.website
@@ -81650,6 +81658,7 @@
 0.0.0.0 ksgpdp.shopagh.com
 0.0.0.0 kshtn.red-equipment.com.au
 0.0.0.0 ksiolvcitumph.space
+0.0.0.0 ksiwnoiptgowq.site
 0.0.0.0 ksjjog.xspo.de
 0.0.0.0 kskai.visionveda.in
 0.0.0.0 kskbpvqhwamtu.site
@@ -83027,6 +83036,7 @@
 0.0.0.0 lcpmd.phoenixphaseconverters.com
 0.0.0.0 lcqbi7nsv.com
 0.0.0.0 lcqcytea.panicframe.com
+0.0.0.0 lcqdmreobuqet.online
 0.0.0.0 lcqncipmxvelsw.com
 0.0.0.0 lcrebbqmvlbtno.com
 0.0.0.0 lcrft.comercialdelsol.com.do
@@ -97675,6 +97685,7 @@
 0.0.0.0 mbini.hellowellness.ai
 0.0.0.0 mbizarnmmptvh.space
 0.0.0.0 mbjbs.thecoutureclub.com
+0.0.0.0 mbjeyeozqrjbe.online
 0.0.0.0 mbjrkm2.com
 0.0.0.0 mbjrkmms.com
 0.0.0.0 mbkkrjbdhhdef.online
@@ -97720,6 +97731,7 @@
 0.0.0.0 mbsy.co
 0.0.0.0 mbthynqxqpotz.online
 0.0.0.0 mbtk-bank.com
+0.0.0.0 mbtmzjjghgtis.website
 0.0.0.0 mbtneybebmsnc.space
 0.0.0.0 mbuht.presscription.co.uk
 0.0.0.0 mbuqxdxsra.com
@@ -111638,6 +111650,7 @@
 0.0.0.0 onotkjty.com
 0.0.0.0 onoztg.ultimate-guitar.com
 0.0.0.0 onpaslsre.in
+0.0.0.0 onptdgjxtnoue.site
 0.0.0.0 onpvgckoqivky.space
 0.0.0.0 onrbmrwalqttw.website
 0.0.0.0 onrptoui.barlife.no
@@ -112905,6 +112918,7 @@
 0.0.0.0 owxcmf.naire-seisakusho.jp
 0.0.0.0 owxjywbradusj.online
 0.0.0.0 owywlwjvvkcjc.site
+0.0.0.0 owzdrtjsqapjl.space
 0.0.0.0 owzmdz.glamira.co.uk
 0.0.0.0 owzpc.lionbeddenshop.nl
 0.0.0.0 ox.bncounter.com
@@ -113057,6 +113071,7 @@
 0.0.0.0 ozjsxokbzexyr.site
 0.0.0.0 ozjzsu.intelligentsiacoffee.com
 0.0.0.0 ozkkuy.fabianafilippi.com
+0.0.0.0 ozkpzubzu.in
 0.0.0.0 ozkqakffarri.com
 0.0.0.0 ozlhjzqupdyuu.site
 0.0.0.0 ozljitrwzoleg.online
@@ -114520,6 +114535,7 @@
 0.0.0.0 pastehazel.com
 0.0.0.0 pastelentirely.com
 0.0.0.0 pastelskill.com
+0.0.0.0 pastesdautiesserolin.cfd
 0.0.0.0 pastfibres.cfd
 0.0.0.0 pastoralroad.com
 0.0.0.0 pastoraspers.cyou
@@ -119311,6 +119327,7 @@
 0.0.0.0 pulikhingleijore.qpon
 0.0.0.0 pullcf.com
 0.0.0.0 pulldooreanvilbick.cfd
+0.0.0.0 pulledaliipoeniobate.cyou
 0.0.0.0 pulledbagsful.cfd
 0.0.0.0 pulletsbucky.cyou
 0.0.0.0 pullsalveola.com
@@ -120287,6 +120304,7 @@
 0.0.0.0 qcnmt.swimoutlet.com
 0.0.0.0 qcobvdvhldboz.online
 0.0.0.0 qcofd.trueseamoss.com
+0.0.0.0 qcpdhcjt.com
 0.0.0.0 qcppad.merrell.com
 0.0.0.0 qcpqn.bunkbedsforadults.com
 0.0.0.0 qcpzd.shopatlasgrey.com
@@ -120482,6 +120500,7 @@
 0.0.0.0 qfoiss.lendingtree.com
 0.0.0.0 qfolfaguuzvmm.site
 0.0.0.0 qfpdiqbjienhw.site
+0.0.0.0 qfqgmaptbhtuq.site
 0.0.0.0 qfqgsg.bodylogicmd.com
 0.0.0.0 qfqgzbbjjutfs.site
 0.0.0.0 qfqwgarymap.com
@@ -121718,6 +121737,7 @@
 0.0.0.0 quojugvrafzuj.online
 0.0.0.0 quokkacheeks.com
 0.0.0.0 quokkasgraf.com
+0.0.0.0 quotasyoicks.com
 0.0.0.0 quotationgambling.com
 0.0.0.0 quote.bathplanetoffers.com
 0.0.0.0 quote.dabellaoffers.com
@@ -126656,6 +126676,7 @@
 0.0.0.0 rubouthunger.com
 0.0.0.0 rubrafoz.com
 0.0.0.0 rubwonders.com
+0.0.0.0 rubyblossom.org
 0.0.0.0 rubyblu.com
 0.0.0.0 rubylife.go2cloud.org
 0.0.0.0 rubymoonwinery.com
@@ -126951,6 +126972,7 @@
 0.0.0.0 rwglmbgecjkom.space
 0.0.0.0 rwgsidrmjrghq.online
 0.0.0.0 rwgvmsieccxdw.site
+0.0.0.0 rwh65noknu.com
 0.0.0.0 rwhdta.bigsizeclub.co.kr
 0.0.0.0 rwhneg.breaking-news.jp
 0.0.0.0 rwhxz.space
@@ -140527,6 +140549,7 @@
 0.0.0.0 skvnlg.unisportstore.at
 0.0.0.0 skvpwecqrbovi.online
 0.0.0.0 skw.rngo.ca
+0.0.0.0 skwdsbhhptash.site
 0.0.0.0 skwstat.ru
 0.0.0.0 skwumz.asphaltgold.de
 0.0.0.0 skxbbj.clasic.jp
@@ -167910,6 +167933,7 @@
 0.0.0.0 survey.transaction.giftcards.com
 0.0.0.0 survey.xo.com
 0.0.0.0 surveybindgeneration.com
+0.0.0.0 surveycozy.com
 0.0.0.0 surveyinghoarfrost.com
 0.0.0.0 surveyrengue.cfd
 0.0.0.0 surveys.executiveboard.com
@@ -168740,6 +168764,7 @@
 0.0.0.0 sxzrwvidonkqe.space
 0.0.0.0 syagypntcerhx.space
 0.0.0.0 syb8jon4zb.com
+0.0.0.0 sybakpamjukyt.space
 0.0.0.0 sybens.vechtsportonline.nl
 0.0.0.0 sybilevolver.shop
 0.0.0.0 sybspipmmiozz.online
@@ -183720,6 +183745,7 @@
 0.0.0.0 uhngoc.revolveclothing.es
 0.0.0.0 uhnvoddrtwyeg.website
 0.0.0.0 uhodsplo.com
+0.0.0.0 uhoh.etke.cc
 0.0.0.0 uhpdsplo.com
 0.0.0.0 uhpio.activatedyou.com
 0.0.0.0 uhppnuqatxbaw.online
@@ -187096,6 +187122,7 @@
 0.0.0.0 vdokgs.wheelup.it
 0.0.0.0 vdolytics.vdo-shop.com
 0.0.0.0 vdopia.com
+0.0.0.0 vdpkhiihfwiyo.site
 0.0.0.0 vdqkegutiwxez.website
 0.0.0.0 vdrebz.kathmandu.com.au
 0.0.0.0 vdrfga.deagoshop.ru
@@ -192098,6 +192125,7 @@
 0.0.0.0 wfdztaeuqdyds.online
 0.0.0.0 wffbdim.com
 0.0.0.0 wfffzb.iheal.co.kr
+0.0.0.0 wfgisaceyrzmt.online
 0.0.0.0 wfgo5vjs6cp0cdjx7bms3cn9lof2p01xho0pxgm1fd2fah3j5d8qd7x1d6eu.me
 0.0.0.0 wfguzx.ayudaenaccion.org
 0.0.0.0 wfhdci.sifjakobs.dk
@@ -198928,6 +198956,7 @@
 0.0.0.0 yqgngxvw.mybos.com
 0.0.0.0 yqgtuqf.icu
 0.0.0.0 yqhbbppxapnzx.site
+0.0.0.0 yqhkkgewvdugj.online
 0.0.0.0 yqhorcill.com
 0.0.0.0 yqhpp.thehonestkitchen.com
 0.0.0.0 yqhzzrmwbdgxo.online
@@ -200121,6 +200150,7 @@
 0.0.0.0 zferbkcfprilb.space
 0.0.0.0 zferral.com
 0.0.0.0 zffcs.isotunes.ca
+0.0.0.0 zffrwwtrjrlej.space
 0.0.0.0 zffytaoudqlw.com
 0.0.0.0 zfgvxstfdxdlj.website
 0.0.0.0 zfhgp.fruits-passion.com
