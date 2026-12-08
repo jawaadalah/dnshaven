@@ -1,5 +1,5 @@
 ! DNSHaven blocklist
-! Built: 2026-12-08 07:40 UTC
+! Built: 2026-12-08 07:48 UTC
 ! Domains: 201744
 ! Sources: AdGuard DNS filter, AdGuard Mobile Ads filter, AdGuard Tracking Protection filter
 ! License: MIT (list compilation); upstream lists keep their own licenses
