@@ -1,5 +1,10 @@
 {
-  "built_utc": "2026-12-08 08:14 UTC",
+  "built_utc": "2026-12-08 08:26 UTC",
+  "leakshield_id_domains": 43895,
+  "replayshield_domains": 53,
+  "provenance_entries": 454872,
+  "vault_status": "no-vault-file",
+  "vault_domains": 0,
   "standard": {
     "total_domains": 201686,
     "per_source_domains": {

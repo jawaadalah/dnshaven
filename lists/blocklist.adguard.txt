@@ -1,5 +1,5 @@
 ! DNSHaven blocklist (standard tier)
-! Built: 2026-12-08 08:14 UTC
+! Built: 2026-12-08 08:26 UTC
 ! Domains: 201686
 ! Sources: AdGuard DNS filter, AdGuard Mobile Ads filter, AdGuard Tracking Protection filter
 ! License: MIT (list compilation); upstream lists keep their own licenses
