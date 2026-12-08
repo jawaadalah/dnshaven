@@ -1,9 +1,11 @@
 # DNSHaven LeakShield ID
-# Built: 2026-12-08 08:46 UTC
-# Domains: 43895
-# Indonesian-context threats (pinjol/judol/data-broker patterns) extracted
-# from upstream gambling + threat-intelligence + fake lists. Heuristic: a
-# domain qualifies only if an upstream threat list already contains it.
+# Built: 2026-12-08 09:57 UTC
+# Domains: 44405
+# Indonesian-context threats (pinjol/judol + v2 smishing & APK-scam
+# patterns: fake invitations, parcel receipts, couriers, bank apps)
+# extracted from upstream gambling + threat-intelligence + fake lists.
+# Heuristic: a domain qualifies only if an upstream threat list
+# already contains it.
 0-online-casino.us
 000-online-casino.com
 0000bet-slot.com
@@ -215,6 +217,7 @@
 12msislot.com
 12win.casino
 13-07m.casino
+1334bets10-adresi.com
 1337gamescasino.com
 1348.casino
 1362joycasino.com
@@ -243,9 +246,11 @@
 14win-bitcoincasinowebsite.fun
 15-07a.casino
 1503casinobets10.com
+1504bets10adresi.com
 1506bets10-casino.com
 150casino-bonus.de
 150casinobonus.com.de
+1556bets10adresi.com
 155bet-slot.com
 1565.casino
 15bet2.casino
@@ -325,6 +330,7 @@
 1971-casino.net
 1976casino.team
 1982.casino
+1988bets10adresi.com
 1990.casino
 1995.casino
 1998.casino
@@ -846,6 +852,7 @@
 1xbet-2001.casino
 1xbet-6050.casino
 1xbet-777.casino
+1xbet-adresi.com
 1xbet-argentina.casino
 1xbet-az-casino.com
 1xbet-az-casino2.com
@@ -1066,6 +1073,7 @@
 20-betcasinos.com
 200bet.casino
 2011vdcasino.com
+2016presidentialdebateschedule.com
 2026slots.org
 2027vdcasino.com
 208win.casino
@@ -3300,6 +3308,7 @@ a888bet-casino.com
 a888bet-casino.net
 a88vip.casino
 a8bet.casino
+a8cv.foresight.jp
 a97.casino
 a99betgacor.ink
 aa2222.casino
@@ -3346,11 +3355,14 @@ abuking-casino.org
 abukingcasino.fr
 abutogel.com
 abutogelmacau.com
+abv-103938.square.site
+abv-108382.square.site
 ac789.casino
 acapulcocasino723.com
 acapulcocasinobilgi.xyz
 acasino.sk
 accesselite.casino
+accidentallyplatinumresistance.com
 accslot888.org
 accumulategrownupcasino.com
 ace-casino.fr
@@ -3391,6 +3403,7 @@ acetoto888-w.net
 acetoto888-y.net
 acetoto888d.com
 acewin-casino.com
+acheter-esim.fr
 acidprejudice.com
 acrpokercasino-ch.ch
 actioncasino.app
@@ -3401,11 +3414,13 @@ actogel.xyz
 acutogelvip.com
 ad123.casino
 ad7777.casino
+ada.tresio.co
 ada777slot.fun
 adamtoto123.xyz
 adamtotovip.com
 adbsmetrics.lotterentacar.net
 addisplaycasino.com
+adef-residences.fr
 adelaide.casino
 adipatislot-games.com
 adipatislot-win.com
@@ -3431,12 +3446,15 @@ admiralx-go.casino
 admiralx8zm.casino
 admiralxcasino.buzz
 admiralxcazno.casino
+adres.internet.com
+adresi-jojobet.com
 adrian-slots.com
 adrianscasino.com
 ads-lot.ru
 ads.casinocity.com
 ads.casinocontroller.com
 ads.lot-tissimo.com
+ads.squaresite.com
 adslot.com
 adslot.uc.cn
 adslots.com
@@ -3522,6 +3540,7 @@ akibawincasinos.com
 akjogo.casino
 akosivybratonlinecasino.com
 akses-totobetsite.com
+aksfwtoeorsre.site
 akslot-login.com
 akslot.io
 aktortogel-orange.com
@@ -3664,6 +3683,7 @@ allgame-casino.online
 allgemcasinos.com
 alljackpotscasino.com
 allnewcasinos.net
+allpcsoftwares.info
 allpgslots.com
 allpgslots.net
 allpkslots777.net
@@ -3858,6 +3878,8 @@ anakslot188.com
 anaktogel.com
 analisedeslots.com
 analiticas.poderjudicial.es
+analytics-broker.resi.io
+analytics.1000ventures.io
 analytics.888casino.ca
 analytics.888casino.com
 analytics.888casino.es
@@ -3871,18 +3893,24 @@ analytics.casinorewsrds.com
 analytics.cryptoslotsgame.com
 analytics.fortunacasino.be
 analytics.fridaycasino.com
+analytics.hbcse.tifr.res.in
 analytics.irgac.org
 analytics.judial.com
 analytics.kryptotools24.de
 analytics.lottiefiles.com
 analytics.mahjongo.com
+analytics.mresidence.com
+analytics.residencemagazine.se
 analytics.southpointcasino.com
+analytics.sumaresimoveis.com.br
+analytics.viamaresimobiliaria.com.br
 analyzecasino.com
 anandaslot.xyz
 anaslotsuper.com
 anb9.casino
 anc8.casino
 andreascasinos.sbs
+andresinmobiliaria.com.ar
 andrewcasino.com
 android-casino-player-win.top
 android-casino.se
@@ -3891,6 +3919,7 @@ andromedacasino.es
 andromedasino-casino.fr
 andromedasinocasino.fr
 anehotslot.com
+angels-residence.com
 angelslotasia2.com
 angelspin-casino.gr
 angka1toto.com
@@ -3898,6 +3927,7 @@ angkatoto20617.com
 angkatoto21229.com
 angkatotoid.org
 angkawaktogel.org
+angkorecoresidence.com
 angpao78.casino
 animalcasino.xyz
 annti-prott21.my.id
@@ -3916,6 +3946,7 @@ anonymouscasino1.fr
 anonymouscasinos.ltd
 anonymouscasinos.uk
 ante.casino
+antonresidential.com
 anugerahslot-seo.com
 anycoincasinos.com
 ao88008.casino
@@ -3964,9 +3995,16 @@ aphroditecasino24.fr
 aphroditecasinoo.fr
 aphroditecasinos.fr
 aphroditescasino.fr
+aphxav.green-acres.it
 api-pgslotvip1.com
 api-slotsshow-dev.com
 api-slotsshow.com
+api.artesanatoemresina.shop
+api.inovaresidencial.com
+api.methodelymphcare.site
+api.resibag.com.br
+api.viverderesina.com
+api.viverderesinaepoxi.com
 api66.casino
 apigacor88a.net
 apigacor88ad.com
@@ -4258,11 +4296,13 @@ aspcasino.xyz
 aspectcasino.xyz
 asper-casino.fr
 aspercasino.fr
+asperityresidential.com
 asperscasino.app
 aspincasino.vip
 assbet.casino
 assemblycasino.xyz
 assumecasino.xyz
+assurance-resilie-pascher.fr
 assurecasino.xyz
 assuredcasino.xyz
 asta-casino.com
@@ -4276,6 +4316,7 @@ at-mafia-casino.com
 at-mafia-casino.org
 at-mafiacasinoonline.com
 at-onlinecasino.com
+at.adtech.redventures.io
 atb-slots.club
 atefia-au.casino
 atefia-casino.fr
@@ -4306,6 +4347,9 @@ atom-casino7777c.top
 atombet-casino.fr
 atombetcasino.fr
 atos777gacor.com
+atresiaworker.click
+att-103444-106506.square.site
+att-mail-com-110087.square.site
 aturanugerahtoto.net
 au-allyspin-casino.com
 au-atefia.casino
@@ -4500,6 +4544,7 @@ avocasino.fr
 avocasino800.com
 avocasinos.com
 avroracasino.biz
+avvabet-grs-adresi2.sbs
 aw8gacor.com
 awcslots.com
 awpslot.cam
@@ -4638,6 +4683,7 @@ azurcasinofrance.fr
 azurcasinoo.fr
 azurcasinos.org
 azure-casino.fr
+azure-signal.com
 azurecasino-fr.fr
 azurslot-casino.bet
 azurslot.cz
@@ -4787,6 +4833,7 @@ bahiscasinobakimda.com
 bahiscasinobilgi.xyz
 bahiscasinodenemetalep.com
 bahiscasinotv84.com
+bahisgunceladresi.com
 bahraincasinosites.com
 bahrainonlinecasino.com
 bahsegel-bahiscasino.com
@@ -5209,6 +5256,7 @@ beonbetcasino.bet
 beonbetcasino.fr
 beonbetcasino.onl
 berastogel4.com
+berhadiahspin.shop
 beritaagenjudi.com
 beritacasino.id
 beritatigatogel.org
@@ -5222,6 +5270,8 @@ berlin.casino
 bermainslot238.com
 bertil-casino.one
 bertilcasino.nu
+bertinresiant.qpon
+besiasmere.site
 besplatne-slot-igre.com
 besplatnecasinoigreonline.com
 best-aucasinos.com
@@ -5716,6 +5766,7 @@ betarcticacasino.com
 betarcticacasino.fr
 betarno-casino-uk.com
 betarno.casino
+betasusgiris-adresi.vip
 betatcasino.com
 betbaycasino.casino
 betbayde.casino
@@ -5750,6 +5801,7 @@ betcavecasino-es.click
 betcavecasino-es.top
 betcavecasino-es.website
 betchain-casino.com
+betcio-giris-adresi.com
 betciocasino.fr
 betcity-casino-online.com
 betcitycasino-de.de
@@ -5768,6 +5820,9 @@ betcommit-casino.com
 betcrownscasino.com
 betcup-vdcasino.xyz
 betdiwa.casino
+betebet-adresimiz-guncel.com
+betebet-adresimiz.com
+betebet-tekadresi.com
 betera-casino.one
 betesporte-cryptocasino.win
 beteum-casino.fr
@@ -6071,6 +6126,7 @@ betpanda-casino.one
 betpandacasino.fr
 betpandacasino.io
 betpandacasino.one
+betpark-orjadresim.com
 betpasbahiscasino.com
 betpassioncasino.fr
 betpir-casino.com
@@ -6140,14 +6196,31 @@ bets-match-casino.com
 bets-match-casinos.com
 bets-matches-casino.com
 bets-son-casino.com
+bets10-anlikgirisadresi2026.com
+bets10-bahisgirisadresi.com
 bets10-casino.org
 bets10-casinoerisim.com
 bets10-casinohizmet.com
+bets10-erisimadresi.com
+bets10-girisadresi26.com
+bets10-gunceladresi.com
 bets10-guncelcasinogiris.com
+bets10-mobiladresi.com
 bets10-mobilcasino.com
 bets10-onlinecasino.com
+bets10-orjinaladresi.com
+bets10-orjinaltekadresi.com
+bets10-pokeradresi.com
 bets10-slotadresi.com
+bets10-turkiyeadresi.com
+bets10-vipgirisadresi.com
+bets10-webadresi.com
+bets10-yenigirisadresi.com
+bets10-yenilenenadresi.com
+bets10anlikadresin26.com
+bets10girisinadresi.com
 bets10guncelcasinogel.com
+bets10guvenliadresi.com
 bets10tr-casino.com
 bets24-casino-ch.com
 bets24-casino1.com
@@ -6175,10 +6248,13 @@ betsafecasino-es.click
 betsafecasino-es.top
 betsafecasino-es.website
 betsalacasino.vip
+betsat-adresiorjinal.com
+betsat-betadresi.com
 betsat-casino-tr.com
 betsat-casino.com
 betsat-casino.one
 betsat-casino.org
+betsat-kazancadresi.com
 betsat-livecasino.com
 betsat-resmicasino.com
 betscarabcasino-fr.com
@@ -6240,6 +6316,7 @@ betterwincasino.fr
 betterworldcasinos.com
 betticasinoplayuk.com
 bettilt-casino.top
+bettilt-tr-adresi.com
 bettiltcasino.fr
 bettiltcasinotr.com
 bettime-casino.it
@@ -6379,6 +6456,7 @@ bgocasino.one
 bh456.casino
 bh799.casino
 bhagya88.casino
+bhlextresinvios.com
 bhs.lotilabs.co.uk
 bhs.lotilabs.com
 bi39.casino
@@ -6757,6 +6835,7 @@ bitzamo60casino.online
 bitzcasino2.com
 bitzcasinowin.pro
 bizocasino-online.com
+bizresilience.com
 bizzo-casino-at.com
 bizzo-casino-canada.ca
 bizzo-casino-de.com
@@ -6806,6 +6885,7 @@ bk8casino.co.uk
 bk8casino.ing
 bk8casino.live
 bk8casinobet.com
+bk8gresiniracingmotogp.com
 bk8thaicasino.co
 bk8thaislot.co
 bkslots.com
@@ -7217,6 +7297,7 @@ boostcasino.com
 boostcasino.shop
 bora-casino.com
 bordertowncasinorv.com
+boredomresistbees.com
 borgatacasino.com.102.122.2o7.net
 borgataonlinecasinousa.com
 borneo303casino.com
@@ -7227,6 +7308,7 @@ bosscasino.eu
 bosscasinos.com
 bossmahjong9.games
 bosstogelin.com
+botanicresidence.com
 botemaniacasino-espana.es
 botemaniacasino.click
 botemaniacasino.fr
@@ -7283,6 +7365,8 @@ bred2buck.casino
 bremen-casino.xyz
 brenjitu-slot.com
 bresbetcasinouk.com
+bresivocardine.com
+bridge-trezr-io-sso.square.site
 brilliantcasinos.com
 briobetscasino.com
 briobetscasino.de
@@ -7408,6 +7492,7 @@ bsb007-aus-casinos.com
 bsb007-casinos-aus.com
 bsb007casinos-australia.com
 bsbetusdtcasinos.online
+bsfwoiljskare.site
 bsportgr.casino
 bsportios.casino
 bstcasinos.com
@@ -7497,6 +7582,8 @@ burger-slot.com
 burncasino.xyz
 bursajpslot.com
 bursajudibola.com
+business-100430.square.site
+business-107847.square.site
 butuhwingacor.com
 buumicasino-ee.org
 buusti-casino-fi.com
@@ -7596,6 +7683,7 @@ cadoola-casino.fr
 cadoolacasino-es.top
 cadoolacasino.ch
 cadoolacasino.fr
+caesarresignedcedar.com
 caesars-casino-ca.com
 caesarscasino.com
 caesarsslot-en.com
@@ -7898,12 +7986,14 @@ captainslotsfr.fr
 captcha.id
 captogel3d.net
 captogeljp.net
+capture-site.com
 capycascasino.ch
 capycascasino.de
 capycascasino1.com
 capycascasino1.uk
 caramahjong.xyz
 caramenangtogel.com
+carcelsreside.com
 cardcasino.sk
 cardgem.casino
 cardlegend.casino
@@ -7911,6 +8001,7 @@ cardwincasino-slovakia.com
 cardzing.casino
 cardzu.casino
 carecasino.xyz
+caribantuan.help
 caribou-slot.com
 carlospincasino.casino
 carlospincasinos.nl
@@ -14421,7 +14512,9 @@ ccbuk.judithandcharles.com
 ccgg.casino
 ccggbitcoincasino.asia
 ccoin.casino
+cdn.residencemilano.org
 cdn.slots.baxter.olx.org
+cdnx.residencebolivarcamerota.it
 celcius-casino.fr
 celciuscasino.fr
 celebrity-casino.com
@@ -14518,6 +14611,8 @@ charmiuscanada.casino
 charmiuscasino-canada.com
 charmiuscasino1.com
 charmiuscasinoo.com
+chaussures-ideales.fr
+chaussuresideales.fr
 chaze.casino
 cheapslotscasino.com
 cheatcasino.xyz
@@ -14705,11 +14800,13 @@ circuscasinoenligne.fr
 circuscasinofr.fr
 cirrus-casino.com
 cirsacasinos.top
+citadelresiliency.com
 citramusi.co.id
 citratotoclingcling.com
 citrus-casino.com
 citrus-lucky-casino.click
 cityclubcasino.com
+citypaketet.se
 civictoto1.com
 cjto.top
 ck-344.casino
@@ -14835,7 +14932,9 @@ cmibetcasino.pro
 cmm88.casino
 cn-casino.net
 cnnslots.com
+co.vaicore.site
 co99.casino
+coastalresin.store
 cobber-casino.one
 cobber96casino.com
 cobra-casino.pl
@@ -14911,6 +15010,7 @@ coldbet-casino777.ru
 coldbet-slots777.ru
 coles-casino-online-au.com
 collatogel.org
+collect.resi.io
 collector.jackpotcitycasino.co.uk
 colok88slots.com
 coloktotoresmi.com
@@ -14920,6 +15020,7 @@ colosseumcasino.one
 com-178903.id
 comanchecachecasino.com
 combatcasino.info
+combinedresidency.org
 combo-casino.one
 comboslots.one
 come-on-casino.se
@@ -14940,6 +15041,7 @@ comoganharnocasino.world
 comparebitcoincasinos.com
 compareyourcasino.com
 completecasinolist.com
+comporium-040-1084.square.site
 concursodevinosrealcasinodemadrid.es
 config.toto.zipoapps.com
 congtogel168.site
@@ -14947,11 +15049,13 @@ congtogel88s.com
 connect2-casino.one
 connect2casino.one
 connectcasinoroad.org
+connetresident.com
 conquer-casino-uk.com
 conquercasino.com
 conquestador-casino.fr
 conquestador-casino.one
 conquestadorcasino.fr
+consejo-superior-esic.weebly.com
 conti-casino-at.com
 conti-casino-es.top
 conticasino-es.click
@@ -15116,6 +15220,7 @@ cratosroyalbetcasino-tr.com
 cratosroyalcasino.com
 cratosslot724.casino
 cratosslotcasino.fr
+crawfordresidentialmillet.com
 craybet-casino.com
 craze-casino.one
 crazecasino.one
@@ -15168,6 +15273,7 @@ creditcardcasinos.net
 creditonlinecasino.com
 creek168-casino.com
 creek888.casino
+cresinsurance.actonsoftware.com
 cresus-casino-es.top
 cresus-casino-fr.fr
 cresus-casino-francais.fr
@@ -15439,6 +15545,7 @@ crystalslot-ums6u.fun
 crystalslot-xu3be.fun
 crystalslot-xx91g.fun
 crystalslot.com
+cs1979sbeda.residence-customize.com
 csgo2casino.com
 csgocasino.co
 ct777com.casino
@@ -15476,6 +15583,7 @@ cy4.casino
 cyberclubcasino.com
 cybertimeonlinecasino.com
 cyqb.casino
+cz-100499.square.site
 cz-casino.com
 cz-casino.cz
 cz-goldbet-casino.com
@@ -15485,6 +15593,7 @@ d.casino
 d.thecasinowizard.com
 d1cecasino.com
 d2q.casino
+d2vig74li2resi.cloudfront.net
 d44.casino
 d555.casino
 d9-slot.com
@@ -15587,8 +15696,10 @@ dasistcasino.guru
 dasistcasino.xyz
 dasistcasino2.com
 data.a1casinous.com
+data.cx.unexpectedhotelsandresidences.com
 data.i.littlesixcasino.com
 data.justcasinodata.com
+data.paket.se
 databetcasino.one
 datecasino.xyz
 datslots.com
@@ -15628,6 +15739,7 @@ dbltotojuara.com
 dcasino.co
 dcasinogiris.com
 dct-casino.xyz
+dczicllonbfre.site
 dd555.casino
 dddd.biz.id
 dddphcasino.cfd
@@ -15751,6 +15863,7 @@ denniscasinos.sbs
 deplatincasino.de
 deposlot88-id.com
 depototo.cam
+depresis.com
 desaku.my.id
 desertnightscasino.com
 desicasino-in.com
@@ -15769,10 +15882,12 @@ deutschecasinos.blog
 deutschecasinos.casino
 deutschecasinos.cfd
 deutschelizenzcasinos.org
+deutschepost-paket.de
 deutschescryptocasino.com
 deutscheslotsonline.com
 deutschland-casino-ohne-lugas.de
 deutschland-godzcasino.com
+deutschland-paket.de
 deutschland-stonevegas-casino.online
 deutschland-stonevegas-casino.site
 deutschland-twincasino.com
@@ -15780,6 +15895,7 @@ deutschland-vox-casino.de
 deutschland-voxcasino.com
 deutschlandcasinos.info
 dev.sbphototours.com
+devcre.site
 dewa-kslot777.net
 dewa-kslot777.org
 dewa777-slot88.com
@@ -15823,6 +15939,7 @@ dgcasino-th.bet
 dgcasino-th.casino
 dgcasinoonline-th.com
 dgcasinovipthai.com
+dhl-paketstatus.de
 di88.casino
 diamond-mine.casino
 diamond7casino.com
@@ -15851,6 +15968,7 @@ didi.casino
 diebestenonlinecasino.de
 dieselwincasino-gb.com
 dieselwincasinogb.com
+dignifiedresident.com
 diju.digital
 dimeledakslot.com
 diner-delights-slot-demo.com
@@ -15902,6 +16020,7 @@ dn188.casino
 dn88con.casino
 dnatoto-login.com
 doaslot88.org
+dochmiiresidue.com
 dockslots.here
 doctorbetcasino.com
 docusign.uinssc.ac.id
@@ -15994,6 +16113,7 @@ doxxbet-casino-online.com
 doxxbet-casino-uk.com
 doxxbetcasino-sk.com
 doz.eusvip.shop
+dpd-paketkosten.click
 dpd.paypay-pl5.biz.id
 dpdcz.my.id
 dpnekototo.xyz
@@ -16454,6 +16574,7 @@ earns-boostwincasino.icu
 earns-boostwincasino.link
 earns-boostwincasino.top
 earns-boostwincasino.xyz
+eastlink-100812.square.site
 easyslots.com
 ebookcasino.info
 ecasino-bonus.com
@@ -16593,6 +16714,7 @@ egbcasino.one
 egslotsgames.sbs
 egyptcasinosites.com
 egyptslots.ltd
+eidolicresigns.cfd
 eight789.casino
 ejcasino-br.com
 ek333-app.casino
@@ -16643,6 +16765,7 @@ elemmelindo.co.id
 elenco-casinononaams.com
 eletia-casino.fr
 eletiacasino.fr
+elexbet-resmi-adres.icu
 elexus-online-casino.com
 elexuscasino1089.com
 elexuscasino1090.com
@@ -16757,6 +16880,7 @@ enrachacasino-online.com
 enrachacasino.one
 entercash-casinos.top
 entercasino.com
+enterpriseforesight247.com
 entropaycasino.ca
 enyocasino.com
 enzo-casino.fr
@@ -16774,8 +16898,10 @@ epicstaramp.casino
 epicstarcasino.live
 epicstarru.casino
 epictotobet.org
+epidemicforesight.com
 epscasinoat.com
 erisim-vdcasino.com
+erisimadresi-jojobet.icu
 ernestotorres.net
 ero-sgpslot.xyz
 es-casinoonline.com
@@ -16868,6 +16994,7 @@ europalace-casino.fr
 europe-777-casino.fr
 europe-fortunecasino.fr
 europe-fortunecasinofr.fr
+europe-west1-inderes-ir-pages-prod.cloudfunctions.net
 europeancasinoawards.com
 europeanonlinecasinonew.com
 europefortunecasino.fr
@@ -16894,6 +17021,7 @@ evacasinogames.team
 evaluacasino.com
 evarus7.casino
 evaspin.casino
+event-store.sitebehaviour.com
 ever-bet.casino
 everbet-casino.com
 everestcasino.one
@@ -16928,6 +17056,7 @@ excite-win-casino.ch
 excite-wincasino.ch
 excitewincasino-online.com
 exclusivecasino.com
+exodus-web3-saport.square.site
 expected-value-slot.com
 expektcasino.one
 expektcasino.org
@@ -16935,11 +17064,13 @@ expertcasinoau.com
 expertscasinoau.com
 exploradorslots.com
 exploraslots.com
+explore-site.com
 expresscasino.com
 expresscasino.xyz
 extra-casino-es.top
 extra-casino.ch
 extra-casino.net
+extrabet-gunceladresi.com
 extrabetgiris.casino
 extracasino-es.click
 extracasino-es.top
@@ -17029,6 +17160,7 @@ fa8fun.casino
 fabetband.casino
 fabeton.casino
 fabetskin.casino
+fabios-cafe.square.site
 fabulous-bingo.casino
 fabulousbingocasinouk.com
 fabulousvegascasino.fr
@@ -17144,6 +17276,7 @@ fano-betcasino.fr
 fanobet-casino.one
 fantasybetcasino.fr
 fantasyteamcasino.club
+fapi.resistenciaparachuveiro.com.br
 faracasino.co
 faraon-casino.one
 farfart.casino
@@ -17413,6 +17546,8 @@ files.casino
 filmcasino.xyz
 filmdramatogel.com
 finalistcasino.com
+finance-compare.site
+financeslibresinfo.net
 findmycasino.com
 findnewcasinos.co.uk
 findscasino.info
@@ -17420,6 +17555,7 @@ findthecasino.com
 findyourcasino.com
 finecasino.xyz
 finestcasinosonline.com
+finish.resinbonding.com
 finland-online-casino.org
 finlandia-casino1.com
 finlandia-casino7.com
@@ -17461,6 +17597,7 @@ five88casino.org
 five88eu.casino
 five8i.casino
 fixa-casino.one
+fixbet-guvenliadres.icu
 fixbet-slots.com
 fixbet88slot.com
 fixbetcasino.fr
@@ -17541,16 +17678,24 @@ forbes-casino-automaty.cz
 forbescasino.cz
 forbescasino.one
 forbescasinopromo.store
+forbesresistread.com
 forbet-casino-uk.com
 forbet-casino.one
 forbet-casino.pl
 forbetcasino.pl
 foreigncasino.org
 foreigncasinosites.com
+foresight-office.com
+foresightcoercive.com
+foresightenergy.net.mydays.de
+foresightjs.appspot.com
+foresightradioamorphous.com
+foresightretail.net.mydays.de
 forever-casino.com
 forever324.my.id
 forrandobet.casino
 forslotsneed.com
+forthwithresistsew.com
 forti-slots.co.uk
 fortuna-casino-es.top
 fortuna-casino.fr
@@ -18034,6 +18179,7 @@ fusototo.com
 futemaxonlinebitcoincasino.fun
 futoncasino.xyz
 futurecasinoca.club
+futuresignalmedia.com
 futureslots.online
 fv79.casino
 fv88-casino.com
@@ -18318,6 +18464,7 @@ gdcasino.top
 gdfcasino.pl
 gdslot888c.com
 geantcasino.fr
+gecfnc.foresight.jp
 gehaltslotse.de
 gelcasino103.com
 gelcasino112.com
@@ -18766,6 +18913,7 @@ glasscasino.xyz
 gldampcasino.top
 gleamingcasino.click
 gleamingcasino.com
+gleetresis.com
 glimmercasino.com
 glitzbets1.casino
 glitzbetsbet.casino
@@ -18824,6 +18972,7 @@ glorycasinoz.com
 gloryslotcasino.com
 glossybingocasino.com
 glovecasino.xyz
+gls-paketde.cyou
 glslots777.com
 glsso.my.id
 gmcasino8.com
@@ -19235,6 +19384,7 @@ goldzinocasino.fr
 goldzinocasino.nl
 goldzinocasino.pl
 goldzinocasinos-ch.com
+goliathventuresinc.com
 golisimo-casino.com
 golisimo-casino.gr
 golisimo-casino.it
@@ -19296,6 +19446,7 @@ gorillacasino-best.com
 gorillacasino.fr
 gorillacasino.nl
 gorillacasino1.fr
+gorsbphljucre.site
 goslot.com
 gosloto.app
 gosloto.ru
@@ -19322,6 +19473,7 @@ gowincasino.fr
 goyangtotomain.com
 gp.casino
 gpaycasinos.com
+gplstore.site
 gpoker.casino
 gpslotonline-com.lat
 gptlivecasino.xyz
@@ -19382,6 +19534,7 @@ grandmondial.casino
 grandmondialcasino.nl
 grandmondialcasino.one
 grandpasha-casino.com
+grandpashabet-143adresi.net
 grandpashabet-canlicasino.com
 grandpashabet-onlinecryptocasino.fun
 grandpashabet-yeni.casino
@@ -19535,11 +19688,22 @@ gtcasino.bet
 gtcasino.com
 gtcasino.fr
 gtm.aceletapetszeus.com
+gtm.adventuresinfreelance.net
 gtm.autotorino.it
+gtm.departures-international.com
+gtm.floresina.com
 gtm.fullcasino.bet
+gtm.ilmelogranoresidence.it
+gtm.laresidence.ma
 gtm.luckycasinoace.com
 gtm.momangcasino.se
+gtm.residencialiracema.com.br
+gtm.residenzaforcellini.it
+gtm.residenzamurialdo.it
 gtm.sohibslot.dev
+gtm.vivaresidencialsenior.com.br
+gtmserver.resilisevenn.com.br
+gtmserver.resinarecords.com
 gtrtoto11.com
 gtrtoto37.com
 gtwin-cryptocasinogames.site
@@ -19561,6 +19725,8 @@ guidecasinoau.com
 guidecasinos.ca
 guidecasinoudenrofus.com
 guita99.casino
+guncel-onwinadresi.com
+guncel-superbetinadresi.com
 guncelcasinolevant.com
 gunlakecasino.com
 gunsbet-casino.fr
@@ -19616,6 +19782,7 @@ hadesbetcasino.nl
 hadesbetcasino.one
 hadiahindoslot.info
 hadiahlakutoto.info
+hadiahmu.xyz
 haha777casino.cfd
 hahaspin-casino-uk.com
 hahaspincasino-gb.com
@@ -19711,6 +19878,7 @@ hazcasino1.fr
 hb882.casino
 hbingo.casino
 hboslot188a.info
+headraisepresidensu.shop
 heapsgoodcasino.com
 heapsofwinscasino.click
 heapsofwinsscasino.com
@@ -19771,6 +19939,8 @@ hennessy777slots.com
 henslot.cam
 henslot.urlklik.com
 henslotgas.com
+henwaresibylic.com
+herabet-ulasimadresi.com
 heracasinosite.com
 herakecasino-fr.fr
 herakecasino1.fr
@@ -19868,6 +20038,7 @@ hilcasino.pro
 hillo-casinos-fi.com
 hillo-casinos.com
 hillo-casinoss.com
+hiltonbet-resmiadresi.cam
 hinotruktoto.com
 hintcasino.com
 hiperbet.casino
@@ -19926,7 +20097,9 @@ hokiwonslotthailand.com
 holabet-casino.com
 holabet-casino.org
 holandcasino.online
+holiganbet-adresiniz.com
 holiganbet-cryptocasinos.asia
+holiganbet-guvenliadresi.com
 holland-casino-official.com
 hollandcasino-online-nl.com
 hollandcasino-uk.com
@@ -20497,6 +20670,7 @@ iledecasino.net
 iledecasinos.fr
 illinoislottery.com
 images.marketing.zeusinc.com
+imajbet-adresimiz.com
 imajbetbahiscasinogrs.com
 imajbetcasinogirisimiz.com
 imbaslot-app.com
@@ -20521,6 +20695,7 @@ imperialcasino836.com
 imperialwins-casino-ca.com
 imperium9casino-au.com
 impiantoto139.com
+impresionesweb.com
 impressario-casino.casino
 impressariocasino-ch.ch
 impressariocasino-ch.com
@@ -20636,6 +20811,7 @@ inetbetcasino-es.click
 inetbetcasino-es.top
 inetbetcasino-es.website
 inetcasino-au.com
+infantryresignedimmense.com
 infernocasino.fr
 infernos-casino.fr
 infernoscasino-de.com
@@ -20662,6 +20838,9 @@ infinitycasino.gr
 infinitycasino1.ch
 infinitycasinos.fr
 infitoto.xyz
+info.capitalresin.com
+info.cresinsurance.com
+info.triconresidential.com
 infocasino.guru
 infocasino.it
 infocasinoau.com
@@ -20806,6 +20985,9 @@ instaslots4.com
 instaspin-casino.fr
 instaspincasino.fr
 instaspincasinohubnl.com
+instrumentresidentfume.com
+int.vaicore.site
+intelligent-company-foresight.com
 intense-casino-es.top
 intensecasino-es.click
 intensecasino-es.website
@@ -21464,6 +21646,7 @@ jadebucklecasinoandsportsbook.net
 jagoanzorototo.com
 jagoslotlink.xyz
 jaguar33zeus.org
+jahvismresined.com
 jaihoslotsbet.com
 jaihoslotsin.com
 jaihoslotsok.com
@@ -21817,20 +22000,42 @@ join567slots2.com
 join567slots3.cc
 join567slots3.com
 jojobe-casino.com
+jojobet-2026tekgunceladresi.icu
+jojobet-adresimiz2026.com
+jojobet-aktifadresi.icu
+jojobet-anlikgirisadresi2026.com
 jojobet-bet-casino.icu
+jojobet-betadresi.com
 jojobet-canlicasino.com
 jojobet-casino.net
 jojobet-casino.org
 jojobet-casinoadresi.icu
 jojobet-casinobahis.icu
 jojobet-casinogirisi.com
+jojobet-erisimadresii-2026.icu
+jojobet-fast-adres.icu
 jojobet-fastslot.icu
+jojobet-gercek-adresii.icu
+jojobet-gercekk-adresii.icu
+jojobet-gunceladresimiz.com
 jojobet-guvenilircasinosu.icu
+jojobet-resmi-adresi.com
 jojobet-resmi-casino.com
+jojobet-resmiadresi.com
+jojobet-resmiadresi2026.com
+jojobet-resmiadresim2026.com
+jojobet-resmiadresimiz.icu
+jojobet-tradresi.com
+jojobet-turkiyegirisadresi.com
+jojobet-yenilenenadresi.com
+jojobetadresim.com
 jojobetcasino-girisguncel.icu
 jojobetcasino-tr.click
 jojobetcasinotr.com
 jojobetcasinouk.com
+jojobeterisimadresim.vip
+jojobetguncelgirisadresi2026.com
+jojobetresmiadresimiz.icu
 jojova-casino.one
 joka-betcasino.net
 joka-casino-au.net
@@ -21913,6 +22118,7 @@ joki-slot.com
 jokicasino-fr.fr
 jokicasino.click
 jokicasino.com
+jokingbeatingresign.com
 jollibee777-casino.com
 jollibeecasinocasino.com
 jollie-casino.com
@@ -22161,6 +22367,7 @@ joyslot-88a.best
 joyslot-88a.rest
 joyslot-88a.wiki
 joyslot-88a.work
+jozvfaesigdre.site
 jozz-casino-csy.top
 jozz-casino-uxr.top
 jozz-casino-xon.top
@@ -22180,6 +22387,7 @@ jqkslot.world
 jslotsfvht.click
 jslotsxcgs.click
 jsmsf.mortgagezeus.com
+jsmsmdjpkmpre.site
 jtogel.com
 jualtoto-akp.com
 jualtoto-app.com
@@ -22319,6 +22527,7 @@ jun98.casino
 jungliwincasino.one
 jungliwincasinonl.nl
 junior4dtotosgp.best
+junocom-104914.square.site
 jupicasino.com
 jupicasino.fr
 jupiterclubcasino.top
@@ -22358,6 +22567,9 @@ justcasino.guru
 justcasino.io
 justcasinoaustralia.online
 justcasinos-de.de
+juste-tresitude.live
+justetresitude.click
+justetresitude.net
 justspincasino.org
 juuaraaslotsggg.com
 juwacity-casino.com
@@ -22552,6 +22764,7 @@ kebet-btccasinos.mobi
 kedaijudi.com
 keluarantogel88.xyz
 kenhowells-casino.com
+kennethcreaturesimpunity.com
 kenocasinomaxbet.com
 kent-018.casino
 kent-019.casino
@@ -22589,6 +22802,7 @@ keonacai.casino
 keongtogelggrtp.com
 keongtogellink.com
 keonhacai55.casino
+kequire.site
 kera288-slot.com
 kerajaanslot.pro
 kerajaanslotvip.click
@@ -22771,6 +22985,7 @@ kingpari-online-casino.site
 kingpariscasino.ca
 kingpariscasino.com
 kingreview.casino
+kingroyal-betadresi.com
 kingroyal-casino.info
 kingroyal-casino.net
 kingroyalcasino-tr.com
@@ -23330,6 +23545,8 @@ lecasinobonus.fr
 lecasinoenligne.co
 lecasinoenligne.fr
 lecasinoromand.ch
+ledgrr-strt-auth-io.square.site
+ledzer-live.square.site
 leebet-casino-1top.fun
 leebet-casino-trx.fun
 leebet-casino.bond
@@ -24234,6 +24451,7 @@ lexcasino5.com
 lexcasinoru.com
 lg-bonus.casino
 lgw1.casino
+liangsresift.com
 libertyeagleslots.com
 libertyslots.eu
 libertyslotscasino.co
@@ -24505,17 +24723,29 @@ llwinz.casino
 llwwi.casino
 lmctpluscasino.com
 lnk.id
+load.customer.valorresidential.com.au
+load.d.globalresiliencesummit.org
 load.gtm.iceland-photo-tours.com
+load.gtm.viennaresidence.com
+load.home.residusofficial.com
 load.jwix.deregioslotenmaker.nl
 load.metrics.akariphototours.com
 load.metrics.lotusmedica.lt
+load.nwr.residencesatcapitolview.com
+load.sgtm.resilientservices.com.au
 load.sgtm.sgptoto368capi.com
+load.sgtm.toppaketi.si
+load.sst.auracares.in
+load.sst.coresi-avantgarden.ro
+load.stape.resilienzaindustria.com.br
 load.zeus.resty.store
 loaded-casino.fr
 loadedcasino.fr
 loancasino.xyz
 lobbybkk.casino
 lobo888-bitcoincasino.mobi
+location.nikkibeachresidencesantigua.com
+location.privateresidencesmauritius.com
 locklycasino.fr
 loco-wincasino.fr
 loco777-casino-mx.com
@@ -24710,6 +24940,7 @@ lowencasino-es.top
 lowencasino-es.website
 lowencasino.es
 lowenplay-casino.one
+lp.fsresidential.com
 lpo88xpolisislot.com
 lpupdyeqxv.casino
 lsm99casino.org
@@ -25747,6 +25978,7 @@ marathonbetcasino-es.click
 marathonbetcasino-es.website
 marathonbetcasino.vip
 mardincasino.com
+maresia-shop.com
 maria-casino.one
 maria-casinos-se.com
 maria-casinos-sweden.com
@@ -25764,7 +25996,10 @@ marina-volkcasino.casino
 marina-volki.casino
 mariobet.casino
 mariobetacasinos-tr.com
+mariobetadresim.net
+mariobetyeniadresi.com
 markastogel.com
+marketing.triconresidential.com
 markettotoheng.com
 markettotopaten.com
 marocasino.com
@@ -26087,7 +26322,10 @@ masukslotwin.com
 masw.sch.id
 matadorbetcasino.fr
 mataslot77angin.com
+matbet-adresim.com
 matbet-casinoadres.com
+matbet-giris-adresi-tek.com
+matbet-gunceladresim.com
 matbet-tekcasinogiris.com
 matbetcasinobahisgrs.com
 matchbook-casino.one
@@ -26105,7 +26343,9 @@ mateslotsnewzealand.com
 mateslotspokiesau.com
 mateslotspokiesau.net
 matlcasino1746.com
+matomo.domicil-seniorenresidenzen.de
 matomo.filmcasino.at
+matomo.parresia.fr
 maugacor.xyz
 maven.biz.id
 mawartoto390.com
@@ -26264,6 +26504,8 @@ md88casinos.com
 me-lektoto.com
 me777casino.cfd
 me777casino.icu
+measure.presidiocare.com
+measure.sitechatify.com
 meatcasino.xyz
 meccasino.nl
 medan99slot.com
@@ -26383,6 +26625,7 @@ meilleurs-casinos-en-ligne-quebec.com
 meilleurscasinoenlignefrance.com
 meilleurscasinos-enligne.site
 meilleurscasinosonline.org
+mein-paket-zoll.de
 mejagacor.xyz
 mejorcasino.com.es
 mejorcasinoonlineespanol.es
@@ -26726,6 +26969,7 @@ meropacasino.net
 mesinslot.day
 mesinslotonline88.com
 mesirtotoking.com
+mesld.modavieresidences.com
 metacasino.id
 metal-casino-online.com
 metal-casino.one
@@ -26744,9 +26988,13 @@ metodosdepagocasino.com
 metrics.borgatacasino.com
 metrics.casinoladbrokes.be
 metrics.casinosplendido.com
+metrics.envoituresimone.com
 metrics.lotlinx.com
 metrics.lotos-pharma.com
+metrics.madamelapresidente.fr
+metrics.resights.dk
 metrics.universal-slots.com
+metrics.votresiegesocial.com
 metrocardcasino.com
 metropolcasino-tr.click
 mew88.casino
@@ -26951,6 +27199,7 @@ miraxcasino.com
 mister-caz-casino.fr
 mistercasino.xyz
 mistertogel.com
+misty-president.com
 misty-slots.com
 mistycasino.fr
 mitra77slot.xyz
@@ -26973,6 +27222,7 @@ mmabet-casino.com
 mmabet.casino
 mmabuktogel.com
 mmailer-i4382.my.id
+mmitalianbeef.square.site
 mmkcasino.express
 mmrbet.casino
 mmrvip.casino
@@ -27206,6 +27456,7 @@ moonwincasino.ch
 moonwincasino.fr
 moosh-casino.pro
 moozicasino.club
+moresia.com
 mormcasino.com
 mormon.casino
 moro-spin-casino.ch
@@ -27483,6 +27734,7 @@ muliaslot88.us
 muliatotojamrud.com
 multibetcasino.com
 multigroup.co.id
+multimedia-video-resiliation.com
 mummysgold-casino.com
 mummysgoldsistercasinos.com
 mundo-win.casino
@@ -27512,6 +27764,9 @@ mxlobocasinos.com
 mxwinwin.casino
 my-bet-casino.fr
 my-betcasino.fr
+my-business-101953-101758.square.site
+my-business-106678-103396.square.site
+my-business-108505.square.site
 my-casino-ch.ch
 my-casino-now.com
 my10bet-slots.site
@@ -27598,6 +27853,7 @@ mytogelrizz.com
 mytogelsite.com
 mytown33casino.com
 mywplay-slots.site
+myxmaiill.square.site
 mzansi-casino.fr
 mzansicasino.fr
 mzansicasino.pl
@@ -27650,6 +27906,8 @@ nagawin-gacor.com
 naggad-88.casino
 nagod-88.casino
 nagytogel88.live
+naiaresidences.com
+naitheratresic.com
 najbolji-casino-u-hrvatskoj.com
 najbolji-mobilni-casino.com
 najbolji-online-casino-hr.org
@@ -27679,6 +27937,7 @@ nanocasinocl.net
 nanzy-slot.com
 naobet-casino.fr
 naobetcasino.one
+napkimcuongfreefire.site
 napoleon-casino-es.top
 napoleon-casino.ch
 napoleon-casino.co
@@ -27750,6 +28009,7 @@ nationalcasinovip.com
 nationallotterycasinouk.com
 nativecasinos.ca
 nativecasinos.co.uk
+natobet-adresi.me
 natrocasino.com
 natural8.casino
 nau.casino
@@ -28088,6 +28348,7 @@ netticasinoilmanrekisteroitymista.com
 netticasinosuomi.info
 netxcasino237.com
 netxcasino269.com
+netzero-102235.square.site
 neue-casino-spiele.de
 neue-online-casino.website
 neue-online-casinos-2026.de
@@ -28194,6 +28455,7 @@ newzealandcasinos.nz
 newzealandcasinosonline.co.nz
 nextcasinogiris.com
 nextgencasinoexpo.com
+nflxjp.residences-immobilier.com
 ngamentogel-vip.com
 ngamentogel2.net
 ngbetslot88.com
@@ -28359,6 +28621,7 @@ niowin.casino
 nirvana-casino-online-fr.net
 nirvana-casino.fr
 nirvanacasino.fr
+nisii.resiliencelabo.com
 nitro-casino-es.top
 nitro-casino.org.pl
 nitrobet-casino.info
@@ -28406,9 +28669,11 @@ nl-westio.casino
 nl-wildrobincasino-toegang.nl
 nl-x3bet.casino
 nl-zumospincasino.com
+nl.la-resilience.com
 nl81--casinolab.com
 nlcasinos.net
 nlcasinospot.nl
+nlpd.residences-principales-crans.ch
 nn567.casino
 nn777casino.cfd
 nn777casinoph.com
@@ -28829,6 +29094,7 @@ nrg-casino.pl
 nrgcasinoplayuk.com
 nrw88.casino
 ns-casino.com
+nstss.hoteldelondres.it
 nucasino-br.com
 nuevo-casino-online.net
 nuevocasinorank.ar
@@ -29012,6 +29278,7 @@ nyacasinonutansvensklicens.com
 nyaitogel138.com
 nyamobilcasinon.se
 nyanatcasinon.se
+nyarsapatikurir.hu
 nyasvenskacasino.se
 nyc.casino
 nycasinobonus.dk
@@ -29099,6 +29366,7 @@ ofen88.casino
 offerluxcasino.com
 offers-spincasino.com
 offers-verdecasino.com
+office110-president-connect-administrator110.pro
 official-fairgocasino.com
 official-jaabet-casino.nl
 official-juliuscasino.com
@@ -30023,6 +30291,7 @@ one-play.casino
 one-red-casino.net
 one-rush-casino.se
 one1gocasino.com
+oneaddamore.site
 onebetcasino.express
 onebetcasino.one
 onebox3.casino
@@ -30048,6 +30317,7 @@ onecasinos-ie.com
 onecasinos.se
 oneclick-casino.one
 oneclick.casino
+onedistritoresidences.com
 oneduncasino-official.nl
 oneduncasino.one
 onemarketingazeu.sc.omtrdc.net
@@ -30185,6 +30455,7 @@ online-sloty.sk
 online-voxcasino.com
 online.casino
 online.casinocity.com
+online.pepe-petcare.site
 online2casino.com
 online310.casino
 online457.casino
@@ -30609,6 +30880,9 @@ oscarspincasino.fr
 oscarspincasinos-fr.com
 oscarspincasinos.fr
 osh-casino.one
+oshares-invest.org
+osharesinvest-ca.pro
+osharesinvest.pro
 oshcasino.com
 oshcasino.one
 oshi-casino-es.top
@@ -30626,6 +30900,7 @@ oskopayment-casino.org
 oslo-tannlegene.no
 ososlotstore.com
 osototo.cam
+other-105799.square.site
 otioqs.srcasino.es
 oto-slot.com
 otodom.1843verify.my.id
@@ -30740,6 +31015,13 @@ pakbostogel4d.xyz
 pakcasinoapk.com
 pakdeslot112.com
 pakdeslot6.com
+paket-dhl-de.com
+paketcantik.xyz
+pakethosting.com
+paketikgliny24.shop
+paketnavigator.com
+paketzustellung.eu
+paketzustellung.mov
 pakkawin.casino
 pakwin777.casino
 palacasino.com
@@ -30750,6 +31032,7 @@ palacecasino1.fr
 palacecasinoonline.com
 palapamedia.net.id
 palasinocasino.one
+palharesinformatica.com.br
 palmascasino.com
 palmsbetcasinonl.com
 palmscasino786.com
@@ -30831,6 +31114,7 @@ paradisecasino.com
 paradisecasino.net
 paradiseplaycasinonl.com
 paragoncasinoresort.com
+paresidkpl.shop
 parhaatcasinobonukset.fi
 paribahis-giriscasino.site
 pariget.casino
@@ -30854,6 +31138,7 @@ parklanecasino.fr
 parklanecasino.one
 parrot-spins.casino
 parrotspins-casino.net
+partner.resinstudio.cz
 party-casino.one
 partycasino.com
 partycasino.es
@@ -30866,6 +31151,7 @@ partyslots.de
 partyslots.one
 partyspinzcasino.fr
 partyspinzcasino.org
+paruresis-europa.org
 parxcasino.com
 pasacasino-erisim.com
 pasacasino-resmigiris.com
@@ -31105,6 +31391,7 @@ pc79.casino
 peaches-casino1.com
 peaches-casino7.com
 peachygames.casino
+peacockresistpeppermint.com
 peakbetcasino.fr
 pearcasino.net
 pearcasino.org
@@ -31143,6 +31430,7 @@ penaltycasinocl.com
 penaltyshootoutcasino.com
 penaslotrtp.me
 penaslotrtp10.com
+penidabethore.site
 pennplaycasino.com
 penny-slot-machines.com
 pentastogelvip.com
@@ -32112,6 +32400,7 @@ pinnacle-casino.net
 pinnacle-casino.one
 pinnaclecasino.fr
 pinnaclecasino.one
+pinniped.resist.bot
 pinocasino.com
 pinocasino.xyz
 pinocio.casino
@@ -32641,6 +32930,8 @@ plntogelcepat.com
 plntogelkreatif.com
 plntogelkuat.org
 plntogeltercepat.com
+plsighereresi.com
+plsighereresiriget.com
 plus777-casino.click
 plus777asiacasino.com
 plus777casino.com
@@ -32796,6 +33087,7 @@ polisitogel-kamboja.com
 polisitogel.immo
 poltekkes-denpasar.ac.id
 polycasino.com
+polyresin-ai.com
 pondoktogel.com
 ponislot.info
 ponybetcasino.com
@@ -33009,9 +33301,21 @@ premiums-boostwincasino.icu
 premiums-boostwincasino.link
 premiums-boostwincasino.top
 premiums-boostwincasino.xyz
+presidencedelarepublique.fr
 presidenslot-best.fun
 presidenslot-bos.com
 presidenslot888go.com
+presidentdifficult.com
+presidentialagent.com
+presidentialpurifypiteous.com
+presidentrso.com
+presidentscup.com.ssl.sc.omtrdc.net
+presidepickles.com
+presifearti.cyou
+presightaiprofit.digital
+presightaiprofit.net
+presignhuarizo.cfd
+presigning.xyz
 prestigecasino.top
 prestigecasino1.fr
 prettycasino.net
@@ -33054,6 +33358,8 @@ primeslotsmarket.uk
 primeslotsolutions.uk
 primetechcasino.fr
 primewinnerscasino.com
+primoresin.ca
+primus-mailer-107162-104398.square.site
 prince-ali-casino1.fr
 prince-ali-casinos.org
 princeali-casino-online.com
@@ -33120,8 +33426,10 @@ prontocasino.com
 prontocasino.net
 prontolivecasino.com
 propercasino.xyz
+propertywrightresidents.com
 proplaylabcasino.com
 protogel888.co
+proton-mail-109261.square.site
 proverkacasino.com
 providers-casinos-au.com
 prtotoindo.com
@@ -33129,6 +33437,7 @@ pruebacasino.com
 psfcasinoch.com
 psk-casino.eu
 psk-casino.one
+psnen.resilia.shop
 psrntogel2.com
 pt-betifycasino.com
 pt-betifycasinos.com
@@ -33161,9 +33470,12 @@ pulautoto-fans.com
 pulbetcasino.com
 pulibet-casinobet.icu
 pulibet-online-casinosu.icu
+pulibet-yenilenen2026adresi.cyou
+pulibetgiris-gunceladres.icu
 pulsaslot-tsel.com
 pulsaslot777.xyz
 pulsaslots.com
+pulse.tresia.nl
 pulsebet-casino.com
 pulverizeusers.com
 pumacasino.io
@@ -33194,6 +33506,8 @@ purplecasino.bet
 pusatjudibola.com
 pusatjudionliners.com
 pushcasino.xyz
+pusulabet-betadresi.com
+pusulabet-betlerinadresi.com
 pusulabetcasinobahisgrs.com
 puzararixi.casino
 pv99.casino
@@ -33321,6 +33635,7 @@ quinnbetcasino.fr
 quinnbetcasinouk.com
 quinncasino.bet
 quinncasinoukplay.com
+quizmasterresigned.com
 quotenmtrcasino.com
 qwercasino.bet
 qzino-casino.pl
@@ -33805,10 +34120,12 @@ rejekislotsgame.com
 rejekislotss.com
 rejekislotsvip.com
 rekisteroitymattacasino.com
+reklamresimleri.yenislowradyo.com
 rekocasino.com
 rekocasinosverige.se
 relaxgamingslots-notongamstop.com
 relaxgamingslotsnotgamstop.com
+relay.hiresilkflowers.com.au
 reloadcasino.com
 rembrandtcasino.com
 rembrandtcasino.live
@@ -33818,9 +34135,38 @@ remixslot.com
 remixtoto.ink
 rendezvouscasino.com
 reno.casino
+rentpartiallyresident.com
 republiktoto-slot.online
 republiktoto.world
 resenacasinos.com
+residenceseeingstanding.com
+resident.services
+residentclaythrough.com
+residenthammer.com
+residentprocuratorreal.com
+residenzaroma-tropea.it
+resideour.com
+resideyawney.qpon
+resiftrestis.com
+resight-cheats.com
+resightbalabos.com
+resignationsilk.com
+resignedcrayon.com
+resignedcucumber.com
+resignedgingeroldest.com
+resignedsauna.com
+resilient-tenets-817241.framer.app
+resilium.com.au.ssl.sc.omtrdc.net
+resionsfrester.com
+resiqo.com
+resistancehandlingrevision.com
+resistbay.com
+resistcorrectly.com
+resisted-amusing-driver.glitch.me
+resistfrog.com
+resistoverdo.com
+resistpajamas.com
+resizederinize.cfd
 resmi-ngsbahiscasino.com
 resmilayarslot.com
 resortscasino.com
@@ -34337,6 +34683,7 @@ riztcasino948.com
 rizz-casino-fr.com
 rizz-casino-fr.fr
 rizz-casinofr.com
+rizzaresia.shop
 rizzcasinofrance.fr
 rizzcasinos.fr
 rizzcasinoz.fr
@@ -34699,6 +35046,7 @@ royalecasinobet.online
 royales-slots.com
 royalflushcasinos.com
 royalgame-casino.one
+royalgardenresidency.com
 royalistplaycasino.fr
 royaloakcasino.pl
 royalpanda-casino-ca.com
@@ -34782,6 +35130,7 @@ rtp-live-mpocasino.com
 rtp-pandaslot55vvip.xyz
 rtp-pawangslot.buzz
 rtp-pgslot08.com
+rtp-presidenmaxwin.live
 rtp-presidenslotmax.lol
 rtp-presidenslotmax.net
 rtp-situsslot.com
@@ -34834,6 +35183,7 @@ rtpslotwdbos05618.com
 rtpslotyok85243.com
 rtpslotyowes318.com
 rtrack.lonestarcasino.com
+rts.spain-residence.es
 rtslots.cam
 rtslotsbounty.com
 rtslotsday.com
@@ -34933,6 +35283,7 @@ ryu4dslotjp.com
 s.casino
 s.imoveislotus.com.br
 s.lotto-hessen.de
+s.resify.ai
 s.stis.ac.id
 s3v3n-casino.se
 s58.casino
@@ -34993,8 +35344,14 @@ sagaslotsin.com
 sagaspins-casino.net
 sagatoto-sehat.com
 sahabet-casinogiris.com
+sahabet-sahaadresi.com
 sahabet-tekcasino.com
+sahabet-tekresmiadresi.com
+sahabet-tradresi.com
+sahabet-turkiyeadresi.com
+sahabeta-canliadresi.com
 sahabetcasino.fr
+sahabetgunceladresim.com
 sahgacor.com
 sakautoto.id
 sakautotoo.com
@@ -35022,9 +35379,11 @@ sakuratotolink.com
 sakuratotowin.com
 sakutotobro2.com
 salalot.casino
+sale.eknojoresirat.shop
 salotcasino.net
 salotcasino.onl
 saltohotelcasino.uy
+salvageresident.com
 salvobetcasino.com
 sambaslots-casino.com
 sambaslots-casino.one
@@ -35044,6 +35403,7 @@ samuraispincasino.com
 samuraitoto88.com
 sanalcasinorehberi.com
 sanalytics.southpointcasino.com
+sandyxresink.cfd
 sangtogel.vip
 sangtotobestie.com
 sangtotogaes.com
@@ -35177,8 +35537,10 @@ scr66-casino.app
 scratchmania-casino.be
 scratchmaniacasino.be
 screamcasino.online
+screencapture.site
 scrolltotop.com
 scrooge.casino
+scucptxepxtre.site
 scurrows.casino
 sda-ida.id
 sdfiovcds.my.id
@@ -35212,11 +35574,16 @@ sector-777-casino-es.top
 sector777casino-es.click
 sector777casino-es.website
 secure-casinos.com
+secure.sigmaaldrich.com
+securesignupoffers.org
 security-apple.my.id
 seebet-casino.com
 seebet.casino
+sekabet-adresi.org
 sekabet-casino.info
 sekabet-casino.org
+sekabet-girisadresi.club
+sekabet-gunceladresi.icu
 sekabetcasino-online.vip
 sekolahtoto-google.com
 selamatgacor-rtp-live.click
@@ -35296,13 +35663,16 @@ semuttoto.cyou
 senatorcasino.one
 senatorcasinohr.com
 sendcasino.xyz
+sendungspaket.com
 senecaalleganycasino.com
 senecacasinos.com
 sengtoto88.lat
+seniorliving.sinairesidences.com
 seniortogel365-k.com
 senopati2slot.com
 senseicasino.one
 senseizinocasino1.fr
+sentry.litres.io
 sentry.slotscity.ua
 sentry.windyslot.com
 senyumtoto1.com
@@ -35314,19 +35684,29 @@ separationslotsen.se
 septcasino.com
 seributoto.io
 seriosesonlinecasino.de
+serv.sakinahcare.site
 serve.prestigecasino.com
+serve.resinalucrativa.site
 serve.williamhillcasino.com
+server-108795.square.site
+server-109554.square.site
 server-tantotoslot.com
+server.curriculopararesidencia.com
+server.digitalproductstore.site
+server.resinasemsensibilidade.com.br
+server.sejaresidia.com.br
 server.sexycasino.space
 server.sgptoto368.id
 server.toto368.id
 servergacor.pro
 serverkpktotogel.com
 serverzeus.xyz
+serviceresiliation.fr
 sesja-81.web.id
 setiaslot.asia
 setmefree.asorongtoto.xyz
 setrabetgiris.casino
+setupmynorton.square.site
 setwaktogel.org
 seven-casino-at.net
 seven-casino-de.casino
@@ -35408,7 +35788,12 @@ sgtm.gogocasino.com
 sgtm.hollandcasino.nl
 sgtm.jackpotcitycasino.com
 sgtm.lunalandcasino.com
+sgtm.magicfares.in
+sgtm.resibo.pl
+sgtm.residentialgates.co.uk
+sgtm.resilo.dev
 sgtm.totowin88meroket.news
+sgtm.wanderesim.com
 sgwe.casino
 sh-casino.com
 shambala-casino.one
@@ -35416,6 +35801,7 @@ shambalacasino.one
 shaneslots.com
 shanscasino1.ru
 shardbetcasino-au.com
+sharesies-dataplane.rudderstack.com
 shareslotsin.com
 shareslotsofficial.com
 shareslotsok.com
@@ -35462,6 +35848,7 @@ shockzcasino-norge.com
 shokkercasino-fi.com
 shokkercasino-finland.com
 shootercasino.com
+shopclonegiare.site
 shoptoto4d.com
 shotz-casino.one
 shotzcasinoo.com
@@ -35508,6 +35895,7 @@ signup.casino
 silatogel77.com
 silatogel99.com
 silent.casino
+siliconeresinmolds.com
 silver-oak-casino-es.top
 silver-oak-casino.ca
 silvercasino.nl
@@ -35639,11 +36027,13 @@ skrillcasinosites.com
 skrillcasinouk.com
 skrillonlinecasino.nl
 skslots189.com
+sky-109989.square.site
 sky-casino-es.top
 sky-casino-uk.com
 sky-casino.irish
 sky-crowncasino.ch
 sky-slots.one
+sky-uk-101362.square.site
 sky-vegas-casino.net
 sky77tergacor.biz
 sky88con.casino
@@ -35681,6 +36071,7 @@ slapkongcasino.fr
 slapkongcasino.nl
 slapperzzcasino.fr
 slashtotoaba.cyou
+slightresignationswiftly.com
 slim-king-casino.app
 slimking-casino-ch.ch
 slimking-casino.info
@@ -36838,6 +37229,7 @@ slovmaticcasino.one
 sm68.casino
 sm99.casino
 smarkets.casino
+smart-business-foresight.com
 smartcasinoagency.uk
 smartcasinocenter.uk
 smartcasinochoice.uk
@@ -36916,6 +37308,9 @@ smetrics.onlinecasinos.de
 smetrics.onlinecasinos.us
 smetrics.onlineslots.ca
 smetrics.onlineslots.com
+smetrics.presidentscup.com
+smetrics.residentlearningcenter.com
+smetrics.resilium.com.au
 smilescasino.com
 smkn2jember.sch.id
 smokace-online.casino
@@ -37001,6 +37396,7 @@ solanacasino.ltd
 solanacasinoar.com
 solanacasinocl.com
 solanacasinohub.com
+solar-core.site
 solcasino-ch.net
 solcasino-club1.top
 solcasino-day2.top
@@ -37045,6 +37441,7 @@ sonsofslots.com
 sonsy-casino.xyz
 sontogelsiang.com
 sopislots.com
+soresidewalk.com
 sorteocasino.com
 sosiskizkartoshkoj.my.id
 soslovenskecasino.sk
@@ -37090,6 +37487,7 @@ spassinocasino-schweiz.com
 spbutoto-casino.com
 spbutoto-slot.com
 spcasinos.com
+spectre.site
 speedau2casino.com
 speedy-casino-es.top
 speedy-se-casino.com
@@ -37115,6 +37513,7 @@ spesialistogel.top
 spicycasinos.com
 spiderbetscasino.co.nl
 spidercasinopoker.click
+spiderhannahresidential.com
 spielautomatcasinos.at
 spielautomatcasinos.de
 spielbank-casino.com
@@ -37667,15 +38066,23 @@ springbokcasino-es.website
 springbokcasino.co.za
 spy-casino.com
 spybetcasino.fr
+spywaresite.info
 spzq.casino
 sq99slots.com
 squeezie.casino
 squeeziecasino.net
 srcasino.es
 sriwijayatoto.store
+ss.buy-spares.ie
+ss.buyspares.it
 ss.casinogeldzurueck.at
 ss.casinoonlineimigliori.it
+ss.espares.ie
+ss.espares.it
 ss.lotodamedecoeur.ca
+ss.presics.com.au
+ss.resights.dk
+ss.resimdo.at
 ss.totos.ro
 ss6.casino
 ss777casino.cfd
@@ -37686,21 +38093,29 @@ ssbet.casino
 ssgame666.casino
 ssl.o.the-hospitalist.org
 sslottcasino.com
+sso-site-ledgrr.square.site
 ssrexcasino.com
 sssgames-bestbitcoincasino.mobi
 sssxwincasino.pro
 sst.711casino.be
 sst.711casino.com
+sst.bambonature.si
 sst.casinorecht.at
+sst.cursofuturosresidentes.com
 sst.dragsholm-slot.dk
+sst.epoxy-resin-store.fr
+sst.officepaket.se
 sst.otolift.fr
 sst.otolift.it
 sst.otolift.nl
+sst.promovaresiteuri.ro
 sst.rikstoto.no
 sst.slothoppin.com
 sst.sveacasino.se
+sst.tecnoresinavernici.it
 sst.veiligheids-sloten.nl
 sstake.casino
+sstats.webresint.com
 staatslots.shop
 stackedcasino.fr
 stackycasino.com
@@ -37832,8 +38247,14 @@ stakeznp.casino
 stanleybetcasino.fr
 stape.casinorifa.com
 stape.drthiagototola.com
+stape.eumedicoresidente.com.br
 stape.fufuslotserver.site
 stape.jeetslots9.com
+stape.reside-immobilier.fr
+stape.residencialvilamadalena.com
+stape.resilience.adm.br
+stape.resilkroad.com
+stape.skyclinicteresina.com.br
 star-777slot.store
 star-casino-australia.net
 star-casino-australia.sbs
@@ -37910,7 +38331,12 @@ starzinocasino.se
 starzspinscasino.com.de
 stasiungacor.asia
 stat.vulkancasino.ua
+static-html-website--presidentoff97.replit.app
+static-website-environment--presidentpresid.replit.app
 stationcasinos.com
+statistik.theresia-hecht-stiftung.de
+stats-web.gresille.org
+stats.elcongresista.mx
 stats.lot51.cc
 stats.lotlinx.com
 statuscasino.xyz
@@ -37969,6 +38395,7 @@ stonevegascasino.nl
 stonevegascasinoau.com
 stonevegascasinos.fr
 stories-buiksloterham.nl
+strenware.site
 sts-casinos.one
 stscasino.one
 stscasinos.one
@@ -37977,6 +38404,7 @@ stupidcasino-official.fr
 stupidcasino.com
 stupidcasino.pl
 su789.casino
+subsidies.pnoconsultants.com
 sudosu.id
 sue777.casino
 suertia-casino-es.top
@@ -38065,8 +38493,14 @@ superbetcasino-hungary.one
 superbetcasino.eu
 superbetcasino.fr
 superbetcasino.pl
+superbetin-adresi.com
+superbetin-adresi724.com
+superbetin-betinadresico.com
 superbetin-canlicasino.com
 superbetin-casinogiris.com
+superbetin-gunceladresi.com
+superbetin-tradresi.com
+superbetin-webadresi.com
 superbniiesseslotions.info
 superbosscasino.fr
 superbosscasino.net
@@ -38193,6 +38627,7 @@ svr-relay.hardrockcasinotulsa.com
 svwin.casino
 sw777.casino
 sw77cryptocasinogames.online
+swapoire.site
 swccasino.site
 swccasinogaming.com
 swccasinogaming.net
@@ -38230,6 +38665,7 @@ swiftcasino.com
 swiftcasino.es
 swiftcasinoes.top
 swiftcasinos-dk.com
+swing-resign.xyz
 swiper-casino-canada.com
 swiper-casinos-se.com
 swipercasinoapp.com
@@ -38280,6 +38716,7 @@ syndicatecasino.club
 syndicatecasinoonline.com
 synot-tip-casino-online.sk
 synottip-casino-uk.com
+syntofire.site
 szv.casino
 szymool.casino
 szymoolcasino.com
@@ -38303,6 +38740,7 @@ ta789.casino
 tablegamecasino.casa
 tablepluscasino.icu
 taboobetde.casino
+tachzeware.site
 tacticalslots.com
 tadhana-slot-mobile.com
 tadhana-slot-ph.com
@@ -38345,6 +38783,7 @@ tara777casino.cfd
 tara777casino.icu
 tarafbet-casino.com
 tarafbet-casino1.com
+tarafbet-girisadresi.com
 targetslots.com
 tarototo.xyz
 taruhan77vvip.com
@@ -38423,6 +38862,7 @@ teckelscasino.net
 teckelscasino.org
 teckelvip.casino
 teddy-casino.com
+tekbets10-adresi.com
 tel-casino.fr
 telagatogel05.com
 telagatogel556.com
@@ -38454,7 +38894,9 @@ tenobetcasino.fr
 tenobetslot.uk
 tentenbetcasino.com
 tentoto199.com
+teragyre.site
 terbukti-gacor.xyz
+teresilverce.wiki
 ternaktogelhk.com
 terracasino.io
 terracasino.net
@@ -38807,6 +39249,7 @@ thepistoloscasino.com
 thepokiesnetcasinoaud.com
 thepools-casino.app
 theposhcasinoevents.com
+thepresidentswealthengine.click
 therainbet.casino
 theredtoucancasino.com
 therivercasino.com
@@ -38843,6 +39286,7 @@ thespinania-casinos.com.de
 thespinjoys-casino.nl
 thespinwinera-casino.com
 thestateline.casino
+thetamarindleafresidency.com
 thevip-slots.casino
 thevipslots.casino
 thevipslots.net
@@ -38864,6 +39308,7 @@ thienduongtrochoi.casino
 thienhabe.casino
 thinkofgamescasino.click
 thirdslot-ads.com
+thisguy88.square.site
 thomo123.casino
 thor-casino-es.top
 thorcasino-bet.com
@@ -38981,7 +39426,12 @@ timnastogel.net
 tip-win.casino
 tipicocasino.one
 tipicocasino.top
+tipobet-betinadresi.com
+tipobet-erisimadresi.com
+tipobet-kazancadresi.com
+tipobet-lisansadresi.com
 tipobet-onlinecasino.com
+tipobet-orjinaladresi.com
 tipobet-tekcasino.com
 tipos-casino.com
 tiposcasino-sk.com
@@ -39107,6 +39557,7 @@ tlcasino398.com
 tlcasino400.com
 tlcasino7.space
 tlcasinodenemebonusu1.com
+tm.resimlimagnet.com
 tm.slotmoebler.dk
 tn8880.casino
 tngcasino.onl
@@ -39643,6 +40094,7 @@ toxicasino.app
 toxicasino.uk
 toy-slot.net
 toyib-slotqris.xyz
+toztoplamafiltresi.com
 tp77.casino
 tpsbet.casino
 tr-7slots.com
@@ -39658,6 +40110,9 @@ tr-cratosroyalbetcasino.org
 tr-cratosroyalbetcasinos.com
 tr-cratosroyalbetcasinos.net
 tr-cratosroyalbetcasinos.org
+tr-girisjojobetadresi.com
+tr-holiganbet-girisadresi.com
+tr-jojobet-girisadresi.com
 tr-kingroyalcasino.com
 tr-kingroyalcasino.net
 tr-kingroyalcasino.org
@@ -39683,11 +40138,15 @@ tr-vdcasinos.net
 tr-vdcasinos.org
 tr.cb4x.banque-casino.fr
 tr.info.casino-proximites.fr
+tr.info.covid-resistance-bretagne.fr
+tr.infos.lettre-resiliation.com
+tr.infos.resilier.com
 tr.news.casino.fr
 tr.news.casinodrive.fr
 tr.news.casinomax.fr
 tr.news.geantcasino.fr
 tr.news.supercasino.fr
+tr.pro.residencehappysenior.fr
 tr7slots.com
 tr88-casino.com
 tr88slots.com
@@ -39699,10 +40158,17 @@ track.gacorway27.com
 track.grandevegascasino.com
 track.libertyslots.eu
 track.lincolncasino.eu
+track.muaystore.si
 track.slotsluckycasino.com
 track.toxicasino.info
 trackcasino.xyz
+tracking.etidning.falukuriren.se
+tracking.etidning.soderhamnskuriren.se
+tracking.falukuriren.se
+tracking.florianresidence.sk
 tracking.fomototoanalytics.com
+tracking.residential.singhaestate.co.th
+tracking.soderhamnskuriren.se
 tracking.thecasinosc.com
 tradacasino.com
 tradiebetcasino.com
@@ -39715,12 +40181,17 @@ traincasino.net
 traincasino.xyz
 trainslots.com
 traitors.casino
+traktor.adventures.is
 trangae888.casino
 trapcasino.bet
 travel777slots.com
+travellingpresidentding.com
 travis.bosscasinos.com
 trcasinoerisim.com
 trck.bestonlinecasino.club
+tresios-crewingcareers.com
+tresit.siblu.fr
+tresivance.net
 trex-casino.com
 trex.casino
 triadtogel-02.com
@@ -39760,8 +40231,11 @@ trixinocasino.fr
 trixinocasinok.uk
 trixinocasinos.net
 trixinoscasino.com
+trjojobetadresi.com
+trjojobetadresix.com
 trk.email.santotomas.cl
 trlukscasino.xyz
+trmatbetgirisadresi.com
 troncasinoliste.com
 tropez-casino-us.com
 tropeziapalacecasino.fr
@@ -39828,6 +40302,7 @@ trueluckcasinonl.org
 trueluckcasinos.nl
 truewin77casino-au.com
 trump-casino.io
+trump47president.xyz
 trumpcasinoatlantic.city
 trunfa.casino
 trust-online-casino.com
@@ -39873,6 +40348,7 @@ ttcasino.net
 ttm-casino.com
 ttsjs.lotocerta.site
 ttt999.casino
+tttttggggggggg.square.site
 tuansambototo.com
 tucanbitcasino.de
 tucancasino-enligne.fr
@@ -39891,6 +40367,7 @@ tuhticasino-suomi.com
 tukangtoto.dev
 tukangtoto8.com
 tulalipcasino.com
+tulipbet-girisadresi.cam
 tumbetcasino.fr
 tumcasino44.com
 tuplaa-casino.fi
@@ -40089,6 +40566,7 @@ ufccasinogames.online
 ufcslots.net
 ufo9-casino-official-au.com
 ufo9casino-bet.com
+ufupvxchjpore.site
 ug3979.casino
 ug678.casino
 ug777casino.icu
@@ -40188,6 +40666,8 @@ ulius-casino-play.com
 ulm.ac.id
 ultra-casino-es.top
 ultra4dtoto0508.com
+ultrabet-girisadresimiz.com
+ultrabet-gunceladresimiz.com
 ultrabetcasino.fr
 ultracasino-es.click
 ultracasino-es.top
@@ -40195,6 +40675,7 @@ ultracasino-es.website
 ultracasino.com
 ultracasinope.top
 ultramegaslots.com
+ultrgyre.site
 um8.casino
 umatotocuan.xyz
 umatotojitu.com
@@ -40207,6 +40688,7 @@ under-1-hour-withdrawal-casino.net
 under-1hour-withdrawal-casino-nz.com
 under1hourwithdrawalcasino.net
 undiantogel.com
+unexpectedhotelsandresidences.com.data.adobedc.net
 unggultogel4d.com
 ungutoto3.com
 ungutoto999.vip
@@ -40538,6 +41020,7 @@ va.permata.bankslemansyariah.co.id
 vaadka.casino
 vadkacasino.fun
 vadkas.casino
+vaicore.site
 vaide-bet.casino
 vaidebet-casino-brazil.com
 vaitotoo.net
@@ -40572,6 +41055,7 @@ vartotoceria.com
 vartotoworld.com
 vasy-casino.bet
 vasycasino.fr
+vaulhoveware.site
 vaulton-casino-australia.org
 vaulton-casino-online.com
 vaulton-casino-online.net
@@ -41098,6 +41582,8 @@ velobet-online-casino-uk.com
 velobet-online-casinos.com
 velobetcasino.fr
 velobetcasinoguideuk.com
+veloenware.site
+velofire.site
 velora-casino-odnn.top
 velora337.casino
 velora389.casino
@@ -41113,6 +41599,7 @@ velvetcasino-es.website
 velvetcasino.live
 velwinscasino.fr
 velwinscasinos.nl
+venturesimaginaryoriental.com
 venus55casino-au.com
 verajohn-casino.one
 verde-casino-belgium.com
@@ -41184,12 +41671,14 @@ verdecasinos.com
 verdes-casinos.com
 verdialebetcasino.fr
 verify133.my.id
+vermeil-inveroire.site
 versaillescasino.be
 versaillescasino.one
 versaillescasinobe.net
 versuscasino.one
 vertexcasinonetwork.nl
 vertis-casino.com
+vertliware.site
 verywellcasino.ch
 verywellcasino.fr
 verywellcasino1.co.uk
@@ -41303,6 +41792,7 @@ vinnarumcasino-vardecheck.se
 vinnarumcasinosverige.se
 vinncasino-norge.com
 vinnericasino.top
+vinted.oteneresisoldeit.help
 vinted.verification.web.id
 vintedverify.my.id
 vintedverify.web.id
@@ -41971,6 +42461,8 @@ volt-rushcasino-au.com
 volta.casino
 voltacasino.org
 voltcasinonl.com
+voltidexre.site
+voltifire.site
 voltiobetcasino.com
 voltrixcasino.fr
 voltslot-casino.one
@@ -42038,10 +42530,13 @@ voxcasinolietuva.com
 voxcasinologowanie.pl
 voxcasinos-polska.com
 voxcasinosi.com
+voxeware.site
 voxscasino.com.pl
+voxware.site
 voxxcasinos-pl.com
 vpncasinos.ch
 vpowerpokies.casino
+vresium-ing.com
 vs-casino-online.net
 vs-casino-online.org
 vs-casino.org
@@ -42134,6 +42629,7 @@ vswinapp.casino
 vt777.casino
 vt83.casino
 vtc777.casino
+vtzsmmkr.officepaket.se
 vu8.casino
 vu88casino.ing
 vulcan-casino.fun
@@ -42391,8 +42887,10 @@ wantedwincasino.bet
 wanwantotoslot.site
 wap-live-mahjong.com.cn
 wap-pgslots.com.cn
+waresive.com
 wargabetgacor.com
 warhorsecasino.com
+warmfire.site
 warpcasinos.com
 warung-belanja-slot-m288.net
 warungcasino.com
@@ -42487,6 +42985,7 @@ webjudionline.com
 webjuditerpercaya.com
 webofcasinos.com
 webrajazeus.com
+webresint.com.ssl.d2.sc.omtrdc.net
 webrokokslot.com
 website-totosloto.homes
 websitejudi.com
@@ -42495,6 +42994,7 @@ websiterajatoto4.com
 webstercasino.com
 webstercasino.online
 webstercasino.store
+wedlpppepre.site
 weeklycasinos.com
 weenyslots.com
 weezybetcasino.fr
@@ -42577,6 +43077,7 @@ whamoocasinoo.com
 wheelscasino.de
 wheresgold-slot.online
 whichcasino.com
+whiskasapaketik2.shop
 whisky777slots.com
 white-hart-casino.app
 white-hart-casino.bet
@@ -43259,6 +43760,7 @@ wwinaura.casino
 wwincasino-ch.com
 wwmx.casino
 www-bbslot.com
+www-connect-secure-wellcfargo.sekolahkejarpaket.com
 www222.casino
 wwwbetsatcasino.com
 wwwpasacasino461.com
@@ -43327,13 +43829,17 @@ xcasinouk.org
 xcasinoxslots.com
 xcitecasino.net
 xd368.casino
+xeaydgnf.katresilver.com
 xeltoslot-casino.com
 xenacasino24.gr
+xenojwore.site
 xextop1.casino
+xfinity-106534.square.site
 xiaoyucasino.fr
 xin888-slot.live
 xindoslot303login.com
 xindoslot303login.net
+xiontrendware.site
 xjudi.com
 xjwincryptocasinowithdrawal.lat
 xl88.casino
@@ -43581,6 +44087,8 @@ yoyocasino.fr
 yoyocasinose.se
 yoyocasinose1.se
 ytc699.casino
+yttrgyre.site
+yttrware.site
 yuki-casino.fr
 yukicasino.org.uk
 yukon-gold-casino-es.top
@@ -43642,13 +44150,16 @@ zebetcasino-es.website
 zebetcasino.fr
 zebrabingo.casino
 zeed365-slot.store
+zektware.site
 zencasino.com
+zenogyre.site
 zeppelin-casino-france.com
 zeppelincasino-austria.com
 zeppelincasino-aut.com
 zeppelincasino-fr.com
 zeppelincasino.fr
 zercoslots.com
+zeritragyre.site
 zerkalo-daddycasino.fun
 zerkalo-r7casino.fun
 zerkalo-roxcasino.fun
@@ -43659,6 +44170,7 @@ zerkalovvs.casino
 zerkaloxgg.casino
 zerodepositcasino.co.uk
 zeroumbetcasino-brazil.com
+zerrgyre.site
 zeslotscasino.org
 zet-casino-es.top
 zet-casino-fi.com

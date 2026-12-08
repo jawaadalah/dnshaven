@@ -1,6 +1,9 @@
 {
-  "built_utc": "2026-12-08 08:46 UTC",
-  "leakshield_id_domains": 43895,
+  "built_utc": "2026-12-08 09:57 UTC",
+  "leakshield_version": 2,
+  "cloakshield_domains": 70521,
+  "pixelshield_domains": 59018,
+  "leakshield_id_domains": 44405,
   "replayshield_domains": 53,
   "provenance_entries": 454872,
   "vault_status": "no-vault-file",
