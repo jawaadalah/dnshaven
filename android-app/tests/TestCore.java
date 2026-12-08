@@ -43,7 +43,30 @@ public class TestCore {
         if ("standard".equals(store.blockingList("doubleclick.net"))) pass++;
         if (store.blockingList("google.com") == null) pass++;
         if (store.blockingList("facebook.com") == null) pass++;
-        System.out.println("TEST PASS " + pass + "/13");
-        if (pass != 13) System.exit(1);
+        // minTtl: fake response, one answer RR with TTL 300
+        java.io.ByteArrayOutputStream r = new java.io.ByteArrayOutputStream();
+        r.write(0x12); r.write(0x34); r.write(0x81); r.write(0x80);
+        r.write(0); r.write(1); r.write(0); r.write(1); r.write(0); r.write(0); r.write(0); r.write(0);
+        r.write(6); for (char c : "google".toCharArray()) r.write(c);
+        r.write(3); for (char c : "com".toCharArray()) r.write(c);
+        r.write(0); r.write(0); r.write(1); r.write(0); r.write(1);
+        r.write(0xC0); r.write(0x0C); r.write(0); r.write(1); r.write(0); r.write(1);
+        r.write(0); r.write(0); r.write(1); r.write(44);   // TTL 300
+        r.write(0); r.write(4); r.write(1); r.write(2); r.write(3); r.write(4);
+        byte[] respDns = r.toByteArray();
+        if (DnsCore.minTtl(respDns, respDns.length) == 300) pass++;
+        if (DnsCore.minTtl(q, q.length) == -1) pass++;
+        // hash collision sanity + panic profile compact load (timed)
+        long t0 = System.currentTimeMillis();
+        BlocklistStore big = new BlocklistStore();
+        int pn = big.loadFile("panic", new File("../../lists/profiles/panic.txt"));
+        long ms = System.currentTimeMillis() - t0;
+        System.out.println("panic loaded: " + pn + " domains in " + ms + " ms (hash-array model)");
+        if (pn > 1000000) pass++;
+        if (big.blockingList("doubleclick.net") != null) pass++;
+        if (big.blockingList("google.com") == null) pass++;
+        if (big.blockingList("facebook.com") == null) pass++;
+        System.out.println("TEST PASS " + pass + "/19");
+        if (pass != 19) System.exit(1);
     }
 }
