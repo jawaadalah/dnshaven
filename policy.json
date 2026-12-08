@@ -1,0 +1,70 @@
+{
+  "profiles": {
+    "anak": {
+      "description": "Family / kids: standard protection plus gambling and NSFW sources.",
+      "sources": [
+        "adguard_dns",
+        "adguard_tracking",
+        "hagezi_gambling_mini",
+        "hagezi_nsfw"
+      ]
+    },
+    "panic": {
+      "description": "Maximum: the full tier plus the complete HaGeZi Threat Intelligence feed.",
+      "sources": [
+        "adguard_dns",
+        "adguard_mobile_ads",
+        "adguard_tracking",
+        "hagezi_pro",
+        "hagezi_native_amazon",
+        "hagezi_native_apple",
+        "hagezi_native_huawei",
+        "hagezi_native_lgwebos",
+        "hagezi_native_oppo_realme",
+        "hagezi_native_roku",
+        "hagezi_native_samsung",
+        "hagezi_native_tiktok",
+        "hagezi_native_tiktok_extended",
+        "hagezi_native_vivo",
+        "hagezi_native_winoffice",
+        "hagezi_native_xiaomi",
+        "hagezi_fake",
+        "hagezi_popupads",
+        "hagezi_urlshortener",
+        "hagezi_tif_full"
+      ]
+    },
+    "gamer": {
+      "description": "Low latency: HaGeZi Light only \u2014 a small, fast list for gaming sessions.",
+      "sources": [
+        "hagezi_light"
+      ]
+    },
+    "hemat": {
+      "description": "Battery saver: HaGeZi Light plus device-native trackers only \u2014 the smallest profile, fewer rules to match on the phone.",
+      "sources": [
+        "hagezi_light",
+        "hagezi_native_amazon",
+        "hagezi_native_apple",
+        "hagezi_native_huawei",
+        "hagezi_native_lgwebos",
+        "hagezi_native_oppo_realme",
+        "hagezi_native_roku",
+        "hagezi_native_samsung",
+        "hagezi_native_tiktok",
+        "hagezi_native_vivo",
+        "hagezi_native_winoffice",
+        "hagezi_native_xiaomi"
+      ]
+    },
+    "kerja": {
+      "description": "Work / focus: standard tier plus popup-ads \u2014 no threat feeds, fewest surprises for work tools.",
+      "sources": [
+        "adguard_dns",
+        "adguard_mobile_ads",
+        "adguard_tracking",
+        "hagezi_popupads"
+      ]
+    }
+  }
+}

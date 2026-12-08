@@ -3,7 +3,7 @@
   <h1>DNSHaven</h1>
   <p>Your own DNS blocklist, built daily on GitHub from the AdGuard DNS, Mobile Ads, and Tracking Protection filters — deduplicated, exception-aware, and safe for DNS-level blocking.</p>
   <p>
-    <img src="https://img.shields.io/badge/version-1.1.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
+    <img src="https://img.shields.io/badge/version-1.2.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
     <img src="https://img.shields.io/badge/python-3.12-0A1931?style=for-the-badge&labelColor=FF7A00&logo=python&logoColor=white" alt="python">
     <img src="https://img.shields.io/badge/license-MIT-0A1931?style=for-the-badge&labelColor=FF7A00" alt="license">
     <img src="https://img.shields.io/badge/by-Kontenlaris%20Studio-0A1931?style=for-the-badge&labelColor=FF7A00" alt="by Kontenlaris Studio">
@@ -36,6 +36,21 @@ an upstream list contains it, and an offline audit
 (`scripts/privacy_audit.py`) verifies zero safe domains are blocked
 and measures known-tracker coverage on every build.
 
+## Innovations in v1.2.0
+
+Eight features the big list projects and hosted resolvers do not ship
+as such — full detail and honest limits in
+[`docs/innovations.md`](docs/innovations.md):
+
+1. **Private List Vault** — your personal blocklist, AES-256 encrypted inside this public repo; only CI with your secret can read it.
+2. **LeakShield ID** — Indonesian-context threats (judol/pinjol patterns, `.id` threat domains) extracted from upstream threat lists.
+3. **Provenance Lookup** — every full-tier domain mapped to the sources that listed it (`scripts/lookup.py`).
+4. **ReplayShield** — dedicated list against session-replay / behaviour-recording services.
+5. **Policy Compiler** — one `policy.json` compiled into profiles: `anak`, `panic`, `gamer`, `hemat`, `kerja` (see `docs/profiles.md`).
+6. **Canary Domains** — per-device leak-detector hostnames + test protocol (`docs/canary.md`).
+7. **Anti-Fingerprint Profile Generator** — seed-unique resolver profile (upstreams, TTL window, padding) instead of factory defaults.
+8. **Verifiable No-Log Attestation** — daily git-committed config hash + no-log checks (`docs/attestation.md`).
+
 ## Safety rules the builder enforces
 
 Most filter lists are written for browsers, not DNS. Blindly converting
@@ -63,6 +78,10 @@ only accepts **whole-domain** rules:
 | `lists/blocklist-full.adguard.txt` | `||domain^` | Full Protection tier for AdGuard Home |
 | `lists/hosts-full.txt` | `0.0.0.0 domain` | Full Protection tier, hosts format |
 | `lists/stats.json` | JSON | build stats (count, sources, date) |
+| `lists/blocklist-leakshield-id.txt` | one domain per line | LeakShield ID (Indonesian-context threats) |
+| `lists/blocklist-replay.txt` | one domain per line | ReplayShield (session-replay services) |
+| `lists/provenance.json.gz` | gzipped JSON | domain → sources index for `lookup.py` |
+| `lists/profiles/*.txt` | one domain per line | compiled profiles: anak, panic, gamer, hemat, kerja |
 
 Raw URLs (replace after fork — these point at this repo):
 
@@ -82,9 +101,11 @@ commits only when something changed. Run it manually any time from the
 Actions tab, or locally:
 
 ```bash
-python3 scripts/selftest.py        # offline, 18 checks
+python3 scripts/selftest.py        # offline, 21 checks
 python3 scripts/build.py           # fetches upstream lists, rebuilds lists/
 python3 scripts/privacy_audit.py   # offline: safe-domain + tracker audit
+python3 scripts/compile_profiles.py  # compiles policy.json into lists/profiles/
+python3 scripts/attest.py          # writes the no-log attestation
 ```
 
 ## Privacy: no log, no IP lookup, minimal cache, no cookie
