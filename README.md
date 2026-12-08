@@ -3,7 +3,7 @@
   <h1>DNSHaven</h1>
   <p>Your own DNS blocklist, built daily on GitHub from the AdGuard DNS, Mobile Ads, and Tracking Protection filters — deduplicated, exception-aware, and safe for DNS-level blocking.</p>
   <p>
-    <img src="https://img.shields.io/badge/version-1.0.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
+    <img src="https://img.shields.io/badge/version-1.1.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
     <img src="https://img.shields.io/badge/python-3.12-0A1931?style=for-the-badge&labelColor=FF7A00&logo=python&logoColor=white" alt="python">
     <img src="https://img.shields.io/badge/license-MIT-0A1931?style=for-the-badge&labelColor=FF7A00" alt="license">
     <img src="https://img.shields.io/badge/by-Kontenlaris%20Studio-0A1931?style=for-the-badge&labelColor=FF7A00" alt="by Kontenlaris Studio">
@@ -18,7 +18,23 @@ no account, no cookies, and no visitor IP logs for the list owner
 (GitHub does not share fetcher IPs with repository owners).
 
 Current build: see [`lists/stats.json`](lists/stats.json) for the live
-domain count and per-source numbers.
+domain count and per-source numbers, and
+[`docs/protection-report.md`](docs/protection-report.md) for the latest
+privacy audit (safe-domain check + tracker coverage).
+
+## Two tiers
+
+| Tier | Domains | What is in it |
+| --- | --- | --- |
+| **Standard** | ~200k | AdGuard DNS + Mobile Ads + Tracking Protection — light, near-zero breakage |
+| **Full Protection** | ~444k | Standard **plus** HaGeZi Multi PRO, every HaGeZi native device-tracker list (Samsung, Xiaomi, Apple, Huawei, Oppo/Realme, Vivo, LG WebOS, Roku, Amazon, Windows/Office, TikTok), fake-shop, popup-ads and URL-shortener protection, and the HaGeZi Threat Intelligence mini feed (malware / phishing / scam) |
+
+Full Protection guardrails: an enforced safe list
+(`data/safe_domains.txt` — search, mail, messaging, banking, e-wallets,
+marketplaces, government) is stripped from **every** output even when
+an upstream list contains it, and an offline audit
+(`scripts/privacy_audit.py`) verifies zero safe domains are blocked
+and measures known-tracker coverage on every build.
 
 ## Safety rules the builder enforces
 
@@ -43,6 +59,9 @@ only accepts **whole-domain** rules:
 | `lists/blocklist.txt` | one domain per line | Pi-hole, RethinkDNS, personalDNSfilter |
 | `lists/blocklist.adguard.txt` | `||domain^` | AdGuard Home, AdGuard DNS |
 | `lists/hosts.txt` | `0.0.0.0 domain` | hosts-file based blockers |
+| `lists/blocklist-full.txt` | one domain per line | Full Protection tier, plain format |
+| `lists/blocklist-full.adguard.txt` | `||domain^` | Full Protection tier for AdGuard Home |
+| `lists/hosts-full.txt` | `0.0.0.0 domain` | Full Protection tier, hosts format |
 | `lists/stats.json` | JSON | build stats (count, sources, date) |
 
 Raw URLs (replace after fork — these point at this repo):
@@ -51,6 +70,9 @@ Raw URLs (replace after fork — these point at this repo):
 https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist.txt
 https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist.adguard.txt
 https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/hosts.txt
+https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist-full.txt
+https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist-full.adguard.txt
+https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/hosts-full.txt
 ```
 
 ## Updates
@@ -60,14 +82,17 @@ commits only when something changed. Run it manually any time from the
 Actions tab, or locally:
 
 ```bash
-python3 scripts/selftest.py   # offline, 16 checks
-python3 scripts/build.py      # fetches upstream lists, rebuilds lists/
+python3 scripts/selftest.py        # offline, 18 checks
+python3 scripts/build.py           # fetches upstream lists, rebuilds lists/
+python3 scripts/privacy_audit.py   # offline: safe-domain + tracker audit
 ```
 
 ## Privacy: no log, no IP lookup, minimal cache, no cookie
 
 Those properties live in the resolver, not the list — see
-[`docs/privacy.md`](docs/privacy.md) for exactly who provides what, and
+[`docs/privacy.md`](docs/privacy.md) for exactly who provides what,
+[`docs/nextdns-full-protection.md`](docs/nextdns-full-protection.md)
+for the equivalent NextDNS dashboard checklist, and
 [`examples/adguard-home-privacy.yaml`](examples/adguard-home-privacy.yaml)
 for a ready AdGuard Home profile with query log OFF, statistics OFF,
 ECS (client-IP forwarding) OFF, and a small short-TTL cache.
