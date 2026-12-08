@@ -21,6 +21,7 @@ import java.net.Socket;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocketFactory;
 import java.net.URL;
@@ -34,6 +35,8 @@ public class DnsVpnService extends VpnService {
     private final Object writeLock = new Object();
     private String dohUrl = "https://dns.cloudflare.com/dns-query";
     private volatile boolean dohBroken = false;
+    private volatile boolean dotBroken = false;
+    private DotTransport.Session dotSession;
     private ProtectingFactory dohFactory;   // shared -> TLS connections get pooled/reused
     private final java.util.Map<String, CacheEntry> cache = new java.util.LinkedHashMap<>(256, 0.75f, true);
 
@@ -73,7 +76,16 @@ public class DnsVpnService extends VpnService {
         }
         if (alive) return START_STICKY;
         SharedPreferences p = getSharedPreferences("dnshaven", MODE_PRIVATE);
-        dohUrl = p.getString("doh_url", dohUrl);
+        String transport = p.getString("transport", "doh");
+        String provider = p.getString("provider", "cloudflare");
+        String nid = p.getString("nextdns_id", "");
+        UpstreamConfig dohCfg = UpstreamConfig.resolve("doh", provider, nid);
+        dohUrl = dohCfg.dohUrl;
+        if ("dot".equals(transport)) {
+            UpstreamConfig dotCfg = UpstreamConfig.resolve("dot", provider, nid);
+            dotSession = new DotTransport.Session(new AndroidDotConnector(this), dotCfg.dotHost, dotCfg.dotIp);
+            Engine.lastEvent = "Upstream DoT: " + dotCfg.dotHost + ":853";
+        }
         startForeground(1, buildNotification("Memuat list..."));
         new Thread(this::runEngine, "dnshaven-engine").start();
         return START_STICKY;
@@ -94,6 +106,7 @@ public class DnsVpnService extends VpnService {
 
     private void runEngine() {
         try {
+            Engine.rules = CustomRules.load(new java.io.File(getFilesDir(), "custom-rules.txt"));
             // (Re)load selected lists
             BlocklistStore store = new BlocklistStore();
             ListUpdater.ensureBundled(this);
@@ -104,6 +117,7 @@ public class DnsVpnService extends VpnService {
                 if (f.exists()) store.loadFile(key, f);
             }
             Engine.store = store;
+            baseStore = store;
             Builder b = new Builder();
             b.setSession("DNSHaven");
             b.addAddress("172.31.255.1", 32);
@@ -111,6 +125,9 @@ public class DnsVpnService extends VpnService {
             b.addRoute("172.31.255.2", 32);
             b.setBlocking(true);
             try { b.addDisallowedApplication(getPackageName()); } catch (Exception ignored) { }
+            applyPerApp(b, p);
+            if (p.getBoolean("context_auto", false)) registerContextCallback();
+            if (p.getBoolean("chaff", false)) startChaff();
             tun = b.establish();
             if (tun == null) { Engine.lastEvent = "Gagal membuat VPN."; shutdown(); return; }
             alive = true;
@@ -146,9 +163,18 @@ public class DnsVpnService extends VpnService {
         String name = DnsCore.queryName(query, dnsLen);
         if (name == null) return;
         Engine.queries.incrementAndGet();
-        String blocker = Engine.store.blockingList(name);
+        CustomRules.Verdict verdict = Engine.rules.verdict(name);
+        if (verdict == CustomRules.Verdict.BLOCK) {
+            Engine.blocked.incrementAndGet();
+            Engine.logBlocked(name, "custom");
+            byte[] nx = DnsCore.buildNxdomain(query, dnsLen);
+            if (nx != null) writeBack(pkt, nx);
+            return;
+        }
+        String blocker = verdict == CustomRules.Verdict.ALLOW ? null : Engine.store.blockingList(name);
         if (blocker != null) {
             Engine.blocked.incrementAndGet();
+            Engine.logBlocked(name, blocker);
             byte[] nx = DnsCore.buildNxdomain(query, dnsLen);
             if (nx != null) writeBack(pkt, nx);
             return;
@@ -172,8 +198,16 @@ public class DnsVpnService extends VpnService {
         } catch (Exception ignored) { }
     }
 
-    /** Forward a query via DoH (protected socket), falling back to protected UDP. */
+    /** Forward a query via DoT when configured, else DoH; protected UDP is the last resort. */
     private byte[] forward(byte[] query) {
+        if (dotSession != null && !dotBroken) {
+            try {
+                return dotSession.query(query);
+            } catch (Exception e) {
+                dotBroken = true;
+                Engine.lastEvent = "DoT gagal (" + e.getClass().getSimpleName() + ") — turun ke DoH sesi ini.";
+            }
+        }
         if (!dohBroken) {
             try {
                 if (dohFactory == null) dohFactory = new ProtectingFactory(this);
@@ -253,8 +287,121 @@ public class DnsVpnService extends VpnService {
         }
     }
 
+    /** Builds protect()ed TLS sockets for DoT (bypasses our own tunnel). */
+    static final class AndroidDotConnector implements DotTransport.Connector {
+        private final VpnService svc;
+        AndroidDotConnector(VpnService svc) { this.svc = svc; }
+        @Override public SSLSocket connect(String host, String ip, int port) throws java.io.IOException {
+            Socket plain = new Socket();
+            svc.protect(plain);
+            String target = ip != null ? ip : host;
+            plain.connect(new InetSocketAddress(target, port), 4000);
+            SSLSocketFactory f = (SSLSocketFactory) SSLSocketFactory.getDefault();
+            SSLSocket tls = (SSLSocket) f.createSocket(plain, host, port, true);
+            javax.net.ssl.SSLParameters params = tls.getSSLParameters();
+            params.setEndpointIdentificationAlgorithm("HTTPS");
+            tls.setSSLParameters(params);
+            tls.startHandshake();
+            return tls;
+        }
+    }
+
+    private BlocklistStore baseStore;
+    private volatile String contextProfile;
+    private Thread chaffThread;
+    private android.net.ConnectivityManager.NetworkCallback netCallback;
+
+    private void applyPerApp(Builder b, SharedPreferences p) {
+        String pkgs = p.getString("perapp_packages", "");
+        if (pkgs == null || pkgs.trim().isEmpty()) return;
+        boolean only = "only".equals(p.getString("perapp_mode", "exclude"));
+        for (String pkg : pkgs.split(",")) {
+            pkg = pkg.trim();
+            if (pkg.isEmpty()) continue;
+            try {
+                if (only) b.addAllowedApplication(pkg);
+                else b.addDisallowedApplication(pkg);
+            } catch (Exception e) {
+                Engine.lastEvent = "Paket tidak ditemukan: " + pkg;
+            }
+        }
+    }
+
+    private void registerContextCallback() {
+        android.net.ConnectivityManager cm = (android.net.ConnectivityManager)
+                getSystemService(CONNECTIVITY_SERVICE);
+        if (cm == null) return;
+        netCallback = new android.net.ConnectivityManager.NetworkCallback() {
+            @Override public void onCapabilitiesChanged(android.net.Network network,
+                    android.net.NetworkCapabilities caps) {
+                String profile = caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) ? "kerja"
+                        : caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR) ? "hemat"
+                        : "panic";
+                if (!profile.equals(contextProfile)) {
+                    contextProfile = profile;
+                    reloadWithContext(profile);
+                }
+            }
+        };
+        try { cm.registerDefaultNetworkCallback(netCallback); } catch (Exception ignored) { }
+    }
+
+    private void reloadWithContext(String profile) {
+        try {
+            BlocklistStore merged = new BlocklistStore();
+            merged.lists.putAll(baseStore.lists);
+            merged.counts.putAll(baseStore.counts);
+            File f = ListUpdater.listFile(this, profile);
+            if (f.exists()) {
+                merged.loadFile("context:" + profile, f);
+                Engine.lastEvent = "Profil konteks aktif: " + profile;
+            } else {
+                Engine.lastEvent = "Profil konteks " + profile + " belum diunduh — dilewati.";
+            }
+            Engine.store = merged;
+        } catch (Exception ignored) { }
+    }
+
+    private static final String[] CHAFF_DOMAINS = {
+        "wikipedia.org", "github.com", "bbc.com", "nytimes.com", "kompas.com",
+        "detik.com", "tokopedia.com", "shopee.co.id", "gojek.com", "grab.com",
+        "weather.com", "openai.com", "mozilla.org", "debian.org", "kernel.org",
+        "nature.com", "arxiv.org", "stackoverflow.com", "gitlab.com", "npmjs.com",
+        "python.org", "rust-lang.org", "golang.org", "who.int", "un.org",
+        "reuters.com", "bloomberg.com", "tempo.co", "liputan6.com", "tribunnews.com",
+        "antaranews.com", "kemenkeu.go.id", "bi.go.id", "bca.co.id", "bri.co.id",
+        "telkomsel.com", "indosat.com", "xl.co.id", "steampowered.com", "twitch.tv",
+        "spotify.com", "netflix.com", "disneyplus.com", "hbo.com", "medium.com",
+        "substack.com", "notion.so", "figma.com", "canva.com", "adobe.com"
+    };
+
+    private void startChaff() {
+        chaffThread = new Thread(() -> {
+            java.util.Random rnd = new java.util.Random();
+            while (alive) {
+                try { Thread.sleep(40000 + rnd.nextInt(60000)); } catch (InterruptedException e) { return; }
+                if (!alive) return;
+                String d = CHAFF_DOMAINS[rnd.nextInt(CHAFF_DOMAINS.length)];
+                byte[] q = DnsCore.buildQuery(d, 1, rnd.nextInt(60000) + 1);
+                if (forward(q) != null) Engine.chaff.incrementAndGet();
+            }
+        }, "dnshaven-chaff");
+        chaffThread.setDaemon(true);
+        chaffThread.start();
+    }
+
     private void shutdown() {
+        if (netCallback != null) {
+            try {
+                android.net.ConnectivityManager cm = (android.net.ConnectivityManager)
+                        getSystemService(CONNECTIVITY_SERVICE);
+                if (cm != null) cm.unregisterNetworkCallback(netCallback);
+            } catch (Exception ignored) { }
+            netCallback = null;
+        }
+        if (chaffThread != null) chaffThread.interrupt();
         alive = false;
+        if (dotSession != null) dotSession.close();
         Engine.running = false;
         try { if (tun != null) tun.close(); } catch (Exception ignored) { }
         if (pool != null) pool.shutdownNow();

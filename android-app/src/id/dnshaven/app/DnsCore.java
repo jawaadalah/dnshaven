@@ -108,6 +108,62 @@ public final class DnsCore {
         return -1;
     }
 
+    /** Build a minimal DNS query message (RD set, one question). */
+    public static byte[] buildQuery(String name, int qtype, int id) {
+        java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+        o.write(id >> 8); o.write(id);
+        o.write(0x01); o.write(0x00);
+        o.write(0); o.write(1); o.write(0); o.write(0); o.write(0); o.write(0); o.write(0); o.write(0);
+        for (String part : name.split("\\.")) {
+            o.write(part.length());
+            for (int i = 0; i < part.length(); i++) o.write(part.charAt(i));
+        }
+        o.write(0); o.write(qtype >> 8); o.write(qtype); o.write(0); o.write(1);
+        return o.toByteArray();
+    }
+
+    /** SHA-256 hex of a byte array (list integrity verification). */
+    public static String sha256Hex(byte[] data) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            byte[] d = md.digest(data);
+            StringBuilder sb = new StringBuilder();
+            for (byte b : d) sb.append(String.format("%02x", b));
+            return sb.toString();
+        } catch (Exception e) { return ""; }
+    }
+
+    /** Concatenated character-strings of the first TXT answer, or null. */
+    public static String firstTxtRecord(byte[] dns, int len) {
+        if (len < 12) return null;
+        int qd = u16(dns, 4), an = u16(dns, 6);
+        int i = 12;
+        for (int q = 0; q < qd; q++) {
+            i = skipName(dns, i, len);
+            if (i < 0 || i + 4 > len) return null;
+            i += 4;
+        }
+        for (int a = 0; a < an; a++) {
+            i = skipName(dns, i, len);
+            if (i < 0 || i + 10 > len) return null;
+            int type = u16(dns, i);
+            int rdlen = u16(dns, i + 8);
+            int rdata = i + 10;
+            if (type == 16 && rdata + rdlen <= len) {
+                StringBuilder sb = new StringBuilder();
+                int j = rdata;
+                while (j < rdata + rdlen) {
+                    int n = dns[j] & 0xFF;
+                    j++;
+                    for (int k = 0; k < n && j < rdata + rdlen; k++) sb.append((char) (dns[j++] & 0xFF));
+                }
+                return sb.toString();
+            }
+            i = rdata + rdlen;
+        }
+        return null;
+    }
+
     /** Offset of the UDP payload in an IPv4 packet, or -1 if not UDP. */
     public static int udpPayloadOffset(byte[] pkt, int len) {
         if (len < 20) return -1;

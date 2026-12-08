@@ -16,6 +16,8 @@ public final class ListUpdater {
         FILES.put("standard", "blocklist.txt");
         FILES.put("full", "blocklist-full.txt");
         FILES.put("leakshield", "blocklist-leakshield-id.txt");
+        FILES.put("cloak", "blocklist-cloakshield.txt");
+        FILES.put("pixel", "blocklist-pixelshield.txt");
         FILES.put("replay", "blocklist-replay.txt");
         FILES.put("anak", "profiles/anak.txt");
         FILES.put("panic", "profiles/panic.txt");
@@ -49,10 +51,45 @@ public final class ListUpdater {
 
     public interface Progress { void onProgress(String key, long bytes); void onDone(String key, boolean ok, String message); }
 
+    /** Fetch the checksum manifest (best effort) and return the expected
+     *  SHA-256 for a repo file name, or null when unavailable. */
+    private static String expectedHash(Context ctx, String repoFile) {
+        try {
+            HttpURLConnection c = (HttpURLConnection) new URL(BASE + "SHA256SUMS.txt").openConnection();
+            c.setConnectTimeout(10000);
+            c.setReadTimeout(30000);
+            if (c.getResponseCode() != 200) return null;
+            java.io.ByteArrayOutputStream bos = new java.io.ByteArrayOutputStream();
+            try (InputStream in = c.getInputStream()) {
+                byte[] buf = new byte[8192];
+                int n;
+                while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            }
+            for (String line : bos.toString("UTF-8").split("\n")) {
+                String[] parts = line.trim().split("\\s+", 2);
+                if (parts.length == 2 && parts[1].equals(repoFile)) return parts[0];
+            }
+        } catch (Exception ignored) { }
+        return null;
+    }
+
+    private static String sha256File(File f) throws Exception {
+        java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+        try (InputStream in = new java.io.FileInputStream(f)) {
+            byte[] buf = new byte[65536];
+            int n;
+            while ((n = in.read(buf)) > 0) md.update(buf, 0, n);
+        }
+        StringBuilder sb = new StringBuilder();
+        for (byte b : md.digest()) sb.append(String.format("%02x", b));
+        return sb.toString();
+    }
+
     public static void download(Context ctx, String key, Progress cb) {
         new Thread(() -> {
             File tmp = new File(listsDir(ctx), key + ".tmp");
             try {
+                String expected = expectedHash(ctx, FILES.get(key));
                 HttpURLConnection c = (HttpURLConnection) new URL(BASE + FILES.get(key)).openConnection();
                 c.setConnectTimeout(15000);
                 c.setReadTimeout(120000);
@@ -64,10 +101,22 @@ public final class ListUpdater {
                     int n;
                     while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); total += n; cb.onProgress(key, total); }
                 }
+                String note;
+                if (expected != null) {
+                    String actual = sha256File(tmp);
+                    if (!actual.equals(expected)) {
+                        tmp.delete();
+                        cb.onDone(key, false, "hash tidak cocok — file ditolak demi keamanan");
+                        return;
+                    }
+                    note = " ✓ terverifikasi SHA-256";
+                } else {
+                    note = " (manifest hash tidak tersedia — tanpa verifikasi)";
+                }
                 File dest = listFile(ctx, key);
                 if (dest.exists()) dest.delete();
                 if (!tmp.renameTo(dest)) throw new Exception("rename failed");
-                cb.onDone(key, true, total / 1024 + " KB");
+                cb.onDone(key, true, total / 1024 + " KB" + note);
             } catch (Exception e) {
                 tmp.delete();
                 cb.onDone(key, false, String.valueOf(e.getMessage()));
