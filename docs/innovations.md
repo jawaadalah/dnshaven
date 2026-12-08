@@ -1,4 +1,4 @@
-# DNSHaven innovations (v1.2.0)
+# DNSHaven innovations (v1.3.0)
 
 Features built for DNSHaven that the big list projects and hosted
 resolvers do not ship as such. Each entry states its limits honestly.
@@ -39,3 +39,32 @@ resolvers do not ship as such. Each entry states its limits honestly.
    log, statistics and ECS are disabled. It attests the config file —
    running that exact config is what makes it true, and any edit
    changes the hash in public history.
+
+## Added in v1.3.0
+
+9. **LeakShield ID v2 — Smishing & APK-Scam Shield.** The keyword
+   selection now also covers Indonesian smishing vocabulary: fake
+   digital invitations ("undangan.apk"), parcel receipts ("resi",
+   "paket", "kurir", "ekspedisi"), subsidy/prize lures, and fake bank
+   app names. The qualification rule is unchanged and is the point:
+   a domain must already appear in an upstream threat/fake/gambling
+   list — vocabulary only selects, it never accuses.
+10. **CloakShield** (`lists/blocklist-cloakshield.txt`) — hostnames
+    that look first-party but resolve via CNAME to third-party
+    trackers, from AdGuard's cname-trackers dataset. Precision
+    filtering is applied and documented in the builder: the raw
+    "trackers" combined file is deliberately excluded (one site
+    contributed ~147K auto-generated subdomains), kept files are
+    depth-limited and per-parent capped.
+11. **PixelShield** (`lists/blocklist-pixelshield.txt`) — email
+    tracking hosts: functional tracking subdomains (`email.`,
+    `click.`, `track.`, `view.`, `link.`, `open.`, max 3 labels)
+    from the dataset's cloaked mail trackers, plus strict
+    subdomains of email-platform vendors found in the full tier.
+    Vendor apexes are dual-use service sites and are never blocked
+    by this list.
+12. **Verified Lists** (`lists/SHA256SUMS.txt`,
+    `scripts/write_checksums.py`) — a SHA-256 manifest over every
+    published list file, regenerated at the end of every build. The
+    Android app (v1.2.0+) verifies each downloaded list against it
+    and refuses mismatches.
