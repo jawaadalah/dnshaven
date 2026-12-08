@@ -1,0 +1,7 @@
+# DNSHaven allowlist — one domain per line.
+# A listed domain (and its subdomains) is removed from the built
+# blocklists on every rebuild. Add domains here when a service you
+# use breaks, then rebuild or wait for the daily update.
+#
+# Examples (uncomment to use):
+# api.example.com

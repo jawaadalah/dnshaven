@@ -1,0 +1,6 @@
+# DNSHaven custom blocklist — one domain per line (or ||domain^).
+# Domains listed here are always included in the built blocklists.
+# Add ad/tracker domains you meet that the upstream lists miss.
+#
+# Examples (uncomment to use):
+# ads.example.net
