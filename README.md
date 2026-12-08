@@ -3,7 +3,7 @@
   <h1>DNSHaven</h1>
   <p>Your own DNS blocklist, built daily on GitHub from the AdGuard DNS, Mobile Ads, and Tracking Protection filters — deduplicated, exception-aware, and safe for DNS-level blocking.</p>
   <p>
-    <img src="https://img.shields.io/badge/version-1.2.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
+    <img src="https://img.shields.io/badge/version-1.3.0-0A1931?style=for-the-badge&labelColor=FF7A00" alt="version">
     <img src="https://img.shields.io/badge/python-3.12-0A1931?style=for-the-badge&labelColor=FF7A00&logo=python&logoColor=white" alt="python">
     <img src="https://img.shields.io/badge/license-MIT-0A1931?style=for-the-badge&labelColor=FF7A00" alt="license">
     <img src="https://img.shields.io/badge/by-Kontenlaris%20Studio-0A1931?style=for-the-badge&labelColor=FF7A00" alt="by Kontenlaris Studio">
@@ -51,6 +51,13 @@ as such — full detail and honest limits in
 7. **Anti-Fingerprint Profile Generator** — seed-unique resolver profile (upstreams, TTL window, padding) instead of factory defaults.
 8. **Verifiable No-Log Attestation** — daily git-committed config hash + no-log checks (`docs/attestation.md`).
 
+## New in v1.3.0
+
+9. **LeakShield ID v2** — smishing & APK-scam patterns (fake parcel receipts, courier scams, fake bank apps, "undangan.apk") join the judol/pinjol vocabulary, under the same rule: upstream threat lists accuse first, keywords only select.
+10. **CloakShield** — first-party-looking hostnames proven to cloak third-party trackers behind CNAME records (AdGuard cname-trackers dataset), precision-filtered against generated bulk.
+11. **PixelShield** — email tracking-pixel/click hosts: functional tracking subdomains from the cloaked-mail dataset plus email-platform tracking subdomains; platform apexes stay open.
+12. **Verified Lists** — `lists/SHA256SUMS.txt` covers every published list; the Android app refuses a download whose hash does not match.
+
 ## Safety rules the builder enforces
 
 Most filter lists are written for browsers, not DNS. Blindly converting
@@ -80,6 +87,9 @@ only accepts **whole-domain** rules:
 | `lists/stats.json` | JSON | build stats (count, sources, date) |
 | `lists/blocklist-leakshield-id.txt` | one domain per line | LeakShield ID (Indonesian-context threats) |
 | `lists/blocklist-replay.txt` | one domain per line | ReplayShield (session-replay services) |
+| `lists/blocklist-cloakshield.txt` | one domain per line | CloakShield (CNAME-cloaked trackers) |
+| `lists/blocklist-pixelshield.txt` | one domain per line | PixelShield (email tracking hosts) |
+| `lists/SHA256SUMS.txt` | `sha256  filename` | integrity manifest for all lists (Verified Lists) |
 | `lists/provenance.json.gz` | gzipped JSON | domain → sources index for `lookup.py` |
 | `lists/profiles/*.txt` | one domain per line | compiled profiles: anak, panic, gamer, hemat, kerja |
 
