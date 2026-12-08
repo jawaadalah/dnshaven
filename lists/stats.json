@@ -1,11 +1,40 @@
 {
-  "built_utc": "2026-12-08 07:48 UTC",
-  "total_domains": 201744,
-  "per_source_domains": {
-    "adguard_dns": 201123,
-    "adguard_mobile_ads": 903,
-    "adguard_tracking": 124548
+  "built_utc": "2026-12-08 08:05 UTC",
+  "standard": {
+    "total_domains": 201656,
+    "per_source_domains": {
+      "adguard_dns": 201123,
+      "adguard_mobile_ads": 903,
+      "adguard_tracking": 124550
+    },
+    "removed_allowlist_exception_safe": 88
   },
-  "allowlist_and_exceptions_removed": 0,
-  "custom_domains": 0
+  "full": {
+    "total_domains": 444024,
+    "per_source_domains": {
+      "adguard_dns": 201123,
+      "adguard_mobile_ads": 903,
+      "adguard_tracking": 124550,
+      "hagezi_pro": 219319,
+      "hagezi_native_amazon": 381,
+      "hagezi_native_apple": 99,
+      "hagezi_native_huawei": 147,
+      "hagezi_native_lgwebos": 462,
+      "hagezi_native_oppo_realme": 514,
+      "hagezi_native_roku": 61,
+      "hagezi_native_samsung": 199,
+      "hagezi_native_tiktok": 547,
+      "hagezi_native_tiktok_extended": 1015,
+      "hagezi_native_vivo": 305,
+      "hagezi_native_winoffice": 406,
+      "hagezi_native_xiaomi": 412,
+      "hagezi_fake": 10103,
+      "hagezi_popupads": 69704,
+      "hagezi_urlshortener": 9397,
+      "hagezi_tif_mini": 129551
+    },
+    "removed_allowlist_exception_safe": 871
+  },
+  "custom_domains": 0,
+  "safe_domains_enforced": 52
 }
