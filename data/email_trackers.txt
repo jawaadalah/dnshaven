@@ -1,0 +1,44 @@
+# PixelShield vendor apexes. Only STRICT SUBDOMAINS of these found in the
+# full tier are swept into PixelShield — the apexes themselves are dual-use
+# service sites and are never blocked by this list.
+sendgrid.net
+mailgun.org
+mailgun.net
+mailchimp.com
+mandrillapp.com
+hubspot.com
+marketo.net
+pardot.com
+braze.com
+iterable.com
+customer.io
+klaviyo.com
+campaignmonitor.com
+constantcontact.com
+aweber.com
+getresponse.com
+brevo.com
+sendinblue.com
+sparkpostmail.com
+postmarkapp.com
+litmus.com
+validity.com
+emarsys.net
+cheetahmail.com
+eloqua.com
+list-manage.com
+rs6.net
+createsend.com
+mailjet.com
+omnisend.com
+activecampaign.com
+mailerlite.com
+convertkit.com
+drip.com
+sendpulse.com
+moosend.com
+sendfox.com
+emailoctopus.com
+flodesk.com
+beehiiv.com
+substack.com
