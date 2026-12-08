@@ -1,5 +1,5 @@
 # DNSHaven LeakShield ID
-# Built: 2026-12-08 08:26 UTC
+# Built: 2026-12-08 08:46 UTC
 # Domains: 43895
 # Indonesian-context threats (pinjol/judol/data-broker patterns) extracted
 # from upstream gambling + threat-intelligence + fake lists. Heuristic: a

@@ -1,6 +1,6 @@
 # DNSHaven profile: anak
 # Family / kids: standard protection plus gambling and NSFW sources.
-# Built: 2026-12-08 08:28 UTC
+# Built: 2026-12-08 08:46 UTC
 # Domains: 384094
 0-0-0-0.com
 0-online-casino.us

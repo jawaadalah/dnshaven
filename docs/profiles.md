@@ -1,6 +1,6 @@
 # DNSHaven compiled profiles
 
-Generated: 2026-12-08 08:28 UTC by `scripts/compile_profiles.py` from `policy.json`.
+Generated: 2026-12-08 08:46 UTC by `scripts/compile_profiles.py` from `policy.json`.
 
 | Profile | Use | Domains |
 | --- | --- | --- |

@@ -1,6 +1,6 @@
 # DNSHaven profile: panic
 # Maximum: the full tier plus the complete HaGeZi Threat Intelligence feed.
-# Built: 2026-12-08 08:28 UTC
+# Built: 2026-12-08 08:46 UTC
 # Domains: 1139164
 0--4.com
 0--d.com

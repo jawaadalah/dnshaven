@@ -1,6 +1,6 @@
 # DNSHaven profile: hemat
 # Battery saver: HaGeZi Light plus device-native trackers only — the smallest profile, fewer rules to match on the phone.
-# Built: 2026-12-08 08:28 UTC
+# Built: 2026-12-08 08:46 UTC
 # Domains: 89919
 0--d.com
 0-02.net

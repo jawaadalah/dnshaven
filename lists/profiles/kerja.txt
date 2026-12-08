@@ -1,6 +1,6 @@
 # DNSHaven profile: kerja
 # Work / focus: standard tier plus popup-ads — no threat feeds, fewest surprises for work tools.
-# Built: 2026-12-08 08:28 UTC
+# Built: 2026-12-08 08:46 UTC
 # Domains: 223787
 0--4.com
 0--d.com

@@ -1,6 +1,6 @@
 # DNSHaven protection report
 
-Generated: 2026-12-08 08:27 UTC by `scripts/privacy_audit.py` (offline).
+Generated: 2026-12-08 08:46 UTC by `scripts/privacy_audit.py` (offline).
 
 ## Standard tier — 201686 domains
 
