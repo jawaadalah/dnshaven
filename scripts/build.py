@@ -6,6 +6,7 @@ deduplicates them, applies the local allowlist and custom list, and
 writes three formats: plain domains, AdGuard syntax, and hosts.
 """
 import gzip
+import hashlib
 import json
 import os
 import re
@@ -43,6 +44,77 @@ LEAKSHIELD_KEYWORDS = ["judi", "slot", "gacor", "togel", "toto", "zeus",
                        "mahjong", "pinjol", "pinjamanonline", "rtpslot",
                        "pragmaticplay", "casino", "taruhan", "bandar",
                        "judol", "danagacor", "slot88", "slot77"]
+# LeakShield v2 (smishing / APK-scam): the same qualification rule —
+# a domain must already sit in an upstream threat/fake/gambling list;
+# these Indonesian smishing vocabularies only select from that pool.
+SMISHING_KEYWORDS = ["undangan", "resi", "paket", "kurir", "ekspedisi",
+                     "pengiriman", "hadiah", "pemenang", "subsidi",
+                     "bantuan", "verifikasiakun", "akunterblokir",
+                     "bcamobile", "brimo", "livinmandiri", "bniMobile",
+                     "bpjskesehatan", "plnMobile", "myTelkomsel",
+                     "undanganapk", "digitalundangan", "kirimapk"]
+LEAKSHIELD_ALL_KEYWORDS = [k.lower() for k in LEAKSHIELD_KEYWORDS + SMISHING_KEYWORDS]
+
+def leakshield_match(domain):
+    squashed = domain.replace("-", "").replace(".", "")
+    return any(k in squashed for k in LEAKSHIELD_ALL_KEYWORDS)
+
+# CloakShield / PixelShield source: AdGuard's CNAME-trackers dataset
+# (github.com/AdguardTeam/cname-trackers) — first-party-looking
+# hostnames proven to cloak third-party trackers behind CNAME records.
+CNAME_BASE = "https://raw.githubusercontent.com/AdguardTeam/cname-trackers/master/data/"
+# NOTE: combined_disguised_trackers is deliberately NOT used — it is
+# dominated by hundreds of thousands of auto-generated subdomains of
+# a few sites (one e-commerce domain alone contributes ~147K), which
+# is bulk, not precision. The three files below are the curated part.
+CLOAK_FILES = ["combined_disguised_ads_justdomains.txt",
+               "combined_disguised_clickthroughs_justdomains.txt",
+               "combined_disguised_microsites_justdomains.txt"]
+
+MULTI_SUFFIXES = {"co.id", "co.uk", "com.au", "com.br", "co.jp", "co.za",
+                  "co.nz", "com.sg", "com.my", "co.in", "com.hk", "com.tw"}
+
+def registrable(domain):
+    parts = domain.split(".")
+    if len(parts) >= 3 and ".".join(parts[-2:]) in MULTI_SUFFIXES:
+        return ".".join(parts[-3:])
+    return ".".join(parts[-2:]) if len(parts) >= 2 else domain
+
+def precision_filter(domains, max_labels=4, per_parent_cap=300, first_labels=None):
+    """Anti-bloat precision guard for dataset-derived lists: drops
+    deep auto-generated hostnames and caps any single parent domain's
+    contribution, so one site's generated subdomains cannot flood
+    the list. Optionally keeps only known functional first labels."""
+    kept, counts = [], {}
+    for d in sorted(domains):
+        labels = d.split(".")
+        if len(labels) > max_labels:
+            continue
+        if first_labels is not None and labels[0] not in first_labels:
+            continue
+        parent = registrable(d)
+        if counts.get(parent, 0) >= per_parent_cap:
+            continue
+        counts[parent] = counts.get(parent, 0) + 1
+        kept.append(d)
+    return kept
+
+PIXEL_FIRST_LABELS = {"email", "click", "track", "view", "link", "open"}
+CLOAK_MAIL_FILE = "combined_disguised_mail_trackers_justdomains.txt"
+
+def fetch_domain_list(url):
+    """Parse a plain one-domain-per-line list (justdomains format)."""
+    out = set()
+    for raw in fetch(url).splitlines():
+        line = raw.strip().lower()
+        if line and not line.startswith("#") and not line.startswith("!") \
+                and DOMAIN_RE.match(line):
+            out.add(line)
+    return out
+
+def pixel_match(domain, vendors):
+    """Strict-subdomain sweep: dual-use vendor apexes are never matched."""
+    return any(domain.endswith("." + v) for v in vendors)
 # Extra sources for the FULL PROTECTION tier: HaGeZi Multi PRO plus the
 # per-device native tracker lists (phones, TVs, OS telemetry), fake-shop,
 # popup-ads and URL-shortener protection, and the Threat Intelligence
@@ -264,15 +336,16 @@ def main():
                      src in ("hagezi_tif_mini", "hagezi_fake")
                      for src in provenance[d])
                  and (d.endswith(".id") or d.endswith(".co.id"))}
-    keyword_hits = {d for d in (full | gambling)
-                    if any(k in d.replace("-", "").replace(".", "") for k in LEAKSHIELD_KEYWORDS)}
+    keyword_hits = {d for d in (full | gambling) if leakshield_match(d)}
     leakshield = sorted((keyword_hits | threat_id) - set()) 
     leakshield = [d for d in leakshield if not is_allowed(d, safe)]
     (ROOT / "lists" / "blocklist-leakshield-id.txt").write_text(
         f"# DNSHaven LeakShield ID\n# Built: {now}\n# Domains: {len(leakshield)}\n"
-        f"# Indonesian-context threats (pinjol/judol/data-broker patterns) extracted\n"
-        f"# from upstream gambling + threat-intelligence + fake lists. Heuristic: a\n"
-        f"# domain qualifies only if an upstream threat list already contains it.\n"
+        f"# Indonesian-context threats (pinjol/judol + v2 smishing & APK-scam\n"
+        f"# patterns: fake invitations, parcel receipts, couriers, bank apps)\n"
+        f"# extracted from upstream gambling + threat-intelligence + fake lists.\n"
+        f"# Heuristic: a domain qualifies only if an upstream threat list\n"
+        f"# already contains it.\n"
         + "\n".join(leakshield) + "\n", encoding="utf-8")
 
     # ReplayShield: session-replay / behaviour-recording vendors and
@@ -287,7 +360,50 @@ def main():
         f"# recorders) plus their blocked subdomains from the full tier.\n"
         + "\n".join(replay_ordered) + "\n", encoding="utf-8")
 
+    # CloakShield: CNAME-cloaked trackers (first-party hostnames that
+    # secretly resolve to third-party trackers), from AdGuard's dataset.
+    cloak = set()
+    for fname in CLOAK_FILES:
+        try:
+            cloak |= fetch_domain_list(CNAME_BASE + fname)
+        except Exception as exc:
+            print(f"WARN: cloak {fname} failed: {exc}", file=sys.stderr)
+    cloak = precision_filter({d for d in cloak
+                              if not is_allowed(d, safe) and not is_allowed(d, allowlist)})
+    (ROOT / "lists" / "blocklist-cloakshield.txt").write_text(
+        f"# DNSHaven CloakShield\n# Built: {now}\n# Domains: {len(cloak)}\n"
+        f"# First-party-looking hostnames proven to cloak third-party trackers\n"
+        f"# behind CNAME records. Source: AdGuardTeam/cname-trackers dataset,\n"
+        f"# precision-filtered (depth + per-parent caps) against generated bulk.\n"
+        + "\n".join(cloak) + "\n", encoding="utf-8")
+
+    # PixelShield: email tracking pixels — cloaked mail trackers from
+    # the same dataset plus strict subdomains of email-platform vendors
+    # found in the full tier (vendor apexes are never blocked).
+    try:
+        cloaked_mail = fetch_domain_list(CNAME_BASE + CLOAK_MAIL_FILE)
+    except Exception as exc:
+        print(f"WARN: cloaked mail failed: {exc}", file=sys.stderr)
+        cloaked_mail = set()
+    email_vendors = read_list_file(ROOT / "data" / "email_trackers.txt")
+    pixel = {d for d in full if pixel_match(d, email_vendors)}
+    pixel |= set(precision_filter(
+        {d for d in cloaked_mail
+         if not is_allowed(d, safe) and not is_allowed(d, allowlist)},
+        max_labels=3, first_labels=PIXEL_FIRST_LABELS))
+    pixel = sorted(pixel)
+    (ROOT / "lists" / "blocklist-pixelshield.txt").write_text(
+        f"# DNSHaven PixelShield\n# Built: {now}\n# Domains: {len(pixel)}\n"
+        f"# Email tracking-pixel and click-tracking hosts: functional tracking\n"
+        f"# subdomains (email./click./track./open. ...) from the CNAME-cloaked\n"
+        f"# mail dataset (AdGuard), precision-filtered, + tracking subdomains of\n"
+        f"# email platforms from the full tier. Platform apexes stay open.\n"
+        + "\n".join(pixel) + "\n", encoding="utf-8")
+
     stats = {"built_utc": now,
+             "leakshield_version": 2,
+             "cloakshield_domains": len(cloak),
+             "pixelshield_domains": len(pixel),
              "leakshield_id_domains": len(leakshield),
              "replayshield_domains": len(replay_ordered),
              "provenance_entries": len(provenance),
@@ -302,6 +418,9 @@ def main():
              "custom_domains": len(custom),
              "safe_domains_enforced": len(safe)}
     (ROOT / "lists" / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
+    from write_checksums import write_checksums_for
+    n_sums = write_checksums_for(ROOT)
+    print(f"checksums written: {n_sums} files")
     print(f"ALL DONE standard={len(std_ordered)} full={len(full_ordered)} "
           f"removed_std={std_removed} removed_full={full_removed}")
     return 0

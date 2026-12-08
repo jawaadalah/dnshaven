@@ -3,7 +3,7 @@
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build import extract_domains, extract_exceptions, is_allowed
+from build import extract_domains, extract_exceptions, is_allowed, leakshield_match, pixel_match, precision_filter
 
 sample = """
 ! a comment
@@ -67,4 +67,26 @@ with tempfile.TemporaryDirectory() as td:
     r2 = subprocess.run([sys.executable, str(vault_py), "decrypt", str(plain) + ".enc"],
                         capture_output=True, text=True, env=env)
     assert r2.returncode == 0 and "vault-test.example.com" in plain.read_text(), r2.stderr
-print("SELFTEST PASS 21/21")
+# v1.3.0: LeakShield v2 smishing matcher + PixelShield strict-subdomain rule
+assert leakshield_match("undangan-digital.example.com")
+assert leakshield_match("cek-resi-paket.example.net")
+assert not leakshield_match("example.com")
+assert pixel_match("trk.mailchimp.com", {"mailchimp.com"})
+assert not pixel_match("mailchimp.com", {"mailchimp.com"}), "vendor apex must never match"
+assert not pixel_match("notmailchimp.com", {"mailchimp.com"})
+# v1.3.0: checksum manifest writer on a temp tree
+import hashlib as _h
+from write_checksums import write_checksums_for
+with tempfile.TemporaryDirectory() as td:
+    lists = Path(td) / "lists"
+    (lists / "profiles").mkdir(parents=True)
+    (lists / "a.txt").write_text("a.example.com\n")
+    (lists / "profiles" / "b.txt").write_text("b.example.com\n")
+    n = write_checksums_for(Path(td))
+    sums = (lists / "SHA256SUMS.txt").read_text()
+    assert n == 2 and _h.sha256(b"a.example.com\n").hexdigest() in sums and "profiles/b.txt" in sums
+# v1.3.0: precision filter drops deep junk + caps parent floods
+_f = precision_filter({"a.b.c.d.e.example.com", "t.example.com", "x.example.com"}, per_parent_cap=1)
+assert _f == ["t.example.com"], _f
+assert precision_filter({"email.brand.com", "random.brand.com"}, first_labels={"email"}) == ["email.brand.com"]
+print("SELFTEST PASS 26/26")
