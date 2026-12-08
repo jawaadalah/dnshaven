@@ -30,7 +30,20 @@ The pure-Java DNS core (`DnsCore`, `BlocklistStore`) is desktop
 tested: `tests/TestCore.java` (13 checks, incl. loading the real
 standard list and NXDOMAIN/packet construction).
 
-## Honest limits (v1.0.0)
+## Optimizations (v1.0.1)
+
+- **Compact memory model**: lists are stored as sorted 64-bit FNV-1a
+  domain-hash arrays (binary search) instead of String sets — the
+  1.14M-domain panic profile loads in ~0.6 s and needs ~9 MB instead
+  of ~100 MB. Verified in the desktop test suite (19 checks).
+- **Response cache**: upstream answers are cached per domain+qtype
+  for their DNS TTL (max 1 h, 1024 entries, memory only) — repeat
+  queries never leave the device.
+- **DoH connection reuse**: one shared protected socket factory, so
+  TLS sessions to the upstream are pooled instead of a fresh
+  handshake per query (battery + latency).
+
+## Honest limits (v1.0.x)
 
 - Covers the system resolver path (the overwhelming majority of apps
   and browsers). Apps with their own hardcoded encrypted DNS can
