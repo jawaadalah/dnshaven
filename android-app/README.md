@@ -30,6 +30,24 @@ The pure-Java DNS core (`DnsCore`, `BlocklistStore`) is desktop
 tested: `tests/TestCore.java` (13 checks, incl. loading the real
 standard list and NXDOMAIN/packet construction).
 
+## New in v1.2.0
+
+- **Verified Lists**: every list download is SHA-256-checked against
+  the repo's `lists/SHA256SUMS.txt`; a mismatch is refused, never loaded.
+- **Privacy Self-Test**: one tap checks the active encrypted transport,
+  live blocking, upstream DNSSEC validation (dnssec.works), and ECS
+  leakage (Akamai whoami TXT), with a session score.
+- **Custom rules**: block/allow per line, wildcards, allow wins over
+  every list (`custom-rules.txt` in app storage, edited in-app).
+- **Per-app routing**: exclude named packages from the filter, or
+  filter only named packages.
+- **Context profiles**: optional auto-switch — Wi-Fi loads the
+  `kerja` profile, cellular loads `hemat`, other networks `panic`
+  (only when that profile file has been downloaded).
+- **Decoy queries (experimental, off by default)**: periodic benign
+  lookups to common sites to blur query patterns; costs data/battery.
+- New downloadable lists: CloakShield and PixelShield (repo v1.3.0).
+
 ## Optimizations (v1.0.1)
 
 - **Compact memory model**: lists are stored as sorted 64-bit FNV-1a
@@ -50,3 +68,15 @@ standard list and NXDOMAIN/packet construction).
   bypass any DNS-level filter.
 - Android allows one VPN at a time: while DNSHaven runs, other VPN
   apps and Private DNS are superseded by it.
+
+## Changelog
+
+- **v1.2.0** — Verified Lists (SHA-256 download checks), Privacy Self-Test,
+  custom rules (allow wins), per-app routing, automatic context profiles,
+  experimental decoy queries, CloakShield/PixelShield downloads.
+- **v1.3.0** — Premium UI, morning/night themes, 10 global languages,
+  3D brain-root loading splash, live per-second chart and blocked table.
+- **v1.3.1** — Live stats upgrade: blocked-percentage donut ring, big
+  counters, gradient chart with gridlines, pill-badged blocked rows.
+- **v1.3.2** — Burst-folded blocked log (xN counters within 15 s) and a
+  unique-blocked-domains counter.

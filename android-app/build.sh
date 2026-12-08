@@ -17,7 +17,7 @@ $BT/zipalign -p -f 4 build/out/unsigned.apk build/out/aligned.apk
 if [ ! -f build/dnshaven.keystore ]; then
   keytool -genkeypair -keystore build/dnshaven.keystore -alias dnshaven -keyalg RSA -keysize 2048 -validity 10950 -storepass dnshaven -keypass dnshaven -dname "CN=DNSHaven,O=Jawaadalah,C=ID" >/dev/null 2>&1
 fi
-$BT/apksigner sign --ks build/dnshaven.keystore --ks-pass pass:dnshaven --key-pass pass:dnshaven --out "dnshaven (v1.0.1).apk" build/out/aligned.apk
-$BT/apksigner verify --print-certs "dnshaven (v1.0.1).apk" | head -2
-$BT/aapt2 dump badging "dnshaven (v1.0.1).apk" | head -4
-ls -la "dnshaven (v1.0.1).apk"
+$BT/apksigner sign --ks build/dnshaven.keystore --ks-pass pass:dnshaven --key-pass pass:dnshaven --out "dnshaven (v1.3.2).apk" build/out/aligned.apk
+$BT/apksigner verify --print-certs "dnshaven (v1.3.2).apk" | head -2
+$BT/aapt2 dump badging "dnshaven (v1.3.2).apk" | head -4
+ls -la "dnshaven (v1.3.2).apk"
