@@ -1,0 +1,57 @@
+# DNSHaven enforced safe list — these domains (and subdomains) are
+# REMOVED from every built list, in both tiers, no matter what any
+# upstream list says. Core services whose breakage would lock the
+# user out of daily life: search, mail, messaging, app stores,
+# banking, e-wallets, marketplaces, government, health.
+google.com
+gmail.com
+youtube.com
+ytimg.com
+gstatic.com
+googleapis.com
+github.com
+githubusercontent.com
+whatsapp.com
+facebook.com
+instagram.com
+cdninstagram.com
+telegram.org
+t.me
+wikipedia.org
+wikimedia.org
+apple.com
+icloud.com
+microsoft.com
+live.com
+outlook.com
+tokopedia.com
+shopee.co.id
+shopee.com
+blibli.com
+lazada.co.id
+bukalapak.com
+gojek.com
+go-pay.co.id
+grab.com
+ovo.id
+dana.id
+linkaja.id
+bca.co.id
+klikbca.com
+bri.co.id
+bankmandiri.co.id
+bni.co.id
+jenius.com
+pajak.go.id
+bpjs-kesehatan.go.id
+bpjsketenagakerjaan.go.id
+go.id
+kemkes.go.id
+netflix.com
+spotify.com
+openai.com
+chatgpt.com
+claude.ai
+anthropic.com
+zoom.us
+meet.google.com
