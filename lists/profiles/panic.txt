@@ -1,7 +1,7 @@
 # DNSHaven profile: panic
 # Maximum: the full tier plus the complete HaGeZi Threat Intelligence feed.
-# Built: 2026-12-08 08:46 UTC
-# Domains: 1139164
+# Built: 2026-12-08 10:17 UTC
+# Domains: 1139199
 0--4.com
 0--d.com
 0-0-0-0-0-0-0-0-0-0-0-0-0-1-0-0-0-0-0-0-0-0-0-0-0-0-0.info
@@ -81102,6 +81102,7 @@ agosbitline.shop
 agosducato.d3.sc.omtrdc.net
 agosducato.sc.omtrdc.net
 agosped.com
+agospopal.click
 agostiniofficial.shop
 agostinowine.com
 agot-genesis.com
@@ -136916,6 +136917,7 @@ avrnybzniz.biz
 avro-zoom-zeplin.xyz
 avronisteltrade.com
 avrora-servis.ru
+avrpfjdxutjuw.online
 avrplwbkamutehbhi.org
 avrproplat.com
 avrqa.estellabartlett.com
@@ -141475,6 +141477,7 @@ b4q.ru
 b4r.io
 b4raoe.garden
 b4ru2ee.garden
+b4t8i4xef9y4ohzjq7it3.cfd
 b4trade.com
 b4tveinrocfmdsldcoinerw.com
 b4v8n1.filmnadvd.sk
@@ -204347,6 +204350,7 @@ cantorspaver.com
 cantpass.com
 cantrades.xyz
 cantranex.net
+cantrapcuit.click
 cantripobliges.com
 cantrustbit-ca-aibot.com
 cantrustbit.live
@@ -206996,6 +207000,7 @@ caringdonut.com
 caringfinch.com
 caringforcats.co
 caringhandsservices.in
+caringhill.org
 caringhservices.com
 caringmango.pro
 caringmink.com
@@ -407010,6 +407015,7 @@ ggga.greatgarden.co.uk
 gggardening.com
 gggatat456.com
 gggblvs.com
+gggcqwrzmfcnw.site
 gggdhdqfbttjgedxx.org
 gggdrdjdjrg.girlxxx-01.sbs
 gggg5.com
@@ -425812,6 +425818,7 @@ grandau777.live
 grandazalea.in
 grandbaby.co.uk
 grandbajahotel.com
+grandband.biz
 grandbankcreditcard.com
 grandbeastsdollar.com
 grandbetcasino.fr
@@ -447056,6 +447063,7 @@ haulercapitalgroup.shop
 haulio.shop
 haulmax.app
 haulmiernode.click
+haulmsceltislija.cfd
 haulpromos.com
 haulsdealz.com
 haulsquirt.com
@@ -466573,6 +466581,7 @@ hqt0w.com
 hqtifzwf.info
 hqtlbpjrqvh.info
 hqtmgvmqydoouflpm.org
+hqtnnyqutnncq.space
 hqtnqxqyupdo.online
 hqtnqxqyupdo.site
 hqtnqxqyupdo.website
@@ -500558,6 +500567,7 @@ itkobcgslmuowjune.org
 itkobo.com
 itkonkurs.click
 itkormi.com
+itkrlgpzrepia.space
 itkstknmevknbobcq.org
 itkwlf.org
 itl-gls.click
@@ -502826,6 +502836,7 @@ iyppczrzhdqjupr4y.com
 iyqnahkspthlb.site
 iyqnloycigocdsixi.net
 iyqtpifqeoavq.site
+iyqvljdkgsbiy.website
 iyqvpfmbowyblofwq.org
 iyqzswrxvxu.org
 iyrbtktcchymkblmo.org
@@ -532849,6 +532860,7 @@ kheivutb.com
 khela88saat.com
 khelibet-casino.com
 khelibets.com
+khellinaufait.cfd
 khelstation.com
 khenos.cl
 kheqppiieendosfda.net
@@ -543993,6 +544005,7 @@ ksnqblctpp.biz
 ksnutrition.shop
 ksnxgm.biz
 kso-li.fit
+ksobtrczrfrdy.space
 ksoffice.cn
 ksogfjvpjln.org
 ksoohpqsxfcdxxuuc.org
@@ -589558,6 +589571,7 @@ lunaent.com.au
 lunaessy.com
 lunaferies.com
 lunafixg.life
+lunaform.site
 lunagate.xyz
 lunagets.com
 lunahodnotava.net
@@ -606397,6 +606411,7 @@ marshaknore.com
 marshalcurve.com
 marshalfiresradioactive.com
 marshalh.icu
+marshalincomeunwaved.cfd
 marshall-poland.com
 marshall-turkiye.com
 marshalldbb.salesmate.io
@@ -607758,6 +607773,7 @@ matchesfashion.com.sc.omtrdc.net
 matchesfashion.com.ssl.sc.omtrdc.net
 matcheshonoraryunderwater.com
 matchesproductionsinteract.com
+matchetforaged.cyou
 matchfindings.com
 matchflings.com
 matching-platform.info
@@ -717535,6 +717551,7 @@ oyjqnt.click
 oyjtdthtoynft.space
 oyjtu.com
 oykbvc.info
+oykbzjupah.com
 oykgkdojmilssavog.org
 oykjietwrmlw.com
 oykjnwsfkjqybcjhi.org
@@ -722725,6 +722742,7 @@ parameasen.click
 paramed.cn.com
 paramedictrafficasia.com
 paramedicwarlock.com
+paramemdjsyfg.site
 parameter.dk
 parameter.lionmobi.com
 parameterscoal.com
@@ -748736,6 +748754,7 @@ plowking.mecenat.com
 plowledger.com
 plowmenepoptic.com
 plowsharesproject.org
+plowssish.cyou
 plowtown.com
 plowvaultki.click
 ploy-amzon.win
@@ -758217,6 +758236,7 @@ pqhjojtleenfmuptb.org
 pqhnsfcsqfshtjmwc.org
 pqhpqhpwsccu.info
 pqhsef86.blu3field.ru
+pqhswjwadkxnn.website
 pqhvhnwtyw.info
 pqhvq.tommys-express.com
 pqhycgmuqwebsetbl.org
@@ -770680,6 +770700,7 @@ puppytestament.com
 pupqzoofxobsyda.sbs
 puprime.me
 pupring.shop
+puprzvffdckjw.site
 pups.pupusas.net
 pupshaven.com
 pupspu.com
@@ -778411,6 +778432,7 @@ qjkqtmoment.bond
 qjkwvlsr.shop
 qjkwwrrjbgoixdqcv.org
 qjl62.com
+qjlgiblmtxaih.space
 qjlho.giairl.com
 qjlhwjtawihadqhog.org
 qjljhewcuhh.biz
@@ -787087,6 +787109,7 @@ qzznomrp.biz
 qzzpll.org
 qzzqibyzmv.org
 qzzrm.rest
+qzztebzbeyonz.website
 qzzusj.bygghjemme.no
 qzzxqwytkjzk.com
 qzzynz76mqrz5w.cfd
@@ -821851,6 +821874,7 @@ rwqegv.weryfi-392x.pl
 rwqhnmbtwqxwxhrgb.org
 rwqhwbgvehromkspp.org
 rwqjhgctcffqssiqt.org
+rwqoaodbhdwkcn.com
 rwqqnnolkjmp.xyz
 rwqrqw.emka.si
 rwqtwhxumovoq.online
@@ -853888,6 +853912,7 @@ sgduatxyjexcpcoep.org
 sgdvjfdv.sdviod.serkatop.com
 sgdvmtvlabvtltrbi.com
 sgdwhopsfyrbklxad.net
+sgdynheuqldlg.space
 sgdzwxaket.info
 sge.kingzeurope.com
 sgeadtwr.info
@@ -895643,6 +895668,7 @@ spleenleaving.com
 spleennest.com
 spleenuneasiness.com
 splendid-garage.com
+splendid-wash.pro
 splendidanimations.com
 splendidanise.com
 splendidaspen.com
@@ -897251,6 +897277,7 @@ sprongwinstentuk.com
 sprontescopartners.com
 sprookxb.info
 sproose.com
+sprotoutrow.cfd
 sprots8-milem6.com
 sprotw.com
 sprotzino-us.com
@@ -940234,6 +940261,7 @@ sweetknowledgeclothing.com
 sweetkz.shop
 sweetladyjaneofficial.shop
 sweetladyjaneonline.shop
+sweetlark.biz
 sweetledger.ai
 sweetledger.dev
 sweetledger.zone
@@ -988766,6 +988794,7 @@ tq.xasedformed-c.online
 tq.xasedformed-e.online
 tq.zoomgrid-deck.pro
 tq0pcak.cc
+tq593h5vf4xf27.rest
 tq5ct5.com
 tq67cmutkh2lm4hci4crlzvozi8tli.cyou
 tq777.net
@@ -1010929,6 +1010958,7 @@ tyjmq1.antonsfruitranch.com
 tyjor.click
 tyjqjahumj.org
 tyjspv.bakalavr-magistr.ru
+tyjtsdbphwwfs.site
 tyjuhfhyrmawdiuhu.org
 tyjwjzdia.com
 tyjwy.top
@@ -1026634,6 +1026664,7 @@ usabilla.com
 usabites.shop
 usabiteshq.shop
 usablebear.pro
+usablecashoos.cyou
 usablenet.com
 usaboardingschools.com.cn
 usabondage.com
@@ -1049286,6 +1049317,7 @@ vjyuby.info
 vjyvrb.shop
 vjyyuejjvwsi.info
 vjzlvloavqarr.space
+vjzrqdxhuzxqu.website
 vjzsq.pilatesofcharleston.com
 vjztvhlx.org
 vjzzpx.click-licht.de
@@ -1084379,6 +1084411,7 @@ wsmhkisncffaemgac.com
 wsmhucgmgcnjcuutg.org
 wsmisports.com
 wsmohelp.com
+wsmqulitsdanj.space
 wsmroyquhplyouqqhply.com
 wsmroyquhtycdpqoiehx.com
 wsmtkq.info
@@ -1084607,6 +1084640,7 @@ wsxy8.top
 wsxyx.com
 wsy600w.top
 wsyhzxx.com
+wsynmddlwygpf.online
 wsypa.com
 wsyr76nqdl.data.adobedc.net
 wsytyz.tts.ru
@@ -1106144,6 +1106178,7 @@ xrjooxgyfwon.xyz
 xrjoygjctqecwtirn.org
 xrjvjz.com
 xrjvwqlwphgksbi.com
+xrjwjczugxstg.space
 xrjxol.top
 xrkadslmgg.xyz
 xrkbhl2cp.com

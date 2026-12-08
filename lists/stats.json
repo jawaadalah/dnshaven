@@ -1,26 +1,26 @@
 {
-  "built_utc": "2026-12-08 09:57 UTC",
+  "built_utc": "2026-12-08 10:16 UTC",
   "leakshield_version": 2,
   "cloakshield_domains": 70521,
   "pixelshield_domains": 59018,
   "leakshield_id_domains": 44405,
   "replayshield_domains": 53,
-  "provenance_entries": 454872,
+  "provenance_entries": 454907,
   "vault_status": "no-vault-file",
   "vault_domains": 0,
   "standard": {
-    "total_domains": 201686,
+    "total_domains": 201721,
     "per_source_domains": {
-      "adguard_dns": 201153,
+      "adguard_dns": 201188,
       "adguard_mobile_ads": 903,
       "adguard_tracking": 124550
     },
     "removed_allowlist_exception_safe": 88
   },
   "full": {
-    "total_domains": 454872,
+    "total_domains": 454907,
     "per_source_domains": {
-      "adguard_dns": 201153,
+      "adguard_dns": 201188,
       "adguard_mobile_ads": 903,
       "adguard_tracking": 124550,
       "hagezi_pro": 230768,

@@ -1,6 +1,6 @@
 # DNSHaven blocklist (FULL PROTECTION tier)
-# Built: 2026-12-08 08:46 UTC
-# Domains: 454872
+# Built: 2026-12-08 10:16 UTC
+# Domains: 454907
 # Sources: the standard tier plus HaGeZi Multi PRO, HaGeZi native device tracker lists, fake, popupads, urlshortener and TIF mini
 # License: MIT (list compilation); upstream lists keep their own licenses
 0.0.0.0 0--4.com
@@ -29346,6 +29346,7 @@
 0.0.0.0 agosbitline.shop
 0.0.0.0 agosducato.d3.sc.omtrdc.net
 0.0.0.0 agosducato.sc.omtrdc.net
+0.0.0.0 agospopal.click
 0.0.0.0 agoth.com.au
 0.0.0.0 agoutabinzuru.cfd
 0.0.0.0 agowtayufyalh.online
@@ -56450,6 +56451,7 @@
 0.0.0.0 avrixlabs.online
 0.0.0.0 avronisteltrade.com
 0.0.0.0 avrora-servis.ru
+0.0.0.0 avrpfjdxutjuw.online
 0.0.0.0 avrproplat.com
 0.0.0.0 avrqa.estellabartlett.com
 0.0.0.0 avrsht.wolfsburger-jobanzeiger.de
@@ -57944,6 +57946,7 @@
 0.0.0.0 b4afsapz0.com
 0.0.0.0 b4f.site
 0.0.0.0 b4q.ru
+0.0.0.0 b4t8i4xef9y4ohzjq7it3.cfd
 0.0.0.0 b4trade.com
 0.0.0.0 b4v8n1.filmnadvd.sk
 0.0.0.0 b4wfgbr26itlmf12i2nyf.cyou
@@ -78144,6 +78147,7 @@
 0.0.0.0 cantorspaver.com
 0.0.0.0 cantpass.com
 0.0.0.0 cantranex.net
+0.0.0.0 cantrapcuit.click
 0.0.0.0 cantripobliges.com
 0.0.0.0 cantrustbit-ca-aibot.com
 0.0.0.0 cantrustbit.live
@@ -79484,6 +79488,7 @@
 0.0.0.0 caringdonut.com
 0.0.0.0 caringfinch.com
 0.0.0.0 caringforcats.co
+0.0.0.0 caringhill.org
 0.0.0.0 caringmango.pro
 0.0.0.0 caringmink.com
 0.0.0.0 caringplushomecare.com
@@ -157298,6 +157303,7 @@
 0.0.0.0 gggardening.com
 0.0.0.0 gggatat456.com
 0.0.0.0 gggblvs.com
+0.0.0.0 gggcqwrzmfcnw.site
 0.0.0.0 gggg5.com
 0.0.0.0 ggglu.senitaathletics.com
 0.0.0.0 gggpppht.com
@@ -163000,6 +163006,7 @@
 0.0.0.0 grand-pr.ru
 0.0.0.0 grand-valutoire-fr.com
 0.0.0.0 grand-x.pro
+0.0.0.0 grandband.biz
 0.0.0.0 grandbeastsdollar.com
 0.0.0.0 grandbetcasino.fr
 0.0.0.0 grandbetting.fr
@@ -174964,6 +174971,7 @@
 0.0.0.0 hauixd.halistores.com
 0.0.0.0 haulcurvedpink.com
 0.0.0.0 hauledquaverguardian.com
+0.0.0.0 haulmsceltislija.cfd
 0.0.0.0 haulsquirt.com
 0.0.0.0 haumdnmzotykn.space
 0.0.0.0 haunchcheek.com
@@ -180984,6 +180992,7 @@
 0.0.0.0 hqsex.biz
 0.0.0.0 hqstcsetsckmf.website
 0.0.0.0 hqt0w.com
+0.0.0.0 hqtnnyqutnncq.space
 0.0.0.0 hqtrk.com
 0.0.0.0 hqtul.trimbodymd.com
 0.0.0.0 hqurnvlwjlqgk.space
@@ -193482,6 +193491,7 @@
 0.0.0.0 itkdlu.lowadi.com
 0.0.0.0 itkldppgctfkx.site
 0.0.0.0 itkormi.com
+0.0.0.0 itkrlgpzrepia.space
 0.0.0.0 itlinks.me
 0.0.0.0 itllo.bronzesnake.com
 0.0.0.0 itloh.tsc.ai
@@ -194210,6 +194220,7 @@
 0.0.0.0 iyogo.shop
 0.0.0.0 iyqnahkspthlb.site
 0.0.0.0 iyqtpifqeoavq.site
+0.0.0.0 iyqvljdkgsbiy.website
 0.0.0.0 iyresfhhvgqex.site
 0.0.0.0 iyrrtosjcravm.online
 0.0.0.0 iyrvomabqnqdo.online
@@ -202600,6 +202611,7 @@
 0.0.0.0 khedmatcollection.com
 0.0.0.0 kheejcqnll.com
 0.0.0.0 kheivutb.com
+0.0.0.0 khellinaufait.cfd
 0.0.0.0 khetglynn.com
 0.0.0.0 khetinspeak.cfd
 0.0.0.0 khetopa.info
@@ -206033,6 +206045,7 @@
 0.0.0.0 ksnhwtjoaoeim.space
 0.0.0.0 ksni.my
 0.0.0.0 ksnip.com
+0.0.0.0 ksobtrczrfrdy.space
 0.0.0.0 ksoffice.cn
 0.0.0.0 ksotdcm.cc
 0.0.0.0 kspcvora.online
@@ -227684,6 +227697,7 @@
 0.0.0.0 lunacyumpireunleave.cfd
 0.0.0.0 lunaessy.com
 0.0.0.0 lunaferies.com
+0.0.0.0 lunaform.site
 0.0.0.0 lunahodnotava.net
 0.0.0.0 lunakinderwelt.com
 0.0.0.0 lunalli.de
@@ -233333,6 +233347,7 @@
 0.0.0.0 marsbahis-telegram.com
 0.0.0.0 marshalcurve.com
 0.0.0.0 marshalfiresradioactive.com
+0.0.0.0 marshalincomeunwaved.cfd
 0.0.0.0 marshall-poland.com
 0.0.0.0 marshalldbb.salesmate.io
 0.0.0.0 marshallfrance.fr
@@ -233717,6 +233732,7 @@
 0.0.0.0 matchesfashion.com.ssl.sc.omtrdc.net
 0.0.0.0 matcheshonoraryunderwater.com
 0.0.0.0 matchesproductionsinteract.com
+0.0.0.0 matchetforaged.cyou
 0.0.0.0 matchfindings.com
 0.0.0.0 matching-platform.info
 0.0.0.0 matching364.com
@@ -276745,6 +276761,7 @@
 0.0.0.0 oyizgdrkljrbv.space
 0.0.0.0 oyjdfcmxrudoo.space
 0.0.0.0 oyjtdthtoynft.space
+0.0.0.0 oykbzjupah.com
 0.0.0.0 oykrja.intersena.com.br
 0.0.0.0 oylerhof.de
 0.0.0.0 oylg7.com
@@ -278609,6 +278626,7 @@
 0.0.0.0 param0untplus.s3.eu-north-1.amazonaws.com
 0.0.0.0 paramedictrafficasia.com
 0.0.0.0 paramedicwarlock.com
+0.0.0.0 paramemdjsyfg.site
 0.0.0.0 parameter.dk
 0.0.0.0 parameter.lionmobi.com
 0.0.0.0 parameterscoal.com
@@ -287928,6 +287946,7 @@
 0.0.0.0 plowh.com
 0.0.0.0 plowking.mecenat.com
 0.0.0.0 plowmenepoptic.com
+0.0.0.0 plowssish.cyou
 0.0.0.0 ploy.baofeng.net
 0.0.0.0 ploy.batmobi.net
 0.0.0.0 ploybite.com
@@ -290829,6 +290848,7 @@
 0.0.0.0 pqglor.forkwell.com
 0.0.0.0 pqgowujqezaow.website
 0.0.0.0 pqhiobsa.regency-living.com
+0.0.0.0 pqhswjwadkxnn.website
 0.0.0.0 pqhvq.tommys-express.com
 0.0.0.0 pqiicj.misterspex.se
 0.0.0.0 pqitcohyrrnzv.online
@@ -295483,6 +295503,7 @@
 0.0.0.0 puppilyendhand.rest
 0.0.0.0 puppyderisiverear.com
 0.0.0.0 puppytestament.com
+0.0.0.0 puprzvffdckjw.site
 0.0.0.0 pupspu.com
 0.0.0.0 puqxr.com
 0.0.0.0 pur-finrevoux-france.com
@@ -297756,6 +297777,7 @@
 0.0.0.0 qjkgb.nonstopdogwear.com
 0.0.0.0 qjklzm.telethon.fr
 0.0.0.0 qjkwvlsr.shop
+0.0.0.0 qjlgiblmtxaih.space
 0.0.0.0 qjlho.giairl.com
 0.0.0.0 qjlkjd.studio.co.uk
 0.0.0.0 qjlwjjggqcoj.com
@@ -300528,6 +300550,7 @@
 0.0.0.0 qzzfaxvnzi.com
 0.0.0.0 qzzkydvzyxgxv.site
 0.0.0.0 qzzle.formulandcanada.com
+0.0.0.0 qzztebzbeyonz.website
 0.0.0.0 qzzusj.bygghjemme.no
 0.0.0.0 qzzxqwytkjzk.com
 0.0.0.0 qzzynz76mqrz5w.cfd
@@ -312692,6 +312715,7 @@
 0.0.0.0 rwpuqm.underarmour.es
 0.0.0.0 rwpvjrjxyhpzr.space
 0.0.0.0 rwqegv.weryfi-392x.pl
+0.0.0.0 rwqoaodbhdwkcn.com
 0.0.0.0 rwqrqw.emka.si
 0.0.0.0 rwqtwhxumovoq.online
 0.0.0.0 rwrb55.com
@@ -329442,6 +329466,7 @@
 0.0.0.0 sgcostaeleal.com.br
 0.0.0.0 sgd.de.ssl.d3.sc.omtrdc.net
 0.0.0.0 sgdsjb.yves-rocher.dk
+0.0.0.0 sgdynheuqldlg.space
 0.0.0.0 sge.kingzeurope.com
 0.0.0.0 sgee-log.byteoversea.com
 0.0.0.0 sgee-mcs.byteoversea.com
@@ -351191,6 +351216,7 @@
 0.0.0.0 spleennest.com
 0.0.0.0 spleenuneasiness.com
 0.0.0.0 splendid-garage.com
+0.0.0.0 splendid-wash.pro
 0.0.0.0 splendidanise.com
 0.0.0.0 splendidaspen.com
 0.0.0.0 splendidates.com
@@ -351807,6 +351833,7 @@
 0.0.0.0 sprongwinstentuk.com
 0.0.0.0 sprontescopartners.com
 0.0.0.0 sproose.com
+0.0.0.0 sprotoutrow.cfd
 0.0.0.0 sprout.rootedhomemercantile.com
 0.0.0.0 sproutingbag.com
 0.0.0.0 sproutingdiscipleship.com
@@ -382937,6 +382964,7 @@
 0.0.0.0 sweetheartlink.com
 0.0.0.0 sweetides.xyz
 0.0.0.0 sweetimage.net
+0.0.0.0 sweetlark.biz
 0.0.0.0 sweetlion.me
 0.0.0.0 sweetlion.pro
 0.0.0.0 sweetmedia.org
@@ -401045,6 +401073,7 @@
 0.0.0.0 tq.xasedformed-c.online
 0.0.0.0 tq.xasedformed-e.online
 0.0.0.0 tq.zoomgrid-deck.pro
+0.0.0.0 tq593h5vf4xf27.rest
 0.0.0.0 tq67cmutkh2lm4hci4crlzvozi8tli.cyou
 0.0.0.0 tqabqqej.com
 0.0.0.0 tqaqn.ysebeauty.com
@@ -412945,6 +412974,7 @@
 0.0.0.0 tyjitvdujivma.space
 0.0.0.0 tyjor.click
 0.0.0.0 tyjspv.bakalavr-magistr.ru
+0.0.0.0 tyjtsdbphwwfs.site
 0.0.0.0 tykecl.niche-a-chien.com
 0.0.0.0 tykkffdzmrobu.space
 0.0.0.0 tykqtr.clubemarisol.com.br
@@ -419015,6 +419045,7 @@
 0.0.0.0 usabilitytools.com
 0.0.0.0 usabilla.com
 0.0.0.0 usablebear.pro
+0.0.0.0 usablecashoos.cyou
 0.0.0.0 usablenet.com
 0.0.0.0 usabotposhmark.com
 0.0.0.0 usachoice.net
@@ -427312,6 +427343,7 @@
 0.0.0.0 vjyati.frozenes.com
 0.0.0.0 vjyr5ujcry56iyjgsr3qasrhre1yu79oyjdhndsaq1w5uiyku.teemill.com
 0.0.0.0 vjzlvloavqarr.space
+0.0.0.0 vjzrqdxhuzxqu.website
 0.0.0.0 vjzsq.pilatesofcharleston.com
 0.0.0.0 vjzzpx.click-licht.de
 0.0.0.0 vk-ads.ru
@@ -439054,6 +439086,7 @@
 0.0.0.0 wslvd3-x8ki-letl-twmt.n7.xano.io
 0.0.0.0 wsmcdn.audioeye.com
 0.0.0.0 wsmetrics.batch.com
+0.0.0.0 wsmqulitsdanj.space
 0.0.0.0 wsnjjj.arredinitaly.com
 0.0.0.0 wsnrfb.modlily.com
 0.0.0.0 wsnxw6ihs.com
@@ -439123,6 +439156,7 @@
 0.0.0.0 wsxhost.net
 0.0.0.0 wsxufppuayiui.online
 0.0.0.0 wsxyx.com
+0.0.0.0 wsynmddlwygpf.online
 0.0.0.0 wsyr76nqdl.data.adobedc.net
 0.0.0.0 wsytyz.tts.ru
 0.0.0.0 wsyvfkontkxwr.space
@@ -444934,6 +444968,7 @@
 0.0.0.0 xrhrrk.steepandcheap.com
 0.0.0.0 xriilfnjxunjw.site
 0.0.0.0 xrivkyaczbat.com
+0.0.0.0 xrjwjczugxstg.space
 0.0.0.0 xrkadslmgg.xyz
 0.0.0.0 xrkbhl2cp.com
 0.0.0.0 xrl.cz

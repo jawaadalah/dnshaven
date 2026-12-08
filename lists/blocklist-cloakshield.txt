@@ -1,5 +1,5 @@
 # DNSHaven CloakShield
-# Built: 2026-12-08 09:57 UTC
+# Built: 2026-12-08 10:16 UTC
 # Domains: 70521
 # First-party-looking hostnames proven to cloak third-party trackers
 # behind CNAME records. Source: AdGuardTeam/cname-trackers dataset,

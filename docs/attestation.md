@@ -1,6 +1,6 @@
 # DNSHaven no-log attestation
 
-Generated: 2026-12-08 08:46 UTC by `scripts/attest.py`.
+Generated: 2026-12-08 10:17 UTC by `scripts/attest.py`.
 
 Config file: `examples/adguard-home-privacy.yaml`
 SHA-256: `9e68a37b1d77709b696666146bf46621e348ee90edad234eacd554cd17a74c48`

@@ -1,7 +1,7 @@
 # DNSHaven profile: kerja
 # Work / focus: standard tier plus popup-ads — no threat feeds, fewest surprises for work tools.
-# Built: 2026-12-08 08:46 UTC
-# Domains: 223787
+# Built: 2026-12-08 10:17 UTC
+# Domains: 223822
 0--4.com
 0--d.com
 0-0-0-0-0-0-0-0-0-0-0-0-0-18-0-0-0-0-0-0-0-0-0-0-0-0-0.info
@@ -14584,6 +14584,7 @@ agoproceedloner.com
 agoqaa.stockmann.com
 agorahtag.tech
 agort.xyz
+agospopal.click
 agoutabinzuru.cfd
 agowtayufyalh.online
 agpchrgue.mrhw.de
@@ -23842,6 +23843,7 @@ avqovczcoanp.com
 avqpoezrv.com
 avqymy.you.gr
 avredpzsensto.online
+avrpfjdxutjuw.online
 avrqa.estellabartlett.com
 avrsht.wolfsburger-jobanzeiger.de
 avrsvlkv.com
@@ -24620,6 +24622,7 @@ b47e82rmue.com
 b48ixwuqcj58c3qtkc.cyou
 b49ef71449.com
 b4afsapz0.com
+b4t8i4xef9y4ohzjq7it3.cfd
 b4v8n1.filmnadvd.sk
 b4wfgbr26itlmf12i2nyf.cyou
 b531rpu6iky3lmk2q.cfd
@@ -31888,6 +31891,7 @@ cantletlanific.com
 cantorparcels.com
 cantorspaver.com
 cantpass.com
+cantrapcuit.click
 cantripobliges.com
 cantseeme.dapper.agency
 canttouchme.adsimpact.nl
@@ -32729,6 +32733,7 @@ caringcast.com
 caringcoyote.com
 caringdonut.com
 caringfinch.com
+caringhill.org
 caringmango.pro
 caringmink.com
 caringreissuetrodden.com
@@ -70110,6 +70115,7 @@ ggfchu.t3micro.com
 ggfpasvmhfxyb.website
 ggga.greatgarden.co.uk
 gggblvs.com
+gggcqwrzmfcnw.site
 ggglu.senitaathletics.com
 gggpppht.com
 gggtrenks.com
@@ -72685,6 +72691,7 @@ gran-danker.jp
 granatenauset.com
 granbbkzs3.com
 grand-concern.com
+grandband.biz
 grandbook.pro
 grandchildenumerate.com
 grandchildsaint.com
@@ -80581,6 +80588,7 @@ hauhws.asgoodasnew.de
 hauixd.halistores.com
 haulcurvedpink.com
 hauledquaverguardian.com
+haulmsceltislija.cfd
 haulsquirt.com
 haumdnmzotykn.space
 haunchcheek.com
@@ -83119,6 +83127,7 @@ hqrsuxsjqycv.info
 hqsawmshhxcoe.site
 hqscene.com
 hqstcsetsckmf.website
+hqtnnyqutnncq.space
 hqtrk.com
 hqtul.trimbodymd.com
 hqurnvlwjlqgk.space
@@ -89317,6 +89326,7 @@ itkdlu.howrse.si
 itkdlu.howrse.sk
 itkdlu.lowadi.com
 itkldppgctfkx.site
+itkrlgpzrepia.space
 itllo.bronzesnake.com
 itloh.tsc.ai
 itlrj.bluemercury.com
@@ -89741,6 +89751,7 @@ iyognlobwcphf.site
 iyogo.shop
 iyqnahkspthlb.site
 iyqtpifqeoavq.site
+iyqvljdkgsbiy.website
 iyresfhhvgqex.site
 iyrrtosjcravm.online
 iyrvomabqnqdo.online
@@ -93603,6 +93614,7 @@ khedasfanback.com
 khedassphene.com
 kheejcqnll.com
 kheivutb.com
+khellinaufait.cfd
 khetinspeak.cfd
 kheymvlsbxckz.online
 khfiwx.sephora.com.br
@@ -94989,6 +95001,7 @@ ksmhmxnsvrrhv.site
 ksmllfcdblqqw.site
 ksmzps.itsskin.com
 ksnhwtjoaoeim.space
+ksobtrczrfrdy.space
 ksprjvv.com
 kspuqt.encosmall.kr
 kspyqwogczssl.website
@@ -107521,6 +107534,7 @@ luna-ria.jp
 luna.ipeqakids.com
 luna.vivapool.pl
 lunacyumpireunleave.cfd
+lunaform.site
 lunar.infinitybet.win
 lunarcave.com
 lunatictoxicambiguity.com
@@ -110794,6 +110808,7 @@ mars.reachkit.ai
 marsads.com
 marshalcurve.com
 marshalfiresradioactive.com
+marshalincomeunwaved.cfd
 marshgarments.com
 marshmultiply.com
 marsnextdoor.com
@@ -110920,6 +110935,7 @@ matchelitemuslim.com
 matcher.one
 matcheshonoraryunderwater.com
 matchesproductionsinteract.com
+matchetforaged.cyou
 matchfindings.com
 matching364.com
 matchingclub.jp
@@ -128995,6 +129011,7 @@ oyiojxumanrvr.online
 oyizgdrkljrbv.space
 oyjdfcmxrudoo.space
 oyjtdthtoynft.space
+oykbzjupah.com
 oykrja.intersena.com.br
 oylg7.com
 oylgen.steezy.co
@@ -129892,6 +129909,7 @@ paralyzeddisreputablespin.com
 paralyzedhelmetnell.com
 paramedictrafficasia.com
 paramedicwarlock.com
+paramemdjsyfg.site
 parameter.dk
 parameterscoal.com
 parametersfrequency.com
@@ -133513,6 +133531,7 @@ ploughplbroch.com
 plouncewecche.com
 plovcq.loacker.com
 plowmenepoptic.com
+plowssish.cyou
 ploy.batmobi.net
 ploybite.com
 ployimmediately.com
@@ -134611,6 +134630,7 @@ pqghqs.eastcl.com
 pqglor.forkwell.com
 pqgowujqezaow.website
 pqhiobsa.regency-living.com
+pqhswjwadkxnn.website
 pqhvq.tommys-express.com
 pqiicj.misterspex.se
 pqitcohyrrnzv.online
@@ -136629,6 +136649,7 @@ puppiesart.com
 puppilyendhand.rest
 puppyderisiverear.com
 puppytestament.com
+puprzvffdckjw.site
 pupspu.com
 puranaputlog.com
 purchasermeltdown.com
@@ -137911,6 +137932,7 @@ qjjuv.yourflirtmethod.com
 qjjxjz.dcshoes.jp
 qjkgb.nonstopdogwear.com
 qjklzm.telethon.fr
+qjlgiblmtxaih.space
 qjlho.giairl.com
 qjlkjd.studio.co.uk
 qjlwjjggqcoj.com
@@ -139321,6 +139343,7 @@ qzyyvctvjqiqz.com
 qzzfaxvnzi.com
 qzzkydvzyxgxv.site
 qzzle.formulandcanada.com
+qzztebzbeyonz.website
 qzzusj.bygghjemme.no
 qzzxqwytkjzk.com
 qzzynz76mqrz5w.cfd
@@ -144942,6 +144965,7 @@ rwolbykeddxca.website
 rwozapfyenmgc.website
 rwpuqm.underarmour.es
 rwpvjrjxyhpzr.space
+rwqoaodbhdwkcn.com
 rwqrqw.emka.si
 rwqtwhxumovoq.online
 rwrb55.com
@@ -154041,6 +154065,7 @@ sgcenhidhkl.com
 sgcjwdshiacfv.space
 sgcm.benluong.com
 sgdsjb.yves-rocher.dk
+sgdynheuqldlg.space
 sge.kingzeurope.com
 sgeiruehou.cfd
 sgejc.mooselabs.us
@@ -166312,6 +166337,7 @@ splatky.aquatrend.sk
 splay.maerkbare.dk
 spleennest.com
 splendid-garage.com
+splendid-wash.pro
 splendidanise.com
 splendidaspen.com
 splendidates.com
@@ -166573,6 +166599,7 @@ sprkl.io
 sprocket-ping.s3.amazonaws.com
 sproede.net
 sproose.com
+sprotoutrow.cfd
 sprout.rootedhomemercantile.com
 sproutingbag.com
 spruce-goose-bd.net.mydays.de
@@ -187770,6 +187797,7 @@ sweet-bonanza-francais.com
 sweetbeat.net
 sweetgirlsroom.biz
 sweetimage.net
+sweetlark.biz
 sweetlion.me
 sweetlion.pro
 sweetmedia.org
@@ -195571,6 +195599,7 @@ tq.xasedformed-a.online
 tq.xasedformed-c.online
 tq.xasedformed-e.online
 tq.zoomgrid-deck.pro
+tq593h5vf4xf27.rest
 tq67cmutkh2lm4hci4crlzvozi8tli.cyou
 tqabqqej.com
 tqaqn.ysebeauty.com
@@ -203208,6 +203237,7 @@ tyingtastevolleyball.com
 tyj.cxxciyprg1nbhmw.cyou
 tyjitvdujivma.space
 tyjspv.bakalavr-magistr.ru
+tyjtsdbphwwfs.site
 tykecl.niche-a-chien.com
 tykkffdzmrobu.space
 tykqtr.clubemarisol.com.br
@@ -205784,6 +205814,7 @@ usabilitybook.com
 usabilitytools.com
 usabilla.com
 usablebear.pro
+usablecashoos.cyou
 usaday.biz
 usadeepseek.com
 usafirst.checkmybodyhealth.com
@@ -209512,6 +209543,7 @@ vjwnqxbxvvcng.space
 vjxqxsatxeaiv.site
 vjyati.frozenes.com
 vjzlvloavqarr.space
+vjzrqdxhuzxqu.website
 vjzsq.pilatesofcharleston.com
 vjzzpx.click-licht.de
 vk-ads.ru
@@ -215143,6 +215175,7 @@ wslog-global-dual.coolccloud.com
 wslubggeuxqtj.online
 wsmcdn.audioeye.com
 wsmetrics.batch.com
+wsmqulitsdanj.space
 wsnjjj.arredinitaly.com
 wsnrfb.modlily.com
 wsnxw6ihs.com
@@ -215179,6 +215212,7 @@ wswmt.reverepilates.com.au
 wswsnews.net
 wsxcdeqaz.com
 wsxufppuayiui.online
+wsynmddlwygpf.online
 wsytyz.tts.ru
 wsyvfkontkxwr.space
 wsywyvmbsywfd.online
@@ -218670,6 +218704,7 @@ xrgkir.distance.ro
 xrhgg.net
 xrhrrk.steepandcheap.com
 xriilfnjxunjw.site
+xrjwjczugxstg.space
 xrkadslmgg.xyz
 xrkbhl2cp.com
 xrlyzeasryvbz.website

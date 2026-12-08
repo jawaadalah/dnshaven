@@ -1,6 +1,6 @@
 ! DNSHaven blocklist (FULL PROTECTION tier)
-! Built: 2026-12-08 08:46 UTC
-! Domains: 454872
+! Built: 2026-12-08 10:16 UTC
+! Domains: 454907
 ! Sources: the standard tier plus HaGeZi Multi PRO, HaGeZi native device tracker lists, fake, popupads, urlshortener and TIF mini
 ! License: MIT (list compilation); upstream lists keep their own licenses
 ||0--4.com^
@@ -29346,6 +29346,7 @@
 ||agosbitline.shop^
 ||agosducato.d3.sc.omtrdc.net^
 ||agosducato.sc.omtrdc.net^
+||agospopal.click^
 ||agoth.com.au^
 ||agoutabinzuru.cfd^
 ||agowtayufyalh.online^
@@ -56450,6 +56451,7 @@
 ||avrixlabs.online^
 ||avronisteltrade.com^
 ||avrora-servis.ru^
+||avrpfjdxutjuw.online^
 ||avrproplat.com^
 ||avrqa.estellabartlett.com^
 ||avrsht.wolfsburger-jobanzeiger.de^
@@ -57944,6 +57946,7 @@
 ||b4afsapz0.com^
 ||b4f.site^
 ||b4q.ru^
+||b4t8i4xef9y4ohzjq7it3.cfd^
 ||b4trade.com^
 ||b4v8n1.filmnadvd.sk^
 ||b4wfgbr26itlmf12i2nyf.cyou^
@@ -78144,6 +78147,7 @@
 ||cantorspaver.com^
 ||cantpass.com^
 ||cantranex.net^
+||cantrapcuit.click^
 ||cantripobliges.com^
 ||cantrustbit-ca-aibot.com^
 ||cantrustbit.live^
@@ -79484,6 +79488,7 @@
 ||caringdonut.com^
 ||caringfinch.com^
 ||caringforcats.co^
+||caringhill.org^
 ||caringmango.pro^
 ||caringmink.com^
 ||caringplushomecare.com^
@@ -157298,6 +157303,7 @@
 ||gggardening.com^
 ||gggatat456.com^
 ||gggblvs.com^
+||gggcqwrzmfcnw.site^
 ||gggg5.com^
 ||ggglu.senitaathletics.com^
 ||gggpppht.com^
@@ -163000,6 +163006,7 @@
 ||grand-pr.ru^
 ||grand-valutoire-fr.com^
 ||grand-x.pro^
+||grandband.biz^
 ||grandbeastsdollar.com^
 ||grandbetcasino.fr^
 ||grandbetting.fr^
@@ -174964,6 +174971,7 @@
 ||hauixd.halistores.com^
 ||haulcurvedpink.com^
 ||hauledquaverguardian.com^
+||haulmsceltislija.cfd^
 ||haulsquirt.com^
 ||haumdnmzotykn.space^
 ||haunchcheek.com^
@@ -180984,6 +180992,7 @@
 ||hqsex.biz^
 ||hqstcsetsckmf.website^
 ||hqt0w.com^
+||hqtnnyqutnncq.space^
 ||hqtrk.com^
 ||hqtul.trimbodymd.com^
 ||hqurnvlwjlqgk.space^
@@ -193482,6 +193491,7 @@
 ||itkdlu.lowadi.com^
 ||itkldppgctfkx.site^
 ||itkormi.com^
+||itkrlgpzrepia.space^
 ||itlinks.me^
 ||itllo.bronzesnake.com^
 ||itloh.tsc.ai^
@@ -194210,6 +194220,7 @@
 ||iyogo.shop^
 ||iyqnahkspthlb.site^
 ||iyqtpifqeoavq.site^
+||iyqvljdkgsbiy.website^
 ||iyresfhhvgqex.site^
 ||iyrrtosjcravm.online^
 ||iyrvomabqnqdo.online^
@@ -202600,6 +202611,7 @@
 ||khedmatcollection.com^
 ||kheejcqnll.com^
 ||kheivutb.com^
+||khellinaufait.cfd^
 ||khetglynn.com^
 ||khetinspeak.cfd^
 ||khetopa.info^
@@ -206033,6 +206045,7 @@
 ||ksnhwtjoaoeim.space^
 ||ksni.my^
 ||ksnip.com^
+||ksobtrczrfrdy.space^
 ||ksoffice.cn^
 ||ksotdcm.cc^
 ||kspcvora.online^
@@ -227684,6 +227697,7 @@
 ||lunacyumpireunleave.cfd^
 ||lunaessy.com^
 ||lunaferies.com^
+||lunaform.site^
 ||lunahodnotava.net^
 ||lunakinderwelt.com^
 ||lunalli.de^
@@ -233333,6 +233347,7 @@
 ||marsbahis-telegram.com^
 ||marshalcurve.com^
 ||marshalfiresradioactive.com^
+||marshalincomeunwaved.cfd^
 ||marshall-poland.com^
 ||marshalldbb.salesmate.io^
 ||marshallfrance.fr^
@@ -233717,6 +233732,7 @@
 ||matchesfashion.com.ssl.sc.omtrdc.net^
 ||matcheshonoraryunderwater.com^
 ||matchesproductionsinteract.com^
+||matchetforaged.cyou^
 ||matchfindings.com^
 ||matching-platform.info^
 ||matching364.com^
@@ -276745,6 +276761,7 @@
 ||oyizgdrkljrbv.space^
 ||oyjdfcmxrudoo.space^
 ||oyjtdthtoynft.space^
+||oykbzjupah.com^
 ||oykrja.intersena.com.br^
 ||oylerhof.de^
 ||oylg7.com^
@@ -278609,6 +278626,7 @@
 ||param0untplus.s3.eu-north-1.amazonaws.com^
 ||paramedictrafficasia.com^
 ||paramedicwarlock.com^
+||paramemdjsyfg.site^
 ||parameter.dk^
 ||parameter.lionmobi.com^
 ||parameterscoal.com^
@@ -287928,6 +287946,7 @@
 ||plowh.com^
 ||plowking.mecenat.com^
 ||plowmenepoptic.com^
+||plowssish.cyou^
 ||ploy.baofeng.net^
 ||ploy.batmobi.net^
 ||ploybite.com^
@@ -290829,6 +290848,7 @@
 ||pqglor.forkwell.com^
 ||pqgowujqezaow.website^
 ||pqhiobsa.regency-living.com^
+||pqhswjwadkxnn.website^
 ||pqhvq.tommys-express.com^
 ||pqiicj.misterspex.se^
 ||pqitcohyrrnzv.online^
@@ -295483,6 +295503,7 @@
 ||puppilyendhand.rest^
 ||puppyderisiverear.com^
 ||puppytestament.com^
+||puprzvffdckjw.site^
 ||pupspu.com^
 ||puqxr.com^
 ||pur-finrevoux-france.com^
@@ -297756,6 +297777,7 @@
 ||qjkgb.nonstopdogwear.com^
 ||qjklzm.telethon.fr^
 ||qjkwvlsr.shop^
+||qjlgiblmtxaih.space^
 ||qjlho.giairl.com^
 ||qjlkjd.studio.co.uk^
 ||qjlwjjggqcoj.com^
@@ -300528,6 +300550,7 @@
 ||qzzfaxvnzi.com^
 ||qzzkydvzyxgxv.site^
 ||qzzle.formulandcanada.com^
+||qzztebzbeyonz.website^
 ||qzzusj.bygghjemme.no^
 ||qzzxqwytkjzk.com^
 ||qzzynz76mqrz5w.cfd^
@@ -312692,6 +312715,7 @@
 ||rwpuqm.underarmour.es^
 ||rwpvjrjxyhpzr.space^
 ||rwqegv.weryfi-392x.pl^
+||rwqoaodbhdwkcn.com^
 ||rwqrqw.emka.si^
 ||rwqtwhxumovoq.online^
 ||rwrb55.com^
@@ -329442,6 +329466,7 @@
 ||sgcostaeleal.com.br^
 ||sgd.de.ssl.d3.sc.omtrdc.net^
 ||sgdsjb.yves-rocher.dk^
+||sgdynheuqldlg.space^
 ||sge.kingzeurope.com^
 ||sgee-log.byteoversea.com^
 ||sgee-mcs.byteoversea.com^
@@ -351191,6 +351216,7 @@
 ||spleennest.com^
 ||spleenuneasiness.com^
 ||splendid-garage.com^
+||splendid-wash.pro^
 ||splendidanise.com^
 ||splendidaspen.com^
 ||splendidates.com^
@@ -351807,6 +351833,7 @@
 ||sprongwinstentuk.com^
 ||sprontescopartners.com^
 ||sproose.com^
+||sprotoutrow.cfd^
 ||sprout.rootedhomemercantile.com^
 ||sproutingbag.com^
 ||sproutingdiscipleship.com^
@@ -382937,6 +382964,7 @@
 ||sweetheartlink.com^
 ||sweetides.xyz^
 ||sweetimage.net^
+||sweetlark.biz^
 ||sweetlion.me^
 ||sweetlion.pro^
 ||sweetmedia.org^
@@ -401045,6 +401073,7 @@
 ||tq.xasedformed-c.online^
 ||tq.xasedformed-e.online^
 ||tq.zoomgrid-deck.pro^
+||tq593h5vf4xf27.rest^
 ||tq67cmutkh2lm4hci4crlzvozi8tli.cyou^
 ||tqabqqej.com^
 ||tqaqn.ysebeauty.com^
@@ -412945,6 +412974,7 @@
 ||tyjitvdujivma.space^
 ||tyjor.click^
 ||tyjspv.bakalavr-magistr.ru^
+||tyjtsdbphwwfs.site^
 ||tykecl.niche-a-chien.com^
 ||tykkffdzmrobu.space^
 ||tykqtr.clubemarisol.com.br^
@@ -419015,6 +419045,7 @@
 ||usabilitytools.com^
 ||usabilla.com^
 ||usablebear.pro^
+||usablecashoos.cyou^
 ||usablenet.com^
 ||usabotposhmark.com^
 ||usachoice.net^
@@ -427312,6 +427343,7 @@
 ||vjyati.frozenes.com^
 ||vjyr5ujcry56iyjgsr3qasrhre1yu79oyjdhndsaq1w5uiyku.teemill.com^
 ||vjzlvloavqarr.space^
+||vjzrqdxhuzxqu.website^
 ||vjzsq.pilatesofcharleston.com^
 ||vjzzpx.click-licht.de^
 ||vk-ads.ru^
@@ -439054,6 +439086,7 @@
 ||wslvd3-x8ki-letl-twmt.n7.xano.io^
 ||wsmcdn.audioeye.com^
 ||wsmetrics.batch.com^
+||wsmqulitsdanj.space^
 ||wsnjjj.arredinitaly.com^
 ||wsnrfb.modlily.com^
 ||wsnxw6ihs.com^
@@ -439123,6 +439156,7 @@
 ||wsxhost.net^
 ||wsxufppuayiui.online^
 ||wsxyx.com^
+||wsynmddlwygpf.online^
 ||wsyr76nqdl.data.adobedc.net^
 ||wsytyz.tts.ru^
 ||wsyvfkontkxwr.space^
@@ -444934,6 +444968,7 @@
 ||xrhrrk.steepandcheap.com^
 ||xriilfnjxunjw.site^
 ||xrivkyaczbat.com^
+||xrjwjczugxstg.space^
 ||xrkadslmgg.xyz^
 ||xrkbhl2cp.com^
 ||xrl.cz^

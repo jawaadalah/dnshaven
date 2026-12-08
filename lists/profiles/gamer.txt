@@ -1,6 +1,6 @@
 # DNSHaven profile: gamer
 # Low latency: HaGeZi Light only — a small, fast list for gaming sessions.
-# Built: 2026-12-08 08:46 UTC
+# Built: 2026-12-08 10:17 UTC
 # Domains: 88336
 0--d.com
 0-02.net
