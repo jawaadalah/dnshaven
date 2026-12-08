@@ -25,6 +25,8 @@ not-a-rule.example.com
 @@||sitenly.example.com^$domain=other.example
 @@||global.example.com^
 ||global.example.com^
+||*.xyz^
+||tld^
 """
 found = extract_domains(sample)
 assert "ads.example.com" in found, found
@@ -46,4 +48,6 @@ assert is_allowed("cdn.good.com", {"good.com"})
 assert is_allowed("good.com", {"good.com"})
 assert not is_allowed("notgood.com", {"good.com"})
 assert not is_allowed("good.com.evil.net", {"good.com"})
-print("SELFTEST PASS 16/16")
+assert not any(d.endswith(".xyz") for d in found), "wildcard TLD rule must be skipped"
+assert "tld" not in found
+print("SELFTEST PASS 18/18")

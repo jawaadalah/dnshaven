@@ -20,6 +20,31 @@ SOURCES = {
     "adguard_tracking": "https://filters.adtidy.org/extension/chromium/filters/3.txt",
 }
 
+HAGEZI = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/"
+# Extra sources for the FULL PROTECTION tier: HaGeZi Multi PRO plus the
+# per-device native tracker lists (phones, TVs, OS telemetry), fake-shop,
+# popup-ads and URL-shortener protection, and the Threat Intelligence
+# mini feed (malware / phishing / scam domains).
+FULL_SOURCES = {
+    "hagezi_pro": HAGEZI + "pro.txt",
+    "hagezi_native_amazon": HAGEZI + "native.amazon.txt",
+    "hagezi_native_apple": HAGEZI + "native.apple.txt",
+    "hagezi_native_huawei": HAGEZI + "native.huawei.txt",
+    "hagezi_native_lgwebos": HAGEZI + "native.lgwebos.txt",
+    "hagezi_native_oppo_realme": HAGEZI + "native.oppo-realme.txt",
+    "hagezi_native_roku": HAGEZI + "native.roku.txt",
+    "hagezi_native_samsung": HAGEZI + "native.samsung.txt",
+    "hagezi_native_tiktok": HAGEZI + "native.tiktok.txt",
+    "hagezi_native_tiktok_extended": HAGEZI + "native.tiktok.extended.txt",
+    "hagezi_native_vivo": HAGEZI + "native.vivo.txt",
+    "hagezi_native_winoffice": HAGEZI + "native.winoffice.txt",
+    "hagezi_native_xiaomi": HAGEZI + "native.xiaomi.txt",
+    "hagezi_fake": HAGEZI + "fake.txt",
+    "hagezi_popupads": HAGEZI + "popupads.txt",
+    "hagezi_urlshortener": HAGEZI + "urlshortener.txt",
+    "hagezi_tif_mini": HAGEZI + "tif.mini.txt",
+}
+
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 
 SAFE_OPTIONS = {"important"}
@@ -96,13 +121,12 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
-def main():
-    allowlist = read_list_file(ROOT / "allowlist.txt")
-    custom = read_list_file(ROOT / "custom.txt")
+def build_tier(source_map, allowlist, safe, custom):
+    """Fetch + parse one tier. Returns (domains, per_source, removed)."""
     domains = set(custom)
     exceptions = set()
     per_source = {}
-    for name, url in SOURCES.items():
+    for name, url in source_map.items():
         try:
             text = fetch(url)
             found = extract_domains(text)
@@ -115,30 +139,60 @@ def main():
         exceptions |= extract_exceptions(text)
     before = len(domains)
     domains = {d for d in domains
-               if not is_allowed(d, allowlist) and not is_allowed(d, exceptions)}
-    removed = before - len(domains)
-    ordered = sorted(domains)
+               if not is_allowed(d, allowlist)
+               and not is_allowed(d, exceptions)
+               and not is_allowed(d, safe)}
+    return domains, per_source, before - len(domains)
 
+def write_tier(ordered, header, suffix=""):
+    (ROOT / "lists" / f"blocklist{suffix}.txt").write_text(
+        header + "\n".join(ordered) + "\n", encoding="utf-8")
+    (ROOT / "lists" / f"blocklist{suffix}.adguard.txt").write_text(
+        header.replace("#", "!") + "\n".join(f"||{d}^" for d in ordered) + "\n",
+        encoding="utf-8")
+    (ROOT / "lists" / f"hosts{suffix}.txt").write_text(
+        header + "\n".join(f"0.0.0.0 {d}" for d in ordered) + "\n",
+        encoding="utf-8")
+
+def main():
+    allowlist = read_list_file(ROOT / "allowlist.txt")
+    safe = read_list_file(ROOT / "data" / "safe_domains.txt")
+    custom = read_list_file(ROOT / "custom.txt")
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    header_plain = (
-        f"# DNSHaven blocklist\n# Built: {now}\n# Domains: {len(ordered)}\n"
+
+    std, std_src, std_removed = build_tier(SOURCES, allowlist, safe, custom)
+    std_ordered = sorted(std)
+    write_tier(std_ordered, (
+        f"# DNSHaven blocklist (standard tier)\n# Built: {now}\n"
+        f"# Domains: {len(std_ordered)}\n"
         f"# Sources: AdGuard DNS filter, AdGuard Mobile Ads filter, "
-        f"AdGuard Tracking Protection filter\n# License: MIT (list compilation); "
-        f"upstream lists keep their own licenses\n"
-    )
-    (ROOT / "lists" / "blocklist.txt").write_text(
-        header_plain + "\n".join(ordered) + "\n", encoding="utf-8")
-    (ROOT / "lists" / "blocklist.adguard.txt").write_text(
-        header_plain.replace("#", "!") + "\n".join(f"||{d}^" for d in ordered) + "\n",
-        encoding="utf-8")
-    (ROOT / "lists" / "hosts.txt").write_text(
-        header_plain + "\n".join(f"0.0.0.0 {d}" for d in ordered) + "\n",
-        encoding="utf-8")
-    stats = {"built_utc": now, "total_domains": len(ordered),
-             "per_source_domains": per_source, "allowlist_and_exceptions_removed": removed,
-             "custom_domains": len(custom)}
+        f"AdGuard Tracking Protection filter\n"
+        f"# License: MIT (list compilation); upstream lists keep their own licenses\n"))
+
+    full_map = dict(SOURCES)
+    full_map.update(FULL_SOURCES)
+    full, full_src, full_removed = build_tier(full_map, allowlist, safe, custom)
+    full_ordered = sorted(full)
+    write_tier(full_ordered, (
+        f"# DNSHaven blocklist (FULL PROTECTION tier)\n# Built: {now}\n"
+        f"# Domains: {len(full_ordered)}\n"
+        f"# Sources: the standard tier plus HaGeZi Multi PRO, HaGeZi native "
+        f"device tracker lists, fake, popupads, urlshortener and TIF mini\n"
+        f"# License: MIT (list compilation); upstream lists keep their own licenses\n"),
+        suffix="-full")
+
+    stats = {"built_utc": now,
+             "standard": {"total_domains": len(std_ordered),
+                          "per_source_domains": std_src,
+                          "removed_allowlist_exception_safe": std_removed},
+             "full": {"total_domains": len(full_ordered),
+                      "per_source_domains": full_src,
+                      "removed_allowlist_exception_safe": full_removed},
+             "custom_domains": len(custom),
+             "safe_domains_enforced": len(safe)}
     (ROOT / "lists" / "stats.json").write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
-    print(f"ALL DONE total={len(ordered)} per_source={per_source} removed_allowlist_or_exception={removed}")
+    print(f"ALL DONE standard={len(std_ordered)} full={len(full_ordered)} "
+          f"removed_std={std_removed} removed_full={full_removed}")
     return 0
 
 if __name__ == "__main__":
