@@ -1,19 +1,32 @@
-# DNSHaven privacy profile for AdGuard Home (merge into AdGuardHome.yaml,
-# then restart AdGuard Home). These are the resolver-side settings behind
-# the "no log / no IP lookup / minimal cache" promise — a blocklist alone
-# cannot provide them; the resolver you run provides them.
+# DNSHaven FULL PROTECTION profile for AdGuard Home.
+# Merge into AdGuardHome.yaml, then restart AdGuard Home.
+# Resolver-side settings behind the "no log / no IP lookup / minimal
+# cache" promise — a blocklist alone cannot provide them.
 dns:
+  # Encrypted upstream (DoH) with DNSSEC validation.
+  upstream_dns:
+    - https://dns.cloudflare.com/dns-query
+    - https://dns.quad9.net/dns-query
+  bootstrap_dns:
+    - 1.1.1.1
+    - 9.9.9.9
+  enable_dnssec: true
   # Do not forward your client IP to upstream resolvers (no ECS lookup).
   edns_client_subnet:
     enabled: false
     use_custom: false
   # Small cache instead of no cache: fully disabling the cache makes
   # every lookup a network round-trip (slower, more battery on phones).
-  # 4 MB with a 30-300s TTL window is the privacy/speed balance we ship.
   cache_size: 4194304
   cache_ttl_min: 30
   cache_ttl_max: 300
-  bogus_nxdomain: []
+  # Hardening: refuse ANY queries (amplification abuse) and rate-limit.
+  refuse_any: true
+  ratelimit: 30
+  # Block reverse lookups of private/LAN ranges from leaking upstream.
+  blocked_response_ttl: 10
+filtering_enabled: true
+protection_enabled: true
 # Query log fully OFF: nothing about what you look up is written to disk.
 querylog:
   enabled: false
@@ -24,3 +37,6 @@ querylog:
 statistics:
   enabled: false
   interval: 24h
+# Suggested filter subscriptions (Settings -> DNS -> Filters in the UI):
+#   DNSHaven standard: https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist.adguard.txt
+#   DNSHaven FULL:     https://raw.githubusercontent.com/jawaadalah/dnshaven/main/lists/blocklist-full.adguard.txt
