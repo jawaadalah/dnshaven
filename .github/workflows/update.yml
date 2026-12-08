@@ -9,20 +9,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: Selftest
         run: python3 scripts/selftest.py
       - name: Rebuild lists
         run: python3 scripts/build.py
+      - name: Privacy audit
+        run: python3 scripts/privacy_audit.py
       - name: Commit if changed
         run: |
-          if [ -n "$(git status --porcelain lists/)" ]; then
+          if [ -n "$(git status --porcelain lists/ docs/protection-report.md)" ]; then
             git config user.name "dnshaven-bot"
             git config user.email "actions@github.com"
-            git add lists/
+            git add lists/ docs/protection-report.md
             git commit -m "chore: daily blocklist update"
             git push
           else
