@@ -1,5 +1,5 @@
 # DNSHaven blocklist (FULL PROTECTION tier)
-# Built: 2026-12-08 08:14 UTC
+# Built: 2026-12-08 08:26 UTC
 # Domains: 454872
 # Sources: the standard tier plus HaGeZi Multi PRO, HaGeZi native device tracker lists, fake, popupads, urlshortener and TIF mini
 # License: MIT (list compilation); upstream lists keep their own licenses
