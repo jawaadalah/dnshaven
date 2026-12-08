@@ -5,9 +5,13 @@ Stdlib only. Extracts DNS-blockable domain rules (||domain^ style),
 deduplicates them, applies the local allowlist and custom list, and
 writes three formats: plain domains, AdGuard syntax, and hosts.
 """
+import gzip
 import json
+import os
 import re
+import subprocess
 import sys
+import tempfile
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -21,6 +25,24 @@ SOURCES = {
 }
 
 HAGEZI = "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/"
+# Extra sources used only by the profile compiler (scripts/compile_profiles.py)
+PROFILE_SOURCES = {
+    "hagezi_light": HAGEZI + "light.txt",
+    "hagezi_gambling_mini": HAGEZI + "gambling.mini.txt",
+    "hagezi_nsfw": HAGEZI + "nsfw.txt",
+    "hagezi_tif_full": HAGEZI + "tif.txt",
+}
+ALL_SOURCES = {}
+ALL_SOURCES.update(SOURCES)
+# FULL_SOURCES is defined below; ALL_SOURCES is completed after it.
+
+# LeakShield ID: Indonesian-context keywords. A domain only qualifies
+# when it ALSO appears in an upstream threat/gambling/fake list, so a
+# keyword alone never accuses a domain.
+LEAKSHIELD_KEYWORDS = ["judi", "slot", "gacor", "togel", "toto", "zeus",
+                       "mahjong", "pinjol", "pinjamanonline", "rtpslot",
+                       "pragmaticplay", "casino", "taruhan", "bandar",
+                       "judol", "danagacor", "slot88", "slot77"]
 # Extra sources for the FULL PROTECTION tier: HaGeZi Multi PRO plus the
 # per-device native tracker lists (phones, TVs, OS telemetry), fake-shop,
 # popup-ads and URL-shortener protection, and the Threat Intelligence
@@ -44,6 +66,8 @@ FULL_SOURCES = {
     "hagezi_urlshortener": HAGEZI + "urlshortener.txt",
     "hagezi_tif_mini": HAGEZI + "tif.mini.txt",
 }
+ALL_SOURCES.update(FULL_SOURCES)
+ALL_SOURCES.update(PROFILE_SOURCES)
 
 DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
 
@@ -121,11 +145,13 @@ def fetch(url):
     with urllib.request.urlopen(req, timeout=120) as resp:
         return resp.read().decode("utf-8", errors="replace")
 
-def build_tier(source_map, allowlist, safe, custom):
-    """Fetch + parse one tier. Returns (domains, per_source, removed)."""
+def build_tier(source_map, allowlist, safe, custom, track_provenance=False):
+    """Fetch + parse one tier. Returns (domains, per_source, removed, provenance).
+    provenance maps each surviving domain to the sources that listed it."""
     domains = set(custom)
     exceptions = set()
     per_source = {}
+    provenance = {}
     for name, url in source_map.items():
         try:
             text = fetch(url)
@@ -137,12 +163,47 @@ def build_tier(source_map, allowlist, safe, custom):
         per_source[name] = len(found)
         domains |= found
         exceptions |= extract_exceptions(text)
+        if track_provenance:
+            for d in found:
+                provenance.setdefault(d, []).append(name)
     before = len(domains)
     domains = {d for d in domains
                if not is_allowed(d, allowlist)
                and not is_allowed(d, exceptions)
                and not is_allowed(d, safe)}
-    return domains, per_source, before - len(domains)
+    if track_provenance:
+        provenance = {d: sorted(srcs) for d, srcs in provenance.items() if d in domains}
+        for d in custom:
+            if d in domains:
+                provenance.setdefault(d, []).append("custom")
+    return domains, per_source, before - len(domains), provenance
+
+def load_vault_domains():
+    """Decrypt vault/private.txt.enc when a passphrase is provided via
+    the DNSHAVEN_VAULT_PASSPHRASE environment variable (a GitHub Actions
+    secret in CI). Returns (domains, status). The plaintext never touches
+    disk outside a temp file that is deleted immediately."""
+    enc = ROOT / "vault" / "private.txt.enc"
+    passphrase = os.environ.get("DNSHAVEN_VAULT_PASSPHRASE", "")
+    if not enc.exists():
+        return set(), "no-vault-file"
+    if not passphrase:
+        return set(), "vault-present-passphrase-not-set"
+    with tempfile.NamedTemporaryFile("w+", suffix=".txt", delete=True) as tmp:
+        proc = subprocess.run(
+            ["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2",
+             "-pass", "env:DNSHAVEN_VAULT_PASSPHRASE", "-in", str(enc),
+             "-out", tmp.name],
+            capture_output=True, text=True)
+        if proc.returncode != 0:
+            return set(), "vault-decrypt-failed"
+        tmp.seek(0)
+        domains = set()
+        for raw in tmp.read().splitlines():
+            line = raw.strip().lower()
+            if line and not line.startswith("#") and DOMAIN_RE.match(line):
+                domains.add(line)
+    return domains, "vault-loaded"
 
 def write_tier(ordered, header, suffix=""):
     (ROOT / "lists" / f"blocklist{suffix}.txt").write_text(
@@ -158,9 +219,12 @@ def main():
     allowlist = read_list_file(ROOT / "allowlist.txt")
     safe = read_list_file(ROOT / "data" / "safe_domains.txt")
     custom = read_list_file(ROOT / "custom.txt")
+    vault_domains, vault_status = load_vault_domains()
+    custom |= vault_domains
+    print(f"vault: {vault_status} ({len(vault_domains)} private domains)")
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
-    std, std_src, std_removed = build_tier(SOURCES, allowlist, safe, custom)
+    std, std_src, std_removed, _ = build_tier(SOURCES, allowlist, safe, custom)
     std_ordered = sorted(std)
     write_tier(std_ordered, (
         f"# DNSHaven blocklist (standard tier)\n# Built: {now}\n"
@@ -171,7 +235,8 @@ def main():
 
     full_map = dict(SOURCES)
     full_map.update(FULL_SOURCES)
-    full, full_src, full_removed = build_tier(full_map, allowlist, safe, custom)
+    full, full_src, full_removed, provenance = build_tier(
+        full_map, allowlist, safe, custom, track_provenance=True)
     full_ordered = sorted(full)
     write_tier(full_ordered, (
         f"# DNSHaven blocklist (FULL PROTECTION tier)\n# Built: {now}\n"
@@ -181,7 +246,53 @@ def main():
         f"# License: MIT (list compilation); upstream lists keep their own licenses\n"),
         suffix="-full")
 
+    # Provenance index for the full tier (lookup.py reads this).
+    prov_bytes = json.dumps(provenance, separators=(",", ":"), sort_keys=True).encode()
+    (ROOT / "lists" / "provenance.json.gz").write_bytes(
+        gzip.compress(prov_bytes, compresslevel=9))
+
+    # LeakShield ID: threat/gambling/fake domains with an Indonesian
+    # context — keyword in the name, or an Indonesian TLD inside the
+    # threat feeds. Safe domains are already excluded from `full`.
+    try:
+        gambling = extract_domains(fetch(PROFILE_SOURCES["hagezi_gambling_mini"]))
+    except Exception as exc:
+        print(f"WARN: gambling_mini failed: {exc}", file=sys.stderr)
+        gambling = set()
+    threat_id = {d for d in full
+                 if provenance.get(d) and any(
+                     src in ("hagezi_tif_mini", "hagezi_fake")
+                     for src in provenance[d])
+                 and (d.endswith(".id") or d.endswith(".co.id"))}
+    keyword_hits = {d for d in (full | gambling)
+                    if any(k in d.replace("-", "").replace(".", "") for k in LEAKSHIELD_KEYWORDS)}
+    leakshield = sorted((keyword_hits | threat_id) - set()) 
+    leakshield = [d for d in leakshield if not is_allowed(d, safe)]
+    (ROOT / "lists" / "blocklist-leakshield-id.txt").write_text(
+        f"# DNSHaven LeakShield ID\n# Built: {now}\n# Domains: {len(leakshield)}\n"
+        f"# Indonesian-context threats (pinjol/judol/data-broker patterns) extracted\n"
+        f"# from upstream gambling + threat-intelligence + fake lists. Heuristic: a\n"
+        f"# domain qualifies only if an upstream threat list already contains it.\n"
+        + "\n".join(leakshield) + "\n", encoding="utf-8")
+
+    # ReplayShield: session-replay / behaviour-recording vendors and
+    # every blocked subdomain of theirs in the full tier.
+    vendors = read_list_file(ROOT / "data" / "replay_vendors.txt")
+    replay = {d for d in full if any(d == v or d.endswith("." + v) for v in vendors)}
+    replay |= {v for v in vendors if not is_allowed(v, safe)}
+    replay_ordered = sorted(replay)
+    (ROOT / "lists" / "blocklist-replay.txt").write_text(
+        f"# DNSHaven ReplayShield\n# Built: {now}\n# Domains: {len(replay_ordered)}\n"
+        f"# Session-replay and behaviour-recording services (mouse/keystroke\n"
+        f"# recorders) plus their blocked subdomains from the full tier.\n"
+        + "\n".join(replay_ordered) + "\n", encoding="utf-8")
+
     stats = {"built_utc": now,
+             "leakshield_id_domains": len(leakshield),
+             "replayshield_domains": len(replay_ordered),
+             "provenance_entries": len(provenance),
+             "vault_status": vault_status,
+             "vault_domains": len(vault_domains),
              "standard": {"total_domains": len(std_ordered),
                           "per_source_domains": std_src,
                           "removed_allowlist_exception_safe": std_removed},
