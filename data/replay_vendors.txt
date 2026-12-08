@@ -1,0 +1,28 @@
+# Session-replay / behaviour-recording vendor apex domains.
+# ReplayShield = these apexes + their blocked subdomains (from the
+# full tier). These services record mouse movement, clicks, scrolls
+# and often form input on websites.
+hotjar.com
+fullstory.com
+logrocket.com
+smartlook.com
+clarity.ms
+mouseflow.com
+heap.io
+luckyorange.com
+crazyegg.com
+vwo.com
+inspectlet.com
+sessioncam.com
+quantummetric.com
+contentsquare.com
+glassbox.com
+pendo.io
+walkme.com
+whatfix.com
+userpilot.com
+appcues.com
+userguiding.com
+mousestats.com
+sessionstack.com
+howuku.com

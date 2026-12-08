@@ -1,0 +1,12 @@
+{
+  "galaxy-m32": {
+    "created_utc": "2026-12-08 08:25 UTC",
+    "hostnames": [
+      "c0-e2c685c40aa5e79c.canary.dnshaven.invalid",
+      "c1-1219118d3e31cd48.canary.dnshaven.invalid",
+      "c2-3b45d5207cb2861b.canary.dnshaven.invalid",
+      "c3-bfd062b6e2bdf4cb.canary.dnshaven.invalid",
+      "c4-05e8d702c8a5f839.canary.dnshaven.invalid"
+    ]
+  }
+}
