@@ -1,0 +1,58 @@
+# DNSHaven ReplayShield
+# Built: 2026-12-08 08:26 UTC
+# Domains: 53
+# Session-replay and behaviour-recording services (mouse/keystroke
+# recorders) plus their blocked subdomains from the full tier.
+api.logrocket.com
+app.logrocket.com
+app.pendo.io
+appcues.com
+cdn.au.pendo.io
+cdn.eu.pendo.io
+cdn.logrocket.com
+cdn.pendo.io
+clarity.ms
+contentsquare.com
+crazyegg.com
+data.au.pendo.io
+data.eu.pendo.io
+data.pendo.io
+data.us.pendo.io
+data.us1.pendo.io
+e.logrocket.com
+ec.walkme.com
+edge.eu1.fullstory.com
+edge.fullstory.com
+edge.staging.fullstory.com
+fullstory.com
+glassbox.com
+heap.io
+hotjar.com
+howuku.com
+i.logrocket.com
+inspectlet.com
+logrocket.com
+logs.logrocket.com
+logs.walkme.com
+luckyorange.com
+manager.smartlook.com
+metrics.userguiding.com
+mouseflow.com
+mousestats.com
+pendo.io
+quantummetric.com
+rec.smartlook.com
+rs.eu1.fullstory.com
+rs.fullstory.com
+sessioncam.com
+sessionstack.com
+sgtm.appcues.com
+smartlook.com
+staging.logrocket.com
+user.userguiding.com
+userguiding.com
+userpilot.com
+vwo.com
+walkme.com
+web-sdk.smartlook.com
+whatfix.com
