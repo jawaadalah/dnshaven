@@ -12,6 +12,29 @@ provides what:
 | No cookie | DNS itself | DNS queries never carry cookies. Cookies only exist in web dashboards (NextDNS/AdGuard Home admin pages), never in the DNS traffic this list is used for. |
 | No third-party list host | This repo | The lists are files in your own GitHub repository. Anyone fetching them talks to GitHub's CDN; the repository owner receives **no** visitor IP logs from GitHub. |
 
+## Full Protection tier (v1.1.0)
+
+The `lists/blocklist-full.*` files add the HaGeZi Multi PRO list, all
+HaGeZi native device-tracker lists (Samsung, Xiaomi, Apple, Huawei,
+Oppo/Realme, Vivo, LG WebOS, Roku, Amazon, Windows/Office, TikTok),
+fake-shop, popup-ads and URL-shortener protection, and the HaGeZi
+Threat Intelligence mini feed (malware/phishing/scam domains) on top of
+the standard tier.
+
+Two guardrails keep "full" from becoming "broken":
+
+- `data/safe_domains.txt` is enforced by the builder: those domains
+  (search, mail, messaging, banking, e-wallets, marketplaces,
+  government — and their subdomains) are removed from every output
+  even if an upstream list contains them.
+- `scripts/privacy_audit.py` re-checks every build offline: zero safe
+  domains blocked, and known-tracker coverage measured and published
+  in `docs/protection-report.md`. A tracker apex left open is usually
+  deliberate — its tracking subdomains are the blocked part.
+
+Using NextDNS instead of your own resolver? `docs/nextdns-full-protection.md`
+maps every setting above to the NextDNS dashboard.
+
 ## Honest limits
 
 - If you use NextDNS (or any hosted resolver) as the engine, its no-log
