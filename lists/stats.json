@@ -1,0 +1,11 @@
+{
+  "built_utc": "2026-12-08 07:40 UTC",
+  "total_domains": 201744,
+  "per_source_domains": {
+    "adguard_dns": 201123,
+    "adguard_mobile_ads": 903,
+    "adguard_tracking": 124550
+  },
+  "allowlist_and_exceptions_removed": 0,
+  "custom_domains": 0
+}
