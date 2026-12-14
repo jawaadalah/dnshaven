@@ -1,29 +1,29 @@
 {
-  "built_utc": "2026-12-13 05:00 UTC",
+  "built_utc": "2026-12-14 04:58 UTC",
   "leakshield_version": 2,
   "cloakshield_domains": 70521,
   "pixelshield_domains": 59016,
-  "leakshield_id_domains": 36029,
+  "leakshield_id_domains": 32104,
   "replayshield_domains": 53,
-  "provenance_entries": 457312,
+  "provenance_entries": 456997,
   "vault_status": "no-vault-file",
   "vault_domains": 0,
   "standard": {
-    "total_domains": 203469,
+    "total_domains": 203789,
     "per_source_domains": {
-      "adguard_dns": 202936,
+      "adguard_dns": 203256,
       "adguard_mobile_ads": 904,
-      "adguard_tracking": 124592
+      "adguard_tracking": 124598
     },
     "removed_allowlist_exception_safe": 88
   },
   "full": {
-    "total_domains": 457312,
+    "total_domains": 456997,
     "per_source_domains": {
-      "adguard_dns": 202936,
+      "adguard_dns": 203256,
       "adguard_mobile_ads": 904,
-      "adguard_tracking": 124592,
-      "hagezi_pro": 233781,
+      "adguard_tracking": 124598,
+      "hagezi_pro": 233904,
       "hagezi_native_amazon": 375,
       "hagezi_native_apple": 98,
       "hagezi_native_huawei": 147,
@@ -36,10 +36,10 @@
       "hagezi_native_vivo": 299,
       "hagezi_native_winoffice": 400,
       "hagezi_native_xiaomi": 364,
-      "hagezi_fake": 9961,
-      "hagezi_popupads": 71157,
-      "hagezi_urlshortener": 9406,
-      "hagezi_tif_mini": 125960
+      "hagezi_fake": 9933,
+      "hagezi_popupads": 71518,
+      "hagezi_urlshortener": 9411,
+      "hagezi_tif_mini": 125285
     },
     "removed_allowlist_exception_safe": 876
   },
