@@ -1,14 +1,14 @@
 # DNSHaven protection report
 
-Generated: 2026-12-19 03:50 UTC by `scripts/privacy_audit.py` (offline).
+Generated: 2026-12-20 03:50 UTC by `scripts/privacy_audit.py` (offline).
 
-## Standard tier — 207135 domains
+## Standard tier — 207435 domains
 
 - Safe domains blocked: **0** (pass)
 - Known trackers blocked: **39/59 (66.1%)**
 - Trackers not covered: adjust.com, ads.yahoo.com, amplitude.com, analytics.twitter.com, appsflyer.com, branch.io, bugsnag.com, googlesyndication.com, googletagmanager.com, heap.io, logrocket.com, matomo.cloud, mixpanel.com, newrelic.com, parsely.com, quantcast.com, rubiconproject.com, sentry.io, snowplowanalytics.com, yandex.ru
 
-## Full tier — 459638 domains
+## Full tier — 459693 domains
 
 - Safe domains blocked: **0** (pass)
 - Known trackers blocked: **51/59 (86.4%)**
