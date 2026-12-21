@@ -1,29 +1,29 @@
 {
-  "built_utc": "2026-12-20 03:49 UTC",
+  "built_utc": "2026-12-21 04:00 UTC",
   "leakshield_version": 2,
   "cloakshield_domains": 70985,
-  "pixelshield_domains": 61234,
-  "leakshield_id_domains": 46545,
+  "pixelshield_domains": 61236,
+  "leakshield_id_domains": 46094,
   "replayshield_domains": 53,
-  "provenance_entries": 459693,
+  "provenance_entries": 459965,
   "vault_status": "no-vault-file",
   "vault_domains": 0,
   "standard": {
-    "total_domains": 207435,
+    "total_domains": 207812,
     "per_source_domains": {
-      "adguard_dns": 206902,
+      "adguard_dns": 207279,
       "adguard_mobile_ads": 916,
-      "adguard_tracking": 128618
+      "adguard_tracking": 128624
     },
     "removed_allowlist_exception_safe": 88
   },
   "full": {
-    "total_domains": 459693,
+    "total_domains": 459965,
     "per_source_domains": {
-      "adguard_dns": 206902,
+      "adguard_dns": 207279,
       "adguard_mobile_ads": 916,
-      "adguard_tracking": 128618,
-      "hagezi_pro": 236490,
+      "adguard_tracking": 128624,
+      "hagezi_pro": 237105,
       "hagezi_native_amazon": 375,
       "hagezi_native_apple": 97,
       "hagezi_native_huawei": 147,
@@ -32,14 +32,14 @@
       "hagezi_native_roku": 54,
       "hagezi_native_samsung": 194,
       "hagezi_native_tiktok": 541,
-      "hagezi_native_tiktok_extended": 1004,
+      "hagezi_native_tiktok_extended": 960,
       "hagezi_native_vivo": 299,
       "hagezi_native_winoffice": 401,
       "hagezi_native_xiaomi": 365,
-      "hagezi_fake": 9649,
-      "hagezi_popupads": 71722,
-      "hagezi_urlshortener": 9347,
-      "hagezi_tif_mini": 125670
+      "hagezi_fake": 9660,
+      "hagezi_popupads": 72039,
+      "hagezi_urlshortener": 9351,
+      "hagezi_tif_mini": 125234
     },
     "removed_allowlist_exception_safe": 876
   },
