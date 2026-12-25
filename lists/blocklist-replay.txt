@@ -1,5 +1,5 @@
 # DNSHaven ReplayShield
-# Built: 2026-12-24 10:18 UTC
+# Built: 2026-12-25 10:28 UTC
 # Domains: 53
 # Session-replay and behaviour-recording services (mouse/keystroke
 # recorders) plus their blocked subdomains from the full tier.
