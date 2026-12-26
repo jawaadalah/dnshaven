@@ -1,12 +1,13 @@
 # DNSHaven PixelShield
-# Built: 2026-12-25 10:28 UTC
-# Domains: 61234
+# Built: 2026-12-26 09:55 UTC
+# Domains: 61235
 # Email tracking-pixel and click-tracking hosts: functional tracking
 # subdomains (email./click./track./open. ...) from the CNAME-cloaked
 # mail dataset (AdGuard), precision-filtered, + tracking subdomains of
 # email platforms from the full tier. Platform apexes stay open.
 0x00000000000.substack.com
 9ez6jphbb.cc.rs6.net
+a.rs6.net
 an.constantcontact.com
 analytics.aweber.com
 api.iterable.com
